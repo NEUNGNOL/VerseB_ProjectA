@@ -30,6 +30,7 @@ namespace Farm.UI
                 case Farm.Data.Element.Water: return Hex(0x4A7FE0);
                 case Farm.Data.Element.Earth: return Hex(0xA98458);
                 case Farm.Data.Element.Wind:  return Hex(0x6CC6A8);
+                case Farm.Data.Element.Light: return Hex(0xF2D24B);
                 default: return Grey;
             }
         }

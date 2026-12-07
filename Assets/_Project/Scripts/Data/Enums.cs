@@ -2,14 +2,34 @@ using System;
 
 namespace Farm.Data
 {
-    /// <summary>재료·펫 속성 (노션 2-1, 4-1)</summary>
+    /// <summary>
+    /// 재료·펫 속성: 물·불·대지·바람·빛 (노션 2-1, 4-1).
+    /// 에셋에 숫자로 저장되므로 순서를 바꾸지 말고 새 값은 맨 뒤에 붙인다.
+    /// </summary>
     public enum Element
     {
         None,
         Fire,
         Water,
-        Earth,
-        Wind
+        Earth, // 대지
+        Wind,
+        Light
+    }
+
+    public static class ElementNames
+    {
+        public static string Korean(Element element)
+        {
+            switch (element)
+            {
+                case Element.Fire:  return "불";
+                case Element.Water: return "물";
+                case Element.Earth: return "대지";
+                case Element.Wind:  return "바람";
+                case Element.Light: return "빛";
+                default: return "-";
+            }
+        }
     }
 
     /// <summary>손님 종족. 초반엔 인간과 펫만 등장 (노션 5장)</summary>

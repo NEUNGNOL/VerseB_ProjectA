@@ -19,7 +19,8 @@ namespace Farm.UI
 
     /// <summary>
     /// B. 조리 화면 · 4단계 스테이션 (스케치 v7). [다음] 버튼 없이 단계가 끝나면 자동으로 넘어간다.
-    /// 이번 버전은 화면 뼈대라 손질·불 조리는 탭으로 끝내는 임시 조작이다 (미니게임은 다음 단계).
+    /// 주방 펫 규칙은 노션 1-6 기준: 트레이 펫 = 자동 보충, 프라이팬 펫 = 굽기 가속. 손질은 플레이어가 직접.
+    /// 손질·불 조리 조작은 아직 임시(탭)이고, 미니게임·타이밍 판정은 다음 단계.
     /// </summary>
     public class CookScreenView : MonoBehaviour
     {
@@ -29,7 +30,8 @@ namespace Farm.UI
             public Button button;
             public TMP_Text nameText;
             public TMP_Text countText;
-            public IngredientData ingredient;
+            public TMP_Text hintText; // 예전에 만든 씬에는 없을 수 있다 (씬 다시 만들기 권장)
+            public int trayIndex;
         }
 
         [Header("상단 탭")]
@@ -49,7 +51,6 @@ namespace Farm.UI
         [Header("2. 손질")]
         [SerializeField] private Button boardButton;
         [SerializeField] private RectTransform prepGauge;
-        [SerializeField] private TMP_Text prepPetText;
 
         [Header("3. 불 조리")]
         [SerializeField] private Button panButton;
@@ -69,7 +70,10 @@ namespace Farm.UI
         [SerializeField, Range(0.1f, 1f)] private float prepPerTap = 0.34f;
         [SerializeField] private float markerSpeed = 1.2f;
         [SerializeField] private float stepDelay = 0.35f;
-        [SerializeField] private float petAutoTime = 1.0f;
+        [Tooltip("펫 없이 익힘 게이지가 다 차는 시간(초). 플레이어가 기다린다.")]
+        [SerializeField] private float fireDuration = 4f;
+        [Tooltip("프라이팬에 펫이 있을 때 익는 속도 배수 (노션 1-6: 굽기·볶기 가속)")]
+        [SerializeField] private float petFireSpeed = 2f;
 
         /// <summary>[조리 시작]을 눌러 재료가 정해졌을 때.</summary>
         public event Action<List<IngredientAmount>> IngredientsConfirmed;
@@ -81,12 +85,12 @@ namespace Farm.UI
 
         private readonly List<TrayItem> trayItems = new List<TrayItem>();
         private readonly IngredientData[] bowl = new IngredientData[2];
-        private IIngredientStock stock;
-        private IReadOnlyList<RecipeData> recipes;
+        private KitchenTrays trays;
         private float prepProgress;
         private bool fireRunning;
         private float fireTime;
-        private string boardPet, panPet;
+        private float doneness;
+        private string panPet;
 
         // ---------- 에디터 빌드 ----------
 
@@ -137,13 +141,14 @@ namespace Farm.UI
             var label = trayTemplate.GetComponentInChildren<TMP_Text>();
             label.rectTransform.anchoredPosition = new Vector2(0, 60);
             label.alignment = TextAlignmentOptions.Center;
-            UiFactory.Label(trayTemplate.transform, "Count", "×0", 22, new Vector2(0, -60), new Vector2(160, 40), UiTheme.Header);
+            UiFactory.Label(trayTemplate.transform, "Count", "×0", 22, new Vector2(0, -40), new Vector2(160, 40), UiTheme.Header);
+            UiFactory.Label(trayTemplate.transform, "Hint", "", 16, new Vector2(0, -78), new Vector2(170, 30), UiTheme.Grey);
 
             var locked = UiFactory.Box(trayRoot, "TrayLocked", Vector2.zero, new Vector2(180, 200), UiTheme.Locked, true, true);
             UiFactory.Label(locked.transform, "Text", "잠김", 26, Vector2.zero, new Vector2(160, 40), UiTheme.Grey);
 
-            UiFactory.Tag(root, "TrayNote", "트레이 탭 → 그릇에 담기", new Vector2(-660, -130), 300);
-            trayPetText = UiFactory.Tag(root, "TrayPet", "펫: 비면 자동 보충", new Vector2(-660, -180), 300);
+            UiFactory.Tag(root, "TrayNote", "트레이 탭 → 그릇에 담기 · 비면 탭해서 채우기", new Vector2(-600, -130), 420);
+            trayPetText = UiFactory.Tag(root, "TrayPet", "펫: 비면 창고에서 자동 보충", new Vector2(-600, -180), 420);
 
             // 그릇
             var bowlImg = UiFactory.Box(root, "Bowl", new Vector2(420, 40), new Vector2(520, 320), Color.white, true, true);
@@ -172,7 +177,6 @@ namespace Farm.UI
             knife.raycastTarget = false;
             prepGauge = UiFactory.Gauge(root, "PrepGauge", new Vector2(-120, -250), new Vector2(900, 30), UiTheme.Green);
             UiFactory.Tag(root, "GaugeNote", "게이지 100% → 자동 이동", new Vector2(-420, -310), 300);
-            prepPetText = UiFactory.Label(root, "PetText", "", 40, new Vector2(620, 300), new Vector2(400, 80), UiTheme.Pink);
         }
 
         private void BuildFireStation(Transform root)
@@ -182,7 +186,7 @@ namespace Farm.UI
             panButton.targetGraphic = pan;
             var handle = UiFactory.Box(root, "Handle", new Vector2(-90, 40), new Vector2(260, 50), UiTheme.Header, true);
             handle.raycastTarget = false;
-            UiFactory.Tag(root, "PanNote", "타이밍에 맞춰 팬 탭 → 자동 이동", new Vector2(-420, -250), 360);
+            UiFactory.Tag(root, "PanNote", "익힘 게이지가 다 차면 팬 탭 → 자동 이동", new Vector2(-420, -250), 420);
 
             var panel = UiFactory.Box(root, "TimingPanel", new Vector2(480, 60), new Vector2(560, 440), Color.white, true, true);
             timingTrack = UiFactory.Box(panel.transform, "TimingTrack", new Vector2(-40, 130), new Vector2(400, 34), UiTheme.Grey).rectTransform;
@@ -240,23 +244,25 @@ namespace Farm.UI
             retryButton.onClick.AddListener(() => RetryPressed?.Invoke());
         }
 
-        /// <summary>조리 화면 진입. 트레이에 쓸 재료 목록과 창고를 받는다.</summary>
-        public void Open(Order order, IReadOnlyList<IngredientData> ingredients, IReadOnlyList<RecipeData> recipeList,
-            IIngredientStock ingredientStock, string trayPet, string boardPetName, string panPetName)
+        /// <summary>조리 화면 진입. 재료는 주방 트레이에서 꺼낸다.</summary>
+        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName)
         {
             gameObject.SetActive(true);
-            stock = ingredientStock;
-            recipes = recipeList;
-            boardPet = boardPetName;
+            if (trays != null) trays.Changed -= RefreshIngredients;
+            trays = kitchenTrays;
+            trays.Changed += RefreshIngredients;
             panPet = panPetName;
             noteText.text = $"{order.Customer.DisplayName}\n{OrderTexts.Bubble(order)}";
             notePopup.SetActive(false);
-            trayPetText.text = trayPet != null ? $"{trayPet}: 비면 자동 보충" : "펫 없음: 직접 채우기";
-            BuildTray(ingredients);
+            BuildTray();
             ShowStep(CookStep.Ingredients);
         }
 
-        public void Hide() => gameObject.SetActive(false);
+        public void Hide()
+        {
+            if (trays != null) trays.Changed -= RefreshIngredients;
+            gameObject.SetActive(false);
+        }
 
         public void ShowStep(CookStep step)
         {
@@ -276,15 +282,13 @@ namespace Farm.UI
                 case CookStep.Prep:
                     prepProgress = 0f;
                     SetScaleX(prepGauge, 0f);
-                    prepPetText.text = boardPet != null ? $"{boardPet} 탁탁탁!" : string.Empty;
-                    if (boardPet != null) StartCoroutine(PetAutoComplete(() => PrepFinished?.Invoke()));
                     break;
                 case CookStep.Fire:
                     fireTime = 0f;
-                    fireRunning = panPet == null;
+                    doneness = 0f;
+                    fireRunning = true;
                     donenessGauge.localScale = new Vector3(1f, 0f, 1f);
-                    firePetText.text = panPet != null ? $"{panPet} 화르륵!" : string.Empty;
-                    if (panPet != null) StartCoroutine(PetAutoComplete(() => FireFinished?.Invoke()));
+                    firePetText.text = panPet != null ? $"{panPet} 화르륵! 굽기 가속" : "익을 때까지 기다려요";
                     break;
             }
         }
@@ -311,37 +315,61 @@ namespace Farm.UI
         {
             if (Step != CookStep.Fire || !fireRunning) return;
             fireTime += Time.deltaTime;
+
+            // 타이밍 바는 움직이기만 한다 (판정은 다음 단계)
             float half = timingTrack.rect.width * 0.5f;
             float x = Mathf.PingPong(fireTime * markerSpeed, 1f) * 2f * half - half;
             timingMarker.anchoredPosition = new Vector2(x, 0f);
-            donenessGauge.localScale = new Vector3(1f, Mathf.Clamp01(fireTime / 4f), 1f);
+
+            // 익힘: 펫이 없으면 fireDuration초, 펫이 있으면 petFireSpeed배 빠르게
+            float speed = panPet != null ? petFireSpeed : 1f;
+            doneness = Mathf.Clamp01(doneness + Time.deltaTime * speed / Mathf.Max(0.1f, fireDuration));
+            donenessGauge.localScale = new Vector3(1f, doneness, 1f);
+            if (doneness >= 1f && panPet == null) firePetText.text = "다 익었어요! 팬을 탭하세요";
+            if (doneness >= 1f && panPet != null) firePetText.text = $"{panPet}: 다 익었어! 팬을 탭해";
         }
 
         // ----- 1. 재료 -----
 
-        private void BuildTray(IReadOnlyList<IngredientData> ingredients)
+        private void BuildTray()
         {
             foreach (var item in trayItems) Destroy(item.button.gameObject);
             trayItems.Clear();
 
-            foreach (var ing in ingredients)
+            for (int i = 0; i < trays.Trays.Count; i++)
             {
                 var button = Instantiate(trayTemplate, trayRoot);
                 button.gameObject.SetActive(true);
                 button.transform.SetSiblingIndex(trayItems.Count + 1); // 템플릿(0) 다음, 잠김 칸 앞
                 var texts = button.GetComponentsInChildren<TMP_Text>(true);
-                var item = new TrayItem { button = button, ingredient = ing, nameText = texts[0], countText = texts[1] };
-                item.nameText.text = ing.DisplayName;
-                var captured = ing;
-                button.onClick.AddListener(() => AddToBowl(captured));
+                var item = new TrayItem { button = button, trayIndex = i, nameText = texts[0], countText = texts[1],
+                    hintText = texts.Length > 2 ? texts[2] : null };
+                item.nameText.text = trays.Trays[i].Ingredient.DisplayName;
+                int captured = i;
+                button.onClick.AddListener(() => TapTray(captured));
                 trayItems.Add(item);
             }
+
+            int pets = 0;
+            foreach (var t in trays.Trays) if (t.HasPet) pets++;
+            trayPetText.text = pets > 0 ? "펫이 있는 트레이: 비면 창고에서 자동 보충" : "펫 없음: 비면 탭해서 직접 채우기";
+        }
+
+        /// <summary>트레이 탭: 재료가 있으면 그릇에 담고, 비었으면 창고에서 채운다.</summary>
+        private void TapTray(int index)
+        {
+            if (Step != CookStep.Ingredients) return;
+            var tray = trays.Trays[index];
+            if (Available(index) > 0)
+            {
+                AddToBowl(tray.Ingredient);
+                return;
+            }
+            if (tray.Amount == 0) trays.Refill(index); // Changed 이벤트로 화면이 갱신된다
         }
 
         private void AddToBowl(IngredientData ingredient)
         {
-            if (Step != CookStep.Ingredients) return;
-            if (Available(ingredient) <= 0) return;
             for (int i = 0; i < bowl.Length; i++)
             {
                 if (bowl[i] != null) continue;
@@ -378,20 +406,31 @@ namespace Farm.UI
             return picked;
         }
 
-        private int Available(IngredientData ingredient)
+        /// <summary>트레이에 남은 것 중 아직 그릇에 담지 않은 개수.</summary>
+        private int Available(int trayIndex)
         {
+            var tray = trays.Trays[trayIndex];
             int inBowl = 0;
-            foreach (var b in bowl) if (b == ingredient) inBowl++;
-            return stock.GetCount(ingredient) - inBowl;
+            foreach (var b in bowl) if (b == tray.Ingredient) inBowl++;
+            return tray.Amount - inBowl;
         }
 
         private void RefreshIngredients()
         {
+            if (trays == null) return;
             foreach (var item in trayItems)
             {
-                int left = Available(item.ingredient);
-                item.countText.text = $"×{left}";
-                item.button.interactable = left > 0;
+                var tray = trays.Trays[item.trayIndex];
+                int left = Available(item.trayIndex);
+                int inWarehouse = trays.Warehouse.GetCount(tray.Ingredient);
+                item.countText.text = $"×{left} / {trays.Capacity}";
+                if (item.hintText != null)
+                {
+                    item.hintText.text = tray.Amount == 0
+                        ? (inWarehouse > 0 ? (tray.HasPet ? "보충 중" : "탭해서 채우기") : "창고 비었음")
+                        : $"창고 {inWarehouse}";
+                }
+                item.button.interactable = left > 0 || (tray.Amount == 0 && inWarehouse > 0);
             }
             for (int i = 0; i < bowlSlots.Length; i++)
             {
@@ -400,14 +439,14 @@ namespace Farm.UI
                 ((Image)bowlSlots[i].targetGraphic).color = bowl[i] != null ? UiTheme.Cream : UiTheme.Panel;
             }
             // 재료를 1개 이상 담으면 [조리 시작] 표시. 레시피에 없는 조합도 조리할 수 있다 (판정에서 실패).
-            cookNowButton.gameObject.SetActive(PickedFromBowl().Count > 0);
+            if (Step == CookStep.Ingredients) cookNowButton.gameObject.SetActive(PickedFromBowl().Count > 0);
         }
 
-        // ----- 2. 손질 -----
+        // ----- 2. 손질 (플레이어가 직접) -----
 
         private void TapBoard()
         {
-            if (Step != CookStep.Prep || boardPet != null || prepProgress >= 1f) return;
+            if (Step != CookStep.Prep || prepProgress >= 1f) return;
             prepProgress = Mathf.Min(1f, prepProgress + prepPerTap);
             SetScaleX(prepGauge, prepProgress);
             if (prepProgress >= 1f) StartCoroutine(AfterDelay(() => PrepFinished?.Invoke()));
@@ -418,7 +457,8 @@ namespace Farm.UI
         private void TapPan()
         {
             if (Step != CookStep.Fire || !fireRunning) return;
-            fireRunning = false; // 지금은 어느 타이밍이든 완료 (판정은 다음 단계)
+            if (doneness < 1f) return; // 덜 익었으면 아직 못 꺼낸다
+            fireRunning = false;
             StartCoroutine(AfterDelay(() => FireFinished?.Invoke()));
         }
 
@@ -427,12 +467,6 @@ namespace Farm.UI
         private IEnumerator AfterDelay(Action action)
         {
             yield return new WaitForSeconds(stepDelay);
-            action();
-        }
-
-        private IEnumerator PetAutoComplete(Action action)
-        {
-            yield return new WaitForSeconds(petAutoTime);
             action();
         }
 
