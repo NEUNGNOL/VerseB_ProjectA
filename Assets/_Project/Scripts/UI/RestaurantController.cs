@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Farm.Data;
 using Farm.Restaurant;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,23 +22,23 @@ namespace Farm.UI
         [SerializeField] private RewardRules rewardRules = RewardRules.Default;
 
         [Header("주문")]
-        [SerializeField] private Text customerNameText;
-        [SerializeField] private Text orderText;
-        [SerializeField] private Text progressText;
+        [SerializeField] private TMP_Text customerNameText;
+        [SerializeField] private TMP_Text orderText;
+        [SerializeField] private TMP_Text progressText;
 
         [Header("조리")]
         [SerializeField] private Transform ingredientButtonRoot;
         [SerializeField] private Button ingredientButtonTemplate;
-        [SerializeField] private Text pickedText;
-        [SerializeField] private Text stockText;
+        [SerializeField] private TMP_Text pickedText;
+        [SerializeField] private TMP_Text stockText;
         [SerializeField] private Button cookButton;
         [SerializeField] private Button clearButton;
         [SerializeField] private Button endDayButton;
-        [SerializeField] private Text resultText;
+        [SerializeField] private TMP_Text resultText;
 
         [Header("정산")]
         [SerializeField] private GameObject settlementPanel;
-        [SerializeField] private Text settlementText;
+        [SerializeField] private TMP_Text settlementText;
         [SerializeField] private Button restartButton;
 
         private InMemoryIngredientStock stock;
@@ -112,7 +113,7 @@ namespace Farm.UI
             {
                 var button = Instantiate(ingredientButtonTemplate, ingredientButtonRoot);
                 button.gameObject.SetActive(true);
-                button.GetComponentInChildren<Text>().text = $"{ing.DisplayName} +1";
+                button.GetComponentInChildren<TMP_Text>().text = $"{ing.DisplayName} +1";
                 var captured = ing;
                 button.onClick.AddListener(() => AddPicked(captured));
             }
