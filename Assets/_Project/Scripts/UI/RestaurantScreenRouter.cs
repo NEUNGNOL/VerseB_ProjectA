@@ -20,6 +20,8 @@ namespace Farm.UI
         [SerializeField] private List<CustomerData> customers = new List<CustomerData>();
         [SerializeField] private List<IngredientAmount> startingStock = new List<IngredientAmount>();
         [SerializeField] private RewardRules rewardRules = RewardRules.Default;
+        [Tooltip("재료 트레이 하나의 용량")]
+        [SerializeField, Min(1)] private int trayCapacity = 5;
 
         [Header("화면")]
         [SerializeField] private HeaderBarView header;
@@ -36,7 +38,8 @@ namespace Farm.UI
         public bool IsCooking => current == UiScreen.Cook;
         private int day = 1;
         private int gold;
-        private InMemoryIngredientStock stock;
+        private InMemoryIngredientStock warehouse; // 창고 (창고 담당 시스템이 생기기 전까지 임시)
+        private KitchenTrays trays;                  // 주방 재료 트레이 (조리는 여기서 꺼낸다)
         private DaySession session;
         private DaySummary pendingSummary;
         private List<IngredientAmount> picked;
@@ -55,9 +58,6 @@ namespace Farm.UI
                     if (a.Ingredient != null && !ingredients.Contains(a.Ingredient)) ingredients.Add(a.Ingredient);
                 }
             }
-
-            stock = new InMemoryIngredientStock();
-            foreach (var a in startingStock) stock.Add(a.Ingredient, a.Count);
 
             prepScreen.StartPressed += BeginBusiness;
             orderScreen.OkPressed += BeginCooking;
@@ -92,12 +92,21 @@ namespace Farm.UI
         private void BeginBusiness()
         {
             // 창고 연동 전까지는 매일 시작 재고로 다시 채운다.
-            stock = new InMemoryIngredientStock();
-            foreach (var a in startingStock) stock.Add(a.Ingredient, a.Count);
+            warehouse = new InMemoryIngredientStock();
+            foreach (var a in startingStock) warehouse.Add(a.Ingredient, a.Count);
+
+            // 열린 트레이 수만큼 재료를 하나씩 배정하고, 영업 시작 때 한 번 채운다.
+            int trayCount = Mathf.Min(prepScreen.OpenSlotCount(KitchenSlotKind.Tray), ingredients.Count);
+            trays = new KitchenTrays(warehouse, ingredients.GetRange(0, trayCount), trayCapacity);
+            for (int i = 0; i < trayCount; i++)
+            {
+                trays.SetPet(i, prepScreen.PetAt(KitchenSlotKind.Tray, i) != null);
+            }
+            trays.RefillAll();
 
             pendingSummary = null;
             lastReaction = string.Empty;
-            session = new DaySession(new FixedCustomerSource(customers), recipes, stock, rewardRules);
+            session = new DaySession(new FixedCustomerSource(customers), recipes, trays, rewardRules);
             session.DayEnded += s => pendingSummary = s;
             session.Begin(); // 첫 주문이 만들어진다
             if (session.IsFinished) { ShowSettlement(); return; }
@@ -119,10 +128,7 @@ namespace Farm.UI
         {
             Go(UiScreen.Cook);
             cookStartTime = Time.time;
-            cookScreen.Open(session.CurrentOrder, ingredients, recipes, stock,
-                prepScreen.PetAt(KitchenSlotKind.Tray),
-                prepScreen.PetAt(KitchenSlotKind.Board),
-                prepScreen.PetAt(KitchenSlotKind.Pan));
+            cookScreen.Open(session.CurrentOrder, trays, prepScreen.PetAt(KitchenSlotKind.Pan));
         }
 
         private void OnIngredientsConfirmed(List<IngredientAmount> amounts)
@@ -144,7 +150,7 @@ namespace Farm.UI
         {
             if (serveRoutine != null) StopCoroutine(serveRoutine);
             serveRoutine = null;
-            stock.TryConsume(picked);
+            trays.TryConsume(picked);
             picked = null;
             cookScreen.ShowStep(CookStep.Ingredients);
         }
@@ -158,7 +164,7 @@ namespace Farm.UI
             var status = session.Serve(picked, out var record);
             if (status != ServeStatus.Served)
             {
-                // 트레이가 재고만큼만 담게 해서 보통은 오지 않는다.
+                // 그릇에는 트레이에 있는 만큼만 담겨서 보통은 오지 않는다.
                 cookScreen.ShowServed("재료가 부족해요.");
                 yield break;
             }
