@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Farm.Data;
+using Farm.Save;
 using Farm.UI;
 using TMPro;
 using UnityEditor;
@@ -91,6 +92,9 @@ namespace Farm.Editor
             cook.gameObject.SetActive(false);
             settlement.gameObject.SetActive(false);
 
+            // 저장 (WebGL에서는 JS가 이 이름으로 SendMessage를 보낸다 → 이름 바꾸지 말 것)
+            var saveSystem = new GameObject("SaveSystem").AddComponent<SaveSystem>();
+
             // 라우터
             var router = new GameObject("RestaurantScreenRouter").AddComponent<RestaurantScreenRouter>();
             var so = new SerializedObject(router);
@@ -104,11 +108,26 @@ namespace Farm.Editor
             so.FindProperty("orderScreen").objectReferenceValue = order;
             so.FindProperty("cookScreen").objectReferenceValue = cook;
             so.FindProperty("settlementScreen").objectReferenceValue = settlement;
+            so.FindProperty("saveSystem").objectReferenceValue = saveSystem;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             TestDataGenerator.EnsureFolder("Assets/_Project/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log($"[RestaurantMainSceneBuilder] {ScenePath} 생성 완료. Play로 확인하세요.");
+        }
+
+        [MenuItem("Tools/Farm/저장 데이터 지우기 (에디터)")]
+        public static void DeleteLocalSave()
+        {
+            var service = new LocalFileSaveService();
+            service.Delete();
+            Debug.Log($"[Save] 지웠어요: {service.FilePath}");
+        }
+
+        [MenuItem("Tools/Farm/저장 파일 위치 열기 (에디터)")]
+        public static void RevealLocalSave()
+        {
+            EditorUtility.RevealInFinder(Application.persistentDataPath);
         }
 
         /// <summary>펫 시스템이 생기기 전까지 쓰는 임시 펫.</summary>
