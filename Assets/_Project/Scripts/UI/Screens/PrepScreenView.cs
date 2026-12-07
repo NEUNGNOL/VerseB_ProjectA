@@ -64,7 +64,7 @@ namespace Farm.UI
         public event Action StartPressed;
 
         private int selectedPet = -1;
-        private readonly int[] slotPet = new int[8]; // 칸별 배치된 펫 인덱스, -1 = 비어 있음
+        private readonly int[] slotPet = { -1, -1, -1, -1, -1, -1, -1, -1 }; // 칸별 배치된 펫 인덱스, -1 = 비어 있음
         private readonly int[] slotOrder = new int[8];
         private int placeCounter;
 
@@ -165,7 +165,6 @@ namespace Farm.UI
                 slots[i].button.onClick.AddListener(() => TapSlot(captured));
             }
             startButton.onClick.AddListener(() => StartPressed?.Invoke());
-            for (int i = 0; i < slotPet.Length; i++) slotPet[i] = -1;
         }
 
         public void Show()
@@ -185,6 +184,36 @@ namespace Farm.UI
                 if (n++ == index) return slotPet[i] >= 0 ? pets[slotPet[i]].displayName : null;
             }
             return null;
+        }
+
+        /// <summary>저장용: 지금 배치 (칸 번호 + 펫 이름).</summary>
+        public List<Farm.Save.PetPlacement> GetPlacements()
+        {
+            var list = new List<Farm.Save.PetPlacement>();
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slotPet[i] >= 0) list.Add(new Farm.Save.PetPlacement(i, pets[slotPet[i]].displayName));
+            }
+            return list;
+        }
+
+        /// <summary>불러오기용: 저장된 배치를 적용한다. 없는 펫·잠긴 칸·농장 배치 중인 펫은 건너뛴다.</summary>
+        public void ApplyPlacements(IEnumerable<Farm.Save.PetPlacement> placements)
+        {
+            for (int i = 0; i < slotPet.Length; i++) slotPet[i] = -1;
+            placeCounter = 0;
+            if (placements != null)
+            {
+                foreach (var p in placements)
+                {
+                    if (p == null || p.slotIndex < 0 || p.slotIndex >= slots.Count || slots[p.slotIndex].locked) continue;
+                    int pet = pets.FindIndex(x => x.displayName == p.petName);
+                    if (pet < 0 || pets[pet].locked || pets[pet].atFarm || SlotOf(pet) >= 0) continue;
+                    slotPet[p.slotIndex] = pet;
+                    slotOrder[p.slotIndex] = ++placeCounter;
+                }
+            }
+            Refresh();
         }
 
         /// <summary>해당 종류에서 잠기지 않은 칸 수.</summary>
