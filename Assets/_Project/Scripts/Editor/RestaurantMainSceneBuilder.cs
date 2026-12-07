@@ -111,17 +111,18 @@ namespace Farm.Editor
             Debug.Log($"[RestaurantMainSceneBuilder] {ScenePath} 생성 완료. Play로 확인하세요.");
         }
 
-        /// <summary>펫 시스템이 생기기 전까지 쓰는 임시 펫 (노션 4-2 시작 펫 + 손님 펫).</summary>
+        /// <summary>펫 시스템이 생기기 전까지 쓰는 임시 펫.</summary>
         private static List<PrepScreenView.PetInfo> DefaultPets()
         {
             return new List<PrepScreenView.PetInfo>
             {
-                new PrepScreenView.PetInfo { displayName = "화롱", element = Element.Fire,  affinityLevel = 3 },
-                new PrepScreenView.PetInfo { displayName = "포포", element = Element.Wind,  affinityLevel = 4 },
-                new PrepScreenView.PetInfo { displayName = "모찌", element = Element.Earth, affinityLevel = 5, atFarm = true },
-                new PrepScreenView.PetInfo { displayName = "뭉치", element = Element.Earth, affinityLevel = 3 },
-                new PrepScreenView.PetInfo { displayName = "토토", element = Element.Fire,  affinityLevel = 4 },
-                new PrepScreenView.PetInfo { displayName = "루루", element = Element.Water, affinityLevel = 5 },
+                // 시작 펫 3마리 (노션 4-2). 뭉치·토토는 손님으로 와서 계약해야 하므로 아직 잠김.
+                new PrepScreenView.PetInfo { displayName = "화롱", element = Element.Fire,  affinityLevel = 1 },
+                new PrepScreenView.PetInfo { displayName = "포포", element = Element.Wind,  affinityLevel = 1 },
+                new PrepScreenView.PetInfo { displayName = "모찌", element = Element.Earth, affinityLevel = 1, atFarm = true },
+                new PrepScreenView.PetInfo { displayName = "???", locked = true },
+                new PrepScreenView.PetInfo { displayName = "???", locked = true },
+                new PrepScreenView.PetInfo { displayName = "???", locked = true },
                 new PrepScreenView.PetInfo { displayName = "???", locked = true },
                 new PrepScreenView.PetInfo { displayName = "???", locked = true },
             };
