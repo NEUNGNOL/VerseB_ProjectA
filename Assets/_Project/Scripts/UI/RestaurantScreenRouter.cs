@@ -36,7 +36,7 @@ namespace Farm.UI
 
         [Header("연출 시간")]
         [SerializeField] private float plateShowTime = 1.8f;  // 완성 화면을 보여준 뒤 자동 서빙
-        [SerializeField] private float reactionTime = 1.6f;   // 서빙 후 반응을 보여준 뒤 다음 손님
+        [SerializeField] private float servedShowTime = 0.8f; // 서빙 결과를 조리 화면에서 잠깐 보여준 뒤 손님 반응으로
 
         private UiScreen current;
         public bool IsCooking => current == UiScreen.Cook;
@@ -48,7 +48,6 @@ namespace Farm.UI
         private DaySummary pendingSummary;
         private List<IngredientAmount> picked;
         private float cookStartTime;
-        private string lastReaction = string.Empty;
         private Coroutine serveRoutine;
         private readonly List<IngredientData> ingredients = new List<IngredientData>();
         private readonly HashSet<RecipeData> discovered = new HashSet<RecipeData>();
@@ -152,7 +151,6 @@ namespace Farm.UI
             trays.RefillAll();
 
             pendingSummary = null;
-            lastReaction = string.Empty;
             session = new DaySession(new FixedCustomerSource(customers), recipes, trays, rewardRules);
             session.DayEnded += s => pendingSummary = s;
             session.Begin(); // 첫 주문이 만들어진다
@@ -166,7 +164,7 @@ namespace Farm.UI
         {
             Go(UiScreen.Order);
             header.ShowBusiness(day, Clock(session.CustomerIndex), "--%");
-            orderScreen.Show(session.CurrentOrder, lastReaction);
+            orderScreen.PresentOrder(session.CurrentOrder);
         }
 
         // ---------- B. 조리 ----------
@@ -218,13 +216,20 @@ namespace Farm.UI
 
             gold += record.Price + record.Tip;
             header.SetGold(gold);
-            lastReaction = $"{customer.DisplayName}: {ReactionText.Get(record.Grade, customer.Species)}";
-            cookScreen.ShowServed($"{ReactionText.GradeName(record.Grade)}!  +{record.Price + record.Tip}G\n" +
-                                  ReactionText.Get(record.Grade, customer.Species));
+            string headline = $"{ReactionText.GradeName(record.Grade)}!  +{record.Price + record.Tip}G";
+            string line = ReactionText.Get(record.Grade, customer.Species);
+            if (customer.Species == Species.Human) line = $"\"{line}\""; // 펫은 (행동 묘사) 그대로
+            cookScreen.ShowServed(headline);
 
-            yield return new WaitForSeconds(reactionTime);
-            if (session.IsFinished) ShowSettlement();
-            else ShowOrder();
+            yield return new WaitForSeconds(servedShowTime);
+
+            // 카운터로 돌아와 손님 반응 → 퇴장 → 다음 손님 등장 (또는 정산)
+            Go(UiScreen.Order);
+            orderScreen.PlayReaction(customer, record.Grade, headline, line, () =>
+            {
+                if (session.IsFinished) ShowSettlement();
+                else ShowOrder();
+            });
         }
 
         // ---------- 정산 ----------
