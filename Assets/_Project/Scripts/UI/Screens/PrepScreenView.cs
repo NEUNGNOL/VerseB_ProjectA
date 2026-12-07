@@ -7,11 +7,11 @@ using UnityEngine.UI;
 
 namespace Farm.UI
 {
+    /// <summary>주방 펫 칸 (노션 1-6): 재료 트레이 2–3, 조리 도구(프라이팬) 1.</summary>
     public enum KitchenSlotKind
     {
-        Tray,  // STEP1 재료 트레이: 펫이 있으면 자동 보충
-        Board, // STEP2 도마: 펫이 있으면 손질 미니게임 생략
-        Pan    // STEP3 프라이팬: 펫이 있으면 불 조리 미니게임 생략
+        Tray, // 재료 트레이: 펫이 있으면 비었을 때 창고에서 자동 보충
+        Pan   // 프라이팬: 펫이 있으면 굽기·볶기 가속
     }
 
     /// <summary>
@@ -100,16 +100,12 @@ namespace Farm.UI
             {
                 slots.Add(BuildSlot($"Tray{i + 1}", KitchenSlotKind.Tray, new Vector2(-10 + i * 150, 230), locked: i == 2));
             }
-            UiFactory.Tag(transform, "TrayNote", "펫: 자동 보충", new Vector2(540, 230), 180);
+            UiFactory.Tag(transform, "TrayNote", "펫: 비면 창고에서 자동 보충", new Vector2(600, 230), 280);
 
-            UiFactory.Label(transform, "Step2Title", "STEP 2  도마", 26, new Vector2(140, 120),
+            UiFactory.Label(transform, "Step2Title", "STEP 2  프라이팬", 26, new Vector2(140, 100),
                 new Vector2(400, 40), UiTheme.Text, TextAlignmentOptions.Left);
-            slots.Add(BuildSlot("Board", KitchenSlotKind.Board, new Vector2(-10, 30), false));
-            UiFactory.Tag(transform, "BoardNote", "도마 · 프라이팬 펫: 미니게임 생략", new Vector2(280, 30), 360);
-
-            UiFactory.Label(transform, "Step3Title", "STEP 3  프라이팬", 26, new Vector2(140, -80),
-                new Vector2(400, 40), UiTheme.Text, TextAlignmentOptions.Left);
-            slots.Add(BuildSlot("Pan", KitchenSlotKind.Pan, new Vector2(-10, -170), false));
+            slots.Add(BuildSlot("Pan", KitchenSlotKind.Pan, new Vector2(-10, 10), false));
+            UiFactory.Tag(transform, "PanNote", "펫: 굽기·볶기 가속", new Vector2(250, 10), 240);
 
             startButton = UiFactory.CreateButton(transform, "StartButton", "영업 시작", new Vector2(640, -340),
                 new Vector2(300, 90), UiTheme.Green, UiTheme.TextLight, 34);
@@ -179,14 +175,24 @@ namespace Farm.UI
             Refresh();
         }
 
-        /// <summary>해당 종류의 주방 칸에 펫이 하나라도 있으면 그 펫 이름, 없으면 null.</summary>
-        public string PetAt(KitchenSlotKind kind)
+        /// <summary>해당 종류의 index번째 칸(잠긴 칸 포함)에 있는 펫 이름. 없으면 null.</summary>
+        public string PetAt(KitchenSlotKind kind, int index = 0)
         {
+            int n = 0;
             for (int i = 0; i < slots.Count; i++)
             {
-                if (slots[i].kind == kind && slotPet[i] >= 0) return pets[slotPet[i]].displayName;
+                if (slots[i].kind != kind) continue;
+                if (n++ == index) return slotPet[i] >= 0 ? pets[slotPet[i]].displayName : null;
             }
             return null;
+        }
+
+        /// <summary>해당 종류에서 잠기지 않은 칸 수.</summary>
+        public int OpenSlotCount(KitchenSlotKind kind)
+        {
+            int n = 0;
+            foreach (var s in slots) if (s.kind == kind && !s.locked) n++;
+            return n;
         }
 
         private void SelectPet(int index)
