@@ -71,7 +71,7 @@ namespace Farm.UI
         [SerializeField] private float stepDelay = 0.35f;
         [SerializeField] private float petAutoTime = 1.0f;
 
-        /// <summary>그릇이 다 차서(또는 "이대로 조리") 재료가 정해졌을 때.</summary>
+        /// <summary>[조리 시작]을 눌러 재료가 정해졌을 때.</summary>
         public event Action<List<IngredientAmount>> IngredientsConfirmed;
         public event Action PrepFinished;
         public event Action FireFinished;
@@ -153,9 +153,9 @@ namespace Farm.UI
                 bowlSlots[i] = UiFactory.CreateButton(bowlImg.transform, $"BowlSlot{i + 1}", "+", new Vector2(-110 + i * 220, -20),
                     new Vector2(170, 170), UiTheme.Panel, UiTheme.Text, 30, true, true);
             }
-            UiFactory.Tag(root, "BowlNote", "모든 칸이 차면 자동 이동 · 칸 탭 = 빼기", new Vector2(420, -170), 420);
-            cookNowButton = UiFactory.CreateButton(root, "CookNowButton", "이대로 조리 (임시)", new Vector2(420, -250),
-                new Vector2(300, 60), UiTheme.Orange, UiTheme.TextLight, 24);
+            UiFactory.Tag(root, "BowlNote", "칸 탭 = 빼기 · 담고 나서 [조리 시작]", new Vector2(420, -170), 420);
+            cookNowButton = UiFactory.CreateButton(root, "CookStartButton", "조리 시작", new Vector2(420, -250),
+                new Vector2(300, 70), UiTheme.Green, UiTheme.TextLight, 28);
         }
 
         private void BuildPrepStation(Transform root)
@@ -234,6 +234,7 @@ namespace Farm.UI
                 bowlSlots[i].onClick.AddListener(() => RemoveFromBowl(captured));
             }
             cookNowButton.onClick.AddListener(ConfirmIngredients);
+            cookNowButton.GetComponentInChildren<TMP_Text>().text = "조리 시작"; // 예전에 만든 씬도 이름이 바뀌도록
             boardButton.onClick.AddListener(TapBoard);
             panButton.onClick.AddListener(TapPan);
             retryButton.onClick.AddListener(() => RetryPressed?.Invoke());
@@ -345,8 +346,7 @@ namespace Farm.UI
             {
                 if (bowl[i] != null) continue;
                 bowl[i] = ingredient;
-                RefreshIngredients();
-                if (bowl[bowl.Length - 1] != null) ConfirmIngredients(); // 모든 칸이 차면 자동 이동
+                RefreshIngredients(); // 다 차도 자동으로 넘어가지 않는다. [조리 시작]을 눌러야 넘어간다.
                 return;
             }
         }
@@ -364,6 +364,7 @@ namespace Farm.UI
             if (Step != CookStep.Ingredients) return;
             var picked = PickedFromBowl();
             if (picked.Count == 0) return;
+            cookNowButton.gameObject.SetActive(false); // 연타 방지
             StartCoroutine(AfterDelay(() => IngredientsConfirmed?.Invoke(picked)));
         }
 
@@ -398,10 +399,8 @@ namespace Farm.UI
                 label.text = bowl[i] != null ? bowl[i].DisplayName : "+";
                 ((Image)bowlSlots[i].targetGraphic).color = bowl[i] != null ? UiTheme.Cream : UiTheme.Panel;
             }
-            // 그릇이 덜 찼어도 지금 담은 재료가 레시피와 맞으면 "이대로 조리" 허용 (1재료 요리용 임시 버튼)
-            var picked = PickedFromBowl();
-            cookNowButton.gameObject.SetActive(picked.Count > 0 && bowl[bowl.Length - 1] == null
-                                               && CookingJudge.FindRecipe(picked, recipes) != null);
+            // 재료를 1개 이상 담으면 [조리 시작] 표시. 레시피에 없는 조합도 조리할 수 있다 (판정에서 실패).
+            cookNowButton.gameObject.SetActive(PickedFromBowl().Count > 0);
         }
 
         // ----- 2. 손질 -----
