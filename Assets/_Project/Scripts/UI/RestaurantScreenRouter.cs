@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Farm.Data;
 using Farm.Restaurant;
+using Farm.Save;
 using UnityEngine;
 
 namespace Farm.UI
@@ -29,6 +30,9 @@ namespace Farm.UI
         [SerializeField] private OrderScreenView orderScreen;
         [SerializeField] private CookScreenView cookScreen;
         [SerializeField] private SettlementScreenView settlementScreen;
+
+        [Header("저장 (비워 두면 저장 안 함)")]
+        [SerializeField] private SaveSystem saveSystem;
 
         [Header("연출 시간")]
         [SerializeField] private float plateShowTime = 1.8f;  // 완성 화면을 보여준 뒤 자동 서빙
@@ -65,10 +69,53 @@ namespace Farm.UI
             cookScreen.PrepFinished += () => cookScreen.ShowStep(CookStep.Fire);
             cookScreen.FireFinished += OnFireFinished;
             cookScreen.RetryPressed += OnRetry;
-            settlementScreen.NextDayPressed += () => { day++; ShowPrep(); };
+            settlementScreen.NextDayPressed += OnNextDay;
 
-            header.SetGold(gold);
+            if (saveSystem == null)
+            {
+                header.SetGold(gold);
+                ShowPrep();
+                return;
+            }
+            prepScreen.gameObject.SetActive(false);
+            saveSystem.Load(data =>
+            {
+                ApplySave(data);
+                header.SetGold(gold);
+                ShowPrep();
+            });
+        }
+
+        // ---------- 저장 ----------
+
+        /// <summary>하루 정산 후 [다음 날]: 날짜를 넘기고 자동 저장.</summary>
+        private void OnNextDay()
+        {
+            day++;
+            if (saveSystem != null) saveSystem.Save(CaptureSave());
             ShowPrep();
+        }
+
+        private SaveData CaptureSave()
+        {
+            var data = new SaveData { day = day, gold = gold };
+            foreach (var r in discovered) data.discoveredRecipeIds.Add(r.Id);
+            data.petPlacements = prepScreen.GetPlacements();
+            return data;
+        }
+
+        private void ApplySave(SaveData data)
+        {
+            if (data == null) return; // 저장 없음 → 1일차부터
+            day = data.day;
+            gold = data.gold;
+            discovered.Clear();
+            foreach (var id in data.discoveredRecipeIds)
+            {
+                var recipe = recipes.Find(r => r != null && r.Id == id);
+                if (recipe != null) discovered.Add(recipe);
+            }
+            prepScreen.ApplyPlacements(data.petPlacements);
         }
 
         private void Go(UiScreen next)
