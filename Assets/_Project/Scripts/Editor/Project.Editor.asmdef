@@ -1,7 +1,7 @@
 {
     "name": "Project.Editor",
     "rootNamespace": "Farm.Editor",
-    "references": ["Project.Runtime", "UnityEngine.UI"],
+    "references": ["Project.Runtime", "UnityEngine.UI", "Unity.TextMeshPro"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
