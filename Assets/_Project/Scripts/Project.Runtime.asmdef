@@ -1,7 +1,7 @@
 {
     "name": "Project.Runtime",
     "rootNamespace": "Farm",
-    "references": ["UnityEngine.UI"],
+    "references": ["UnityEngine.UI", "Unity.TextMeshPro"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

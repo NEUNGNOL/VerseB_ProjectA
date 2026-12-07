@@ -1,5 +1,6 @@
 using Farm.Data;
 using Farm.UI;
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -10,12 +11,13 @@ namespace Farm.Editor
 {
     /// <summary>
     /// M2 테스트 씬을 코드로 만든다. 먼저 "테스트 데이터 생성"을 실행해야 한다.
-    /// UI는 레거시 uGUI Text로 만든다 (한글은 에디터에서 OS 폰트 대체로 보임. WebGL 전에 한글 폰트 교체 필요).
+    /// UI 텍스트는 TextMeshPro + 한글 Static 폰트 에셋(KOMACON SDF, 2,350자)으로 만든다.
     /// </summary>
     public static class RestaurantSceneBuilder
     {
         private const string DataRoot = "Assets/_Project/Data/Test";
         private const string ScenePath = "Assets/_Project/Scenes/RestaurantTest.unity";
+        private const string FontPath = "Assets/_Project/Font/KOMACON SDF.asset";
 
         [MenuItem("Tools/Farm/테스트 레스토랑 씬 만들기")]
         public static void Build()
@@ -27,7 +29,13 @@ namespace Farm.Editor
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
+            if (font == null)
+            {
+                Debug.LogWarning($"[RestaurantSceneBuilder] {FontPath} 이(가) 없어 TMP 기본 폰트를 씁니다. " +
+                                 "한글이 □로 보이면 Font Asset Creator로 폰트 에셋을 먼저 만드세요.");
+                font = TMP_Settings.defaultFontAsset;
+            }
 
             // Canvas · EventSystem
             var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -104,24 +112,25 @@ namespace Farm.Editor
             Debug.Log($"[RestaurantSceneBuilder] {ScenePath} 생성 완료. Play로 확인하세요.");
         }
 
-        private static Text MakeText(Transform parent, string name, Font font, int size, Vector2 pos, Vector2 box)
+        private static TextMeshProUGUI MakeText(Transform parent, string name, TMP_FontAsset font, int size, Vector2 pos, Vector2 box)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
             go.transform.SetParent(parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchoredPosition = pos;
             rect.sizeDelta = box;
-            var text = go.GetComponent<Text>();
-            text.font = font;
+            var text = go.GetComponent<TextMeshProUGUI>();
+            if (font != null) text.font = font;
             text.fontSize = size;
-            text.alignment = TextAnchor.MiddleCenter;
+            text.alignment = TextAlignmentOptions.Center;
             text.color = Color.white;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.enableWordWrapping = true;
+            text.overflowMode = TextOverflowModes.Overflow;
+            text.raycastTarget = false;
             return text;
         }
 
-        private static Button MakeButton(Transform parent, string name, Font font, string label, Vector2 pos)
+        private static Button MakeButton(Transform parent, string name, TMP_FontAsset font, string label, Vector2 pos)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
