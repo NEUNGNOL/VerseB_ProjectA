@@ -8,58 +8,67 @@ using UnityEngine.UI;
 namespace Farm.UI
 {
     /// <summary>
-    /// A. 주문 화면: 손님(인간·펫) + 종족 배지 + 말풍선(인간 = 대사, 펫 = 그림) + [오케이].
-    /// 손님 그림은 아트가 나오기 전까지 흰 실루엣으로 둔다.
+    /// A. 주문 화면 (카운터 구도): 손님이 왼쪽에서 걸어 들어와 카운터 뒤에 서고,
+    /// 말풍선으로 주문한 뒤 [오케이]. 서빙 후에는 같은 자리에서 반응하고 오른쪽으로 나간다.
+    /// 손님 그림은 CustomerData.Portrait가 있으면 그것을, 없으면 도형 캐릭터를 쓴다.
     /// </summary>
     public class OrderScreenView : MonoBehaviour
     {
+        [SerializeField] private CustomerView customer;
         [SerializeField] private TMP_Text nameText;
-        [SerializeField] private TMP_Text speciesBadge;
+        [SerializeField] private GameObject bubble;
         [SerializeField] private TMP_Text bubbleText;
         [SerializeField] private TMP_Text typeText;
-        [SerializeField] private TMP_Text reactionText;
         [SerializeField] private Button okButton;
         [SerializeField] private TMP_Text recallText;
 
         public event Action OkPressed;
+
+        private static readonly Vector2 CustomerFeet = new Vector2(-480, -505); // 화면 아래 끝 (카운터가 하반신을 가린다)
 
         public void Build()
         {
             var bg = gameObject.AddComponent<Image>();
             bg.color = UiTheme.Floor;
 
-            // 벽과 바닥
+            // 벽
             var wall = UiFactory.Box(transform, "Wall", new Vector2(0, 110), new Vector2(1920, 760), UiTheme.Background, false);
             wall.raycastTarget = false;
 
-            // 손님 실루엣
-            var head = UiFactory.Circle(transform, "CustomerHead", new Vector2(-560, 140), 220, Color.white, true);
-            head.raycastTarget = false;
-            var body = UiFactory.Box(transform, "CustomerBody", new Vector2(-560, -200), new Vector2(340, 440), Color.white, true, true);
-            body.raycastTarget = false;
-            nameText = UiFactory.Label(transform, "CustomerName", "손님", 30, new Vector2(-560, -440),
-                new Vector2(400, 50), UiTheme.Text);
+            // 손님 (카운터보다 먼저 그려서 카운터 뒤에 선다)
+            var customerRoot = UiFactory.Rect(transform, "Customer", CustomerFeet, new Vector2(360, 10));
+            customer = customerRoot.gameObject.AddComponent<CustomerView>();
+            customer.Build();
 
-            var badge = UiFactory.Box(transform, "SpeciesBadge", new Vector2(-560, 300), new Vector2(140, 46), UiTheme.Cream, true, true);
-            speciesBadge = UiFactory.Label(badge.transform, "Text", "인간", 22, Vector2.zero, new Vector2(140, 46), UiTheme.Text);
-            UiFactory.Tag(transform, "BadgeNote", "종족 배지 탭 → 지식 카드 (예정)", new Vector2(-560, 360), 330);
+            // 카운터
+            var counter = UiFactory.Box(transform, "Counter", new Vector2(0, -330), new Vector2(1920, 340), UiTheme.Wood, false);
+            counter.raycastTarget = false;
+            var counterTop = UiFactory.Box(transform, "CounterTop", new Vector2(0, -170), new Vector2(1920, 24), UiTheme.Line, false);
+            counterTop.raycastTarget = false;
 
-            // 말풍선
-            var bubble = UiFactory.Box(transform, "Bubble", new Vector2(250, 220), new Vector2(820, 200), Color.white, true, true);
-            bubbleText = UiFactory.Label(bubble.transform, "Text", "\"...\"", 34, Vector2.zero, new Vector2(760, 180), UiTheme.Text);
-            typeText = UiFactory.Label(transform, "OrderType", "재료형", 20, new Vector2(-70, 345),
-                new Vector2(200, 30), UiTheme.Header, TextAlignmentOptions.Left);
-            var tail = UiFactory.Box(transform, "BubbleTail", new Vector2(-180, 160), new Vector2(60, 60), Color.white, false);
+            var nameTag = UiFactory.Box(transform, "NameTag", new Vector2(-480, -250), new Vector2(300, 60), UiTheme.Cream, true, true);
+            nameText = UiFactory.Label(nameTag.transform, "Text", "손님", 30, Vector2.zero, new Vector2(290, 56), UiTheme.Text);
+            UiFactory.Tag(transform, "BadgeNote", "종족 배지 탭 → 지식 카드 (예정)", new Vector2(-480, 330), 330);
+
+            // 말풍선 (꼬리는 말풍선 왼쪽 가장자리 뒤에서 손님 머리 쪽으로 튀어나온다)
+            var bubbleRoot = UiFactory.Rect(transform, "BubbleRoot", Vector2.zero, new Vector2(1920, 1010));
+            bubble = bubbleRoot.gameObject;
+            var tail = UiFactory.Box(bubbleRoot, "BubbleTail", new Vector2(-105, 220), new Vector2(70, 70), Color.white, false, true);
             tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
-            tail.transform.SetSiblingIndex(bubble.transform.GetSiblingIndex());
+            tail.raycastTarget = false;
+            var box = UiFactory.Box(bubbleRoot, "Bubble", new Vector2(300, 250), new Vector2(820, 200), Color.white, true, true);
+            box.raycastTarget = false;
+            // 꼬리의 테두리가 말풍선 안쪽으로 보이지 않게 말풍선 위에 흰 패치를 덮는다
+            var patch = UiFactory.Box(bubbleRoot, "TailPatch", new Vector2(-108, 220), new Vector2(22, 66), Color.white, false);
+            patch.raycastTarget = false;
+            bubbleText = UiFactory.Label(box.transform, "Text", "\"...\"", 34, Vector2.zero, new Vector2(760, 180), UiTheme.Text);
+            typeText = UiFactory.Label(bubbleRoot, "OrderType", "재료형", 22, new Vector2(-80, 375),
+                new Vector2(500, 34), UiTheme.Header, TextAlignmentOptions.Left);
 
-            okButton = UiFactory.CreateButton(transform, "OkButton", "오케이", new Vector2(250, 20), new Vector2(260, 90),
+            okButton = UiFactory.CreateButton(transform, "OkButton", "오케이", new Vector2(300, 40), new Vector2(260, 90),
                 UiTheme.Cream, UiTheme.Text, 36, false, true);
 
-            reactionText = UiFactory.Label(transform, "Reaction", "", 26, new Vector2(250, -120),
-                new Vector2(820, 120), UiTheme.Header);
-
-            // 주문 다시 보기 카드
+            // 주문 다시 보기 카드 (카운터 위)
             UiFactory.Tag(transform, "RecallNote", "주문 다시 보기", new Vector2(760, -110), 180);
             var recall = UiFactory.Box(transform, "RecallCard", new Vector2(760, -250), new Vector2(200, 220), Color.white, true, true);
             recallText = UiFactory.Label(recall.transform, "Text", "!", 80, Vector2.zero, new Vector2(180, 200), UiTheme.Text);
@@ -67,22 +76,54 @@ namespace Farm.UI
 
         private void Awake()
         {
-            okButton.onClick.AddListener(() => OkPressed?.Invoke());
+            okButton.onClick.AddListener(() =>
+            {
+                okButton.interactable = false;
+                OkPressed?.Invoke();
+            });
         }
 
-        /// <summary>새 주문 표시. lastReaction은 바로 전 손님 반응(없으면 빈 문자열).</summary>
-        public void Show(Order order, string lastReaction)
+        /// <summary>새 손님 등장 → 도착하면 말풍선과 [오케이]를 보여준다.</summary>
+        public void PresentOrder(Order order)
         {
             gameObject.SetActive(true);
             nameText.text = order.Customer.DisplayName;
-            speciesBadge.text = order.Customer.Species == Species.Pet ? "펫" : "인간";
-            typeText.text = OrderTexts.TypeName(order.Type);
-            bubbleText.text = OrderTexts.Bubble(order);
-            reactionText.text = lastReaction ?? string.Empty;
-            okButton.interactable = true;
+            SetBubbleVisible(false);
+            customer.PlayEnter(order.Customer, () =>
+            {
+                typeText.text = OrderTexts.TypeName(order.Type);
+                bubbleText.text = OrderTexts.Bubble(order);
+                SetBubbleVisible(true);
+                okButton.gameObject.SetActive(true);
+                okButton.interactable = true;
+            });
+        }
+
+        /// <summary>서빙 후: 같은 손님이 반응 대사 + 동작 → 오른쪽으로 퇴장 → done.</summary>
+        public void PlayReaction(CustomerData who, JudgeGrade grade, string headline, string line, Action done)
+        {
+            gameObject.SetActive(true);
+            nameText.text = who.DisplayName;
+            customer.StandAt(who);
+            typeText.text = headline;
+            bubbleText.text = line;
+            SetBubbleVisible(true);
+            okButton.gameObject.SetActive(false);
+            customer.PlayReaction(grade, () =>
+            {
+                SetBubbleVisible(false);
+                nameText.text = string.Empty;
+                customer.PlayExit(done);
+            });
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        private void SetBubbleVisible(bool visible)
+        {
+            bubble.SetActive(visible);
+            if (!visible) okButton.gameObject.SetActive(false);
+        }
     }
 
     /// <summary>주문 표시용 문자열 (주문 화면과 조리 화면의 손님 노트가 같이 쓴다).</summary>
