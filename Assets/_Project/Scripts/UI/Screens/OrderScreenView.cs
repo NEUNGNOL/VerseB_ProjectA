@@ -92,6 +92,8 @@ namespace Farm.UI
             {
                 typeText.text = string.Empty; // 주문 유형은 데이터에만 둔다 (화면에 표시하지 않음)
                 bubbleText.text = OrderTexts.Bubble(order);
+                // 그림형(펫) 주문은 원하는 재료 그림을 말풍선 왼쪽에 보여준다
+                SetBubbleIcon(order.IsPicture && order.WantedIngredient != null ? order.WantedIngredient.Icon : null);
                 SetBubbleVisible(true);
                 okButton.gameObject.SetActive(true);
                 okButton.interactable = true;
@@ -106,6 +108,7 @@ namespace Farm.UI
             customer.StandAt(who);
             typeText.text = headline;
             bubbleText.text = line;
+            SetBubbleIcon(null);
             SetBubbleVisible(true);
             okButton.gameObject.SetActive(false);
             customer.PlayReaction(grade, () =>
@@ -117,6 +120,13 @@ namespace Farm.UI
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        private void SetBubbleIcon(Sprite icon)
+        {
+            UiFactory.SetIcon(bubbleText.transform.parent, "WantIcon", icon, new Vector2(-310, 0), 160);
+            bubbleText.rectTransform.anchoredPosition = icon != null ? new Vector2(90, 0) : Vector2.zero;
+            bubbleText.rectTransform.sizeDelta = icon != null ? new Vector2(580, 180) : new Vector2(760, 180);
+        }
 
         private void SetBubbleVisible(bool visible)
         {

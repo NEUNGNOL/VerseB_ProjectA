@@ -272,7 +272,9 @@ namespace Farm.UI
                 var pet = has ? pets[i] : null;
                 bool unknown = !has || pet.locked;
 
-                card.initial.text = unknown ? "?" : UiFactory.FirstLetter(pet.displayName);
+                var art = unknown ? null : PetArt.Get(pet.element);
+                UiFactory.SetIcon(card.initial.transform.parent, "PetIcon", art, Vector2.zero, 130);
+                card.initial.text = unknown ? "?" : (art != null ? string.Empty : UiFactory.FirstLetter(pet.displayName));
                 card.level.text = unknown ? "잠김" : $"교감 Lv.{pet.affinityLevel}";
                 card.elementDot.gameObject.SetActive(!unknown);
                 if (!unknown) card.elementDot.color = UiTheme.ElementColor(pet.element);
@@ -300,7 +302,9 @@ namespace Farm.UI
                     continue;
                 }
                 bool filled = slotPet[i] >= 0;
-                s.label.text = filled ? UiFactory.FirstLetter(pets[slotPet[i]].displayName) : "+";
+                var slotArt = filled ? PetArt.Get(pets[slotPet[i]].element) : null;
+                UiFactory.SetIcon(s.circle.transform, "PetIcon", slotArt, Vector2.zero, s.circle.rectTransform.rect.width * 0.9f);
+                s.label.text = filled ? (slotArt != null ? string.Empty : UiFactory.FirstLetter(pets[slotPet[i]].displayName)) : "+";
                 s.circle.color = filled ? UiTheme.Cream : UiTheme.Panel;
                 s.heart.gameObject.SetActive(filled);
             }
