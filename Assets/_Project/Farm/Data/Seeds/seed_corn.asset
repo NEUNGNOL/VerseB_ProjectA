@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2f77be5e4cacd4f93be264e089313b, type: 3}
+  m_Name: seed_corn
+  m_EditorClassIdentifier: 
+  id: seed_corn
+  displayName: "\uC625\uC218\uC218 \uC528\uC557"
+  description: "\uC54C\uC774 \uAF49 \uCC2C \uC625\uC218\uC218\uAC00 \uC790\uB77C\uB294
+    \uC528\uC557. \uAD6C\uC774\uB098 \uC218\uD504\uC5D0 \uC798 \uC5B4\uC6B8\uB9B0\uB2E4."
+  price: 20
+  maxPerPurchase: 99
+  isVisible: 1
+  displayOrder: 30
+  unlockCondition:
+    type: 0
+    requiredLevel: 1
+  growthMinutes: 30
+  cropId: ing_corn
+  harvestAmount: 2
+  cropElement: 4
+  icon: {fileID: 0}
+  cropIcon: {fileID: 0}
+  growthStageSprites: []

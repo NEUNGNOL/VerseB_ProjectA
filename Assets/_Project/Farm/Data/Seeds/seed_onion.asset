@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2f77be5e4cacd4f93be264e089313b, type: 3}
+  m_Name: seed_onion
+  m_EditorClassIdentifier: 
+  id: seed_onion
+  displayName: "\uC591\uD30C \uC528\uC557"
+  description: "\uC694\uB9AC\uC758 \uB2E8\uB9DB\uACFC \uD5A5\uC744 \uC0B4\uB824 \uC8FC\uB294
+    \uC591\uD30C \uC528\uC557."
+  price: 25
+  maxPerPurchase: 99
+  isVisible: 1
+  displayOrder: 100
+  unlockCondition:
+    type: 0
+    requiredLevel: 1
+  growthMinutes: 35
+  cropId: ing_onion
+  harvestAmount: 3
+  cropElement: 3
+  icon: {fileID: 0}
+  cropIcon: {fileID: 0}
+  growthStageSprites: []
