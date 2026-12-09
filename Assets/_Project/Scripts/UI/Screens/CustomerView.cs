@@ -85,9 +85,25 @@ namespace Farm.UI
             var badge = UiFactory.Box(figure, "SpeciesBadge", new Vector2(0, 740), new Vector2(120, 42), UiTheme.Cream, true, true);
             speciesBadge = UiFactory.Label(badge.transform, "Text", "인간", 20, Vector2.zero, new Vector2(120, 42), UiTheme.Text);
             emote = UiFactory.Label(figure, "Emote", "", 72, new Vector2(150, 700), new Vector2(160, 100), UiTheme.Pink);
+            AnchorToFeet();
+        }
+
+        /// <summary>
+        /// 캐릭터 안의 좌표를 발밑(Figure 아래 가운데) 기준으로 맞춘다.
+        /// 예전 씬은 가운데 기준이라 380만큼 위로 떠 있었다 → 실행 시에도 고쳐 준다.
+        /// </summary>
+        private void AnchorToFeet()
+        {
+            var feet = new Vector2(0.5f, 0f);
+            foreach (var rt in new[] { shapeRoot, portrait.rectTransform, (RectTransform)speciesBadge.transform.parent, emote.rectTransform })
+            {
+                rt.anchorMin = rt.anchorMax = feet;
+            }
         }
 
         // ---------- 런타임 ----------
+
+        private void Awake() => AnchorToFeet();
 
         /// <summary>손님 모습을 데이터에 맞춘다 (사람: 피부 + 옷 색, 펫: 털 색 + 귀 + 작게).</summary>
         public void SetAppearance(CustomerData customer)
