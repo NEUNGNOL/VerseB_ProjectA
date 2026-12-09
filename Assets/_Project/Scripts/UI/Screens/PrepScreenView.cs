@@ -275,6 +275,8 @@ namespace Farm.UI
                 var art = unknown ? null : PetArt.Get(pet.element);
                 UiFactory.SetIcon(card.initial.transform.parent, "PetIcon", art, Vector2.zero, 130);
                 card.initial.text = unknown ? "?" : (art != null ? string.Empty : UiFactory.FirstLetter(pet.displayName));
+                // 그림이 있으면 원형 바탕을 지우고 그림만 보여준다 (잠긴 칸은 원형 그대로)
+                ShowCircle(card.initial.transform.parent.GetComponent<Image>(), art == null, UiTheme.Cream);
                 card.level.text = unknown ? "잠김" : $"교감 Lv.{pet.affinityLevel}";
                 card.elementDot.gameObject.SetActive(!unknown);
                 if (!unknown) card.elementDot.color = UiTheme.ElementColor(pet.element);
@@ -305,9 +307,18 @@ namespace Farm.UI
                 var slotArt = filled ? PetArt.Get(pets[slotPet[i]].element) : null;
                 UiFactory.SetIcon(s.circle.transform, "PetIcon", slotArt, Vector2.zero, s.circle.rectTransform.rect.width * 0.9f);
                 s.label.text = filled ? (slotArt != null ? string.Empty : UiFactory.FirstLetter(pets[slotPet[i]].displayName)) : "+";
-                s.circle.color = filled ? UiTheme.Cream : UiTheme.Panel;
+                ShowCircle(s.circle, slotArt == null, filled ? UiTheme.Cream : UiTheme.Panel);
                 s.heart.gameObject.SetActive(filled);
             }
+        }
+
+        /// <summary>원형 바탕(과 테두리)을 보이거나 숨긴다. 숨겨도 탭은 그대로 받는다.</summary>
+        private static void ShowCircle(Image circle, bool visible, Color color)
+        {
+            if (circle == null) return;
+            circle.color = visible ? color : Color.clear;
+            var outline = circle.GetComponent<Outline>();
+            if (outline != null) outline.enabled = visible;
         }
 
         private int SlotOf(int petIndex)
