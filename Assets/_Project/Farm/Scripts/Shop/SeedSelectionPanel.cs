@@ -24,10 +24,11 @@ namespace ProjectA.Farm
         private readonly List<SeedItemCard> cards = new List<SeedItemCard>();
         private List<SeedData> seeds = new List<SeedData>();
         private SaveData data;
-        private string selectedId;
+        private Func<string, bool> isSelected = _ => false;
         private bool initialized;
 
-        public event Action<SeedData> SeedSelected;
+        /// <summary>카드를 눌렀을 때. 선택(담기/빼기)은 장바구니가 결정하고, 잠긴 씨앗은 여기서 걸러 보내지 않는다.</summary>
+        public event Action<SeedData> SeedClicked;
 
         public int CurrentPage { get; private set; }
         public int PageCount => SeedShopRules.PageCount(seeds.Count, PerPage);
@@ -65,7 +66,6 @@ namespace ProjectA.Farm
         {
             seeds = shopSeeds ?? new List<SeedData>();
             data = saveData;
-            if (selectedId != null && seeds.Find(s => s.Id == selectedId) == null) selectedId = null;
             ShowPage(SeedShopRules.ClampPage(CurrentPage, seeds.Count, PerPage));
         }
 
@@ -88,7 +88,7 @@ namespace ProjectA.Farm
                 {
                     var seed = seeds[index];
                     bool locked = !SeedShopRules.IsUnlocked(seed, data);
-                    cards[i].Bind(seed, locked, gold >= seed.Price, seed.Id == selectedId);
+                    cards[i].Bind(seed, locked, gold >= seed.Price, isSelected(seed.Id));
                 }
                 else cards[i].Clear();
             }
@@ -99,17 +99,24 @@ namespace ProjectA.Farm
         public void NextPage() => ShowPage(CurrentPage + 1);
         public void PreviousPage() => ShowPage(CurrentPage - 1);
 
-        public void ClearSelection()
+        /// <summary>선택 상태를 어디서 읽을지 (씨앗 ID → 선택 여부). 상점은 장바구니를 넘긴다.</summary>
+        public void SetSelectionSource(Func<string, bool> selected)
         {
-            selectedId = null;
-            foreach (var c in cards) c.SetSelected(false);
+            isSelected = selected ?? (_ => false);
+            RefreshSelection();
+        }
+
+        /// <summary>선택 표시만 다시 그린다 (페이지·데이터는 그대로).</summary>
+        public void RefreshSelection()
+        {
+            foreach (var c in cards)
+                if (c.Seed != null) c.SetSelected(isSelected(c.Seed.Id));
         }
 
         private void OnCardClicked(SeedItemCard card)
         {
-            selectedId = card.Seed.Id;
-            foreach (var c in cards) c.SetSelected(c == card);
-            SeedSelected?.Invoke(card.Seed);
+            if (card.Seed == null || card.Locked) return; // 잠긴 씨앗은 선택할 수 없다
+            SeedClicked?.Invoke(card.Seed);
         }
     }
 }

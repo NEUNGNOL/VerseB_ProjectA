@@ -1,6 +1,5 @@
 using System;
-using ProjectA.Data.Save;
-using ProjectA.UI;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,141 +7,159 @@ using UnityEngine.UI;
 namespace ProjectA.Farm
 {
     /// <summary>
-    /// 오른쪽 아래 구매 팝업 (SeedPurchasePopup 프리팹). 화면을 막지 않는 비모달 패널이다.
-    /// 씨앗을 고르면 나타나고, 다른 씨앗을 고르면 내용만 바뀐다(수량은 1로 초기화).
-    /// 구매 버튼을 누르면 PurchaseRequested로 알리고, 확인 팝업과 실제 구매는 SeedShopScreen이 맡는다.
+    /// 오른쪽 아래 복수 구매 팝업 (MultiPurchasePanel 프리팹). NPC 위에 겹쳐 보이는 비모달 팝업이다.
+    /// - 선택한 씨앗 종류 수, 씨앗 목록(줄마다 수량 조절·선택 해제), 전체 가격, 골드 부족 안내, 일괄 구매 버튼.
+    /// - 목록이 길어지면 팝업 크기는 그대로이고 목록 안에서 스크롤된다.
+    /// - 표시만 담당한다. 장바구니·가격 계산·구매는 SeedShopScreen / SeedBatchPurchase가 한다.
     /// </summary>
-    public class SeedPurchasePopup : MonoBehaviour
+    public class MultiPurchasePanel : MonoBehaviour
     {
-        [Tooltip("켜고 끄는 대상 (보통 자기 자신)")]
-        [SerializeField] private GameObject root;
-        [SerializeField] private ImagePlaceholder selectedSeedIcon;
-        [SerializeField] private TMP_Text seedName;
-        [SerializeField] private TMP_Text seedDescription;
-        [SerializeField] private TMP_Text growthTime;
-        [SerializeField] private TMP_Text ownedQuantity;
-        [SerializeField] private TMP_Text unitPrice;
-        [SerializeField] private QuantitySelector quantitySelector;
-        [SerializeField] private TMP_Text totalPrice;
+        /// <summary>목록 한 줄에 넣을 데이터.</summary>
+        public struct Row
+        {
+            public SeedData seed;
+            public int quantity;
+            public int maxTarget;
+        }
+
+        [Header("목록")]
+        [SerializeField] private RectTransform listContent;
+        [SerializeField] private SelectedSeedPurchaseItem itemPrefab;
+        [SerializeField] private ScrollRect scrollRect;
+
+        [Header("표시")]
+        [SerializeField] private TMP_Text selectedCountText;
+        [Tooltip("{0}=선택한 씨앗 종류 수")]
+        [SerializeField] private string selectedCountFormat = "선택한 씨앗 {0}종";
+        [SerializeField] private TMP_Text totalPriceText;
+        [Tooltip("{0}=전체 구매 가격")]
+        [SerializeField] private string totalPriceFormat = "총 가격  {0} G";
+        [SerializeField] private Color totalNormalColor = new Color(0.27f, 0.26f, 0.23f);
+        [SerializeField] private Color totalShortColor = new Color(0.85f, 0.25f, 0.2f);
+        [Tooltip("골드 부족 안내 (TMP_Text가 있는 오브젝트)")]
+        [SerializeField] private TMP_Text goldShortText;
+        [Tooltip("{0}=부족한 골드, {1}=보유 골드")]
+        [SerializeField] private string goldShortFormat = "골드가 {0} G 부족해요 (보유 {1} G)";
+        [Tooltip("잠김·판매 중지 등으로 살 수 없을 때 안내. {0}=씨앗 이름")]
+        [SerializeField] private string unavailableFormat = "{0}은(는) 지금 살 수 없어요";
+
+        [Header("구매 버튼")]
         [SerializeField] private Button purchaseButton;
-        [SerializeField] private TMP_Text purchaseButtonLabel;
+        [SerializeField] private TMP_Text purchaseLabel;
+        [SerializeField] private string purchaseText = "일괄 구매";
+        [SerializeField] private string busyText = "구매 중…";
+        [SerializeField] private string shortText = "골드 부족";
+        [SerializeField] private string unavailableText = "구매 불가";
+        [SerializeField] private Button clearButton;
 
-        [Header("문구")]
-        [Tooltip("{0}=분")] [SerializeField] private string growthFormat = "성장 {0}분";
-        [Tooltip("{0}=개수")] [SerializeField] private string ownedFormat = "보유 {0}개";
-        [Tooltip("{0}=가격")] [SerializeField] private string unitPriceFormat = "개당 {0} G";
-        [Tooltip("{0}=총 가격")] [SerializeField] private string totalFormat = "총 가격: {0} G";
-        [SerializeField] private string buyLabel = "구매하기";
-        [SerializeField] private string notEnoughGoldLabel = "골드 부족";
-        [Tooltip("{0}=필요 레벨")] [SerializeField] private string lockedLabel = "Lv.{0} 해금";
-        [SerializeField] private string unavailableLabel = "구매 불가";
-        [SerializeField] private string busyLabel = "구매 중…";
-        [SerializeField] private Color totalNormalColor = new Color(0.13f, 0.13f, 0.13f);
-        [SerializeField] private Color totalShortColor = new Color(0.78f, 0.18f, 0.18f);
+        private readonly List<SelectedSeedPurchaseItem> items = new List<SelectedSeedPurchaseItem>();
+        private bool initialized;
+        private int lastCount;
 
-        private SaveData data;
-        private bool busy;
+        public event Action<string, int> QuantityChanged;
+        public event Action<string> RemoveRequested;
+        public event Action PurchaseRequested;
+        public event Action ClearRequested;
 
-        public event Action<SeedData, int> PurchaseRequested;
-        public event Action Closed;
-
-        public SeedData Seed { get; private set; }
-        public int Quantity => quantitySelector.Value;
-        public bool IsOpen => root.activeSelf;
-        public SeedBuyBlock Block { get; private set; } = SeedBuyBlock.Invalid;
+        public bool IsOpen => gameObject.activeSelf;
+        public bool Busy { get; private set; }
+        public IReadOnlyList<SelectedSeedPurchaseItem> Items => items;
+        public bool PurchaseInteractable => purchaseButton != null && purchaseButton.interactable;
 
         public void Initialize()
         {
-            quantitySelector.Changed += _ => Refresh();
-            Hide();
+            if (initialized) return;
+            initialized = true;
+            foreach (Transform child in listContent)
+            {
+                var item = child.GetComponent<SelectedSeedPurchaseItem>();
+                if (item == null) continue;
+                item.SetHandlers(OnQuantity, OnRemove);
+                item.Clear();
+                items.Add(item);
+            }
         }
 
-        /// <summary>씨앗을 보여 준다. 다른 씨앗이면 수량을 1로 되돌린다.</summary>
-        public void Show(SeedData seed, SaveData saveData)
+        public void Show()
         {
-            bool sameSeed = Seed == seed;
-            Seed = seed;
-            data = saveData;
-            selectedSeedIcon.SetSprite(seed.Icon);
-            seedName.text = seed.DisplayName;
-            seedDescription.text = seed.Description;
-            growthTime.text = string.Format(growthFormat, seed.GrowthMinutes);
-            unitPrice.text = string.Format(unitPriceFormat, seed.Price.ToString("N0"));
-            if (!sameSeed) quantitySelector.ResetValue();
-            if (!root.activeSelf) root.SetActive(true);
-            Refresh();
-        }
-
-        /// <summary>골드·보유 수량이 바뀌었을 때 (구매 직후 등).</summary>
-        public void UpdateData(SaveData saveData)
-        {
-            data = saveData;
-            if (Seed != null) Refresh();
-        }
-
-        /// <summary>구매 처리 중에는 버튼을 막아 중복 구매를 막는다.</summary>
-        public void SetBusy(bool value)
-        {
-            busy = value;
-            if (Seed != null) Refresh();
+            if (!gameObject.activeSelf) gameObject.SetActive(true);
         }
 
         public void Hide()
         {
-            Seed = null;
-            busy = false;
-            if (root.activeSelf) root.SetActive(false);
+            if (gameObject.activeSelf) gameObject.SetActive(false);
+            lastCount = 0;
         }
+
+        /// <summary>목록·가격·버튼을 다시 그린다.</summary>
+        public void Refresh(IReadOnlyList<Row> rows, CartCheck check, string blockedSeedName)
+        {
+            Initialize();
+            while (items.Count < rows.Count)
+            {
+                var item = Instantiate(itemPrefab, listContent);
+                item.SetHandlers(OnQuantity, OnRemove);
+                items.Add(item);
+            }
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (i < rows.Count) items[i].Bind(rows[i].seed, rows[i].quantity, rows[i].maxTarget, !Busy);
+                else items[i].Clear();
+            }
+
+            if (selectedCountText != null) selectedCountText.text = string.Format(selectedCountFormat, rows.Count);
+            bool shortGold = check.block == BatchPurchaseResult.NotEnoughGold;
+            if (totalPriceText != null)
+            {
+                totalPriceText.text = string.Format(totalPriceFormat, check.total.ToString("N0"));
+                totalPriceText.color = shortGold ? totalShortColor : totalNormalColor;
+            }
+
+            string notice = null;
+            if (shortGold) notice = string.Format(goldShortFormat, check.Shortage.ToString("N0"), check.gold.ToString("N0"));
+            else if (!check.CanBuy && check.block != BatchPurchaseResult.Empty) notice = string.Format(unavailableFormat, blockedSeedName ?? "");
+            if (goldShortText != null)
+            {
+                bool show = notice != null;
+                if (goldShortText.gameObject.activeSelf != show) goldShortText.gameObject.SetActive(show);
+                if (show) goldShortText.text = notice;
+            }
+
+            if (purchaseButton != null) purchaseButton.interactable = check.CanBuy && !Busy;
+            if (purchaseLabel != null)
+                purchaseLabel.text = Busy ? busyText : check.CanBuy ? purchaseText : shortGold ? shortText : unavailableText;
+            if (clearButton != null) clearButton.interactable = !Busy;
+
+            // 새 씨앗을 담으면 목록 맨 아래(방금 담은 줄)가 보이게
+            if (rows.Count > lastCount && scrollRect != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                scrollRect.verticalNormalizedPosition = 0f;
+            }
+            lastCount = rows.Count;
+        }
+
+        public void SetBusy(bool busy)
+        {
+            Busy = busy;
+            if (purchaseButton != null && busy) purchaseButton.interactable = false;
+            if (purchaseLabel != null && busy) purchaseLabel.text = busyText;
+        }
+
+        private void OnQuantity(string id, int value) { if (!Busy) QuantityChanged?.Invoke(id, value); }
+        private void OnRemove(string id) { if (!Busy) RemoveRequested?.Invoke(id); }
 
         // ---------- Button onClick (프리팹에서 연결) ----------
         public void OnClickPurchase()
         {
-            if (Seed == null || busy || Block != SeedBuyBlock.None) return;
-            PurchaseRequested?.Invoke(Seed, Quantity);
+            if (Busy || purchaseButton == null || !purchaseButton.interactable) return;
+            PurchaseRequested?.Invoke();
         }
 
-        public void OnClickClose()
+        /// <summary>팝업의 X: 선택을 모두 해제한다.</summary>
+        public void OnClickClear()
         {
-            Hide();
-            Closed?.Invoke();
-        }
-
-        private void Refresh()
-        {
-            int gold = data != null ? data.player.gold : 0;
-            int owned = CountOf(Seed.Id);
-            bool unlocked = SeedShopRules.IsUnlocked(Seed, data);
-            ownedQuantity.text = string.Format(ownedFormat, owned.ToString("N0"));
-
-            quantitySelector.Configure(SeedShopRules.MinQuantity, Seed.MaxPerPurchase,
-                SeedShopRules.MaxAffordable(Seed, gold), unlocked && !busy);
-
-            long total = (long)Seed.Price * Quantity;
-            totalPrice.text = string.Format(totalFormat, total.ToString("N0"));
-            Block = SeedShopRules.Check(Seed, data, Quantity);
-            totalPrice.color = Block == SeedBuyBlock.NotEnoughGold ? totalShortColor : totalNormalColor;
-
-            purchaseButton.interactable = !busy && Block == SeedBuyBlock.None;
-            if (purchaseButtonLabel != null)
-                purchaseButtonLabel.text = busy ? busyLabel : LabelFor(Block);
-        }
-
-        private string LabelFor(SeedBuyBlock block)
-        {
-            switch (block)
-            {
-                case SeedBuyBlock.None: return buyLabel;
-                case SeedBuyBlock.NotEnoughGold: return notEnoughGoldLabel;
-                case SeedBuyBlock.Locked: return string.Format(lockedLabel, Seed.UnlockCondition.requiredLevel);
-                default: return unavailableLabel;
-            }
-        }
-
-        private int CountOf(string id)
-        {
-            if (data == null) return 0;
-            var stack = data.inventory.items.Find(s => s.itemId == id);
-            return stack != null ? stack.count : 0;
+            if (!Busy) ClearRequested?.Invoke();
         }
     }
 }
