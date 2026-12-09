@@ -122,6 +122,15 @@ namespace Farm.UI
             o.effectDistance = new Vector2(2f, -2f);
         }
 
+        /// <summary>예전 씬에 남아 있는 안내 태그 등을 이름으로 찾아 숨긴다 (씬을 다시 만들지 않아도 되도록).</summary>
+        public static void HideByName(Transform root, params string[] names)
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (System.Array.IndexOf(names, t.name) >= 0) t.gameObject.SetActive(false);
+            }
+        }
+
         public static string FirstLetter(string name) =>
             string.IsNullOrEmpty(name) ? "?" : name.Substring(0, 1);
     }

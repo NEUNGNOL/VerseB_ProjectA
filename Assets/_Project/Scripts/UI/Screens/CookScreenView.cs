@@ -147,7 +147,6 @@ namespace Farm.UI
             var locked = UiFactory.Box(trayRoot, "TrayLocked", Vector2.zero, new Vector2(180, 200), UiTheme.Locked, true, true);
             UiFactory.Label(locked.transform, "Text", "잠김", 26, Vector2.zero, new Vector2(160, 40), UiTheme.Grey);
 
-            UiFactory.Tag(root, "TrayNote", "트레이 탭 → 그릇에 담기 · 비면 탭해서 채우기", new Vector2(-600, -130), 420);
             trayPetText = UiFactory.Tag(root, "TrayPet", "펫: 비면 창고에서 자동 보충", new Vector2(-600, -180), 420);
 
             // 그릇
@@ -158,7 +157,6 @@ namespace Farm.UI
                 bowlSlots[i] = UiFactory.CreateButton(bowlImg.transform, $"BowlSlot{i + 1}", "+", new Vector2(-110 + i * 220, -20),
                     new Vector2(170, 170), UiTheme.Panel, UiTheme.Text, 30, true, true);
             }
-            UiFactory.Tag(root, "BowlNote", "칸 탭 = 빼기 · 담고 나서 [조리 시작]", new Vector2(420, -170), 420);
             cookNowButton = UiFactory.CreateButton(root, "CookStartButton", "조리 시작", new Vector2(420, -250),
                 new Vector2(300, 70), UiTheme.Green, UiTheme.TextLight, 28);
         }
@@ -172,11 +170,9 @@ namespace Farm.UI
             {
                 UiFactory.Circle(board.transform, $"Piece{i + 1}", new Vector2(-220 + i * 220, -10), 160, Color.white, true).raycastTarget = false;
             }
-            UiFactory.Tag(board.transform, "HowTo", "탭해서 썰기", new Vector2(-300, 180), 200);
             var knife = UiFactory.Box(root, "Knife", new Vector2(520, 60), new Vector2(50, 440), UiTheme.Grey, true, true);
             knife.raycastTarget = false;
             prepGauge = UiFactory.Gauge(root, "PrepGauge", new Vector2(-120, -250), new Vector2(900, 30), UiTheme.Green);
-            UiFactory.Tag(root, "GaugeNote", "게이지 100% → 자동 이동", new Vector2(-420, -310), 300);
         }
 
         private void BuildFireStation(Transform root)
@@ -186,13 +182,11 @@ namespace Farm.UI
             panButton.targetGraphic = pan;
             var handle = UiFactory.Box(root, "Handle", new Vector2(-90, 40), new Vector2(260, 50), UiTheme.Header, true);
             handle.raycastTarget = false;
-            UiFactory.Tag(root, "PanNote", "익힘 게이지가 다 차면 팬 탭 → 자동 이동", new Vector2(-420, -250), 420);
 
             var panel = UiFactory.Box(root, "TimingPanel", new Vector2(480, 60), new Vector2(560, 440), Color.white, true, true);
             timingTrack = UiFactory.Box(panel.transform, "TimingTrack", new Vector2(-40, 130), new Vector2(400, 34), UiTheme.Grey).rectTransform;
             UiFactory.Box(timingTrack, "GoodZone", new Vector2(60, 0), new Vector2(90, 34), UiTheme.Green);
             timingMarker = UiFactory.Box(timingTrack, "Marker", Vector2.zero, new Vector2(10, 56), UiTheme.Line, false).rectTransform;
-            UiFactory.Tag(panel.transform, "TimingNote", "타이밍 바", new Vector2(-120, 60), 140);
 
             var gaugeBg = UiFactory.Box(panel.transform, "Doneness", new Vector2(220, -20), new Vector2(40, 320), UiTheme.Grey);
             var fill = UiFactory.Box(gaugeBg.transform, "Fill", Vector2.zero, Vector2.zero, new Color(0.85f, 0.2f, 0.2f));
@@ -202,7 +196,6 @@ namespace Farm.UI
             donenessGauge.offsetMin = donenessGauge.offsetMax = Vector2.zero;
             donenessGauge.pivot = new Vector2(0.5f, 0f);
             donenessGauge.localScale = new Vector3(1f, 0f, 1f);
-            UiFactory.Tag(panel.transform, "DonenessNote", "익힘 게이지", new Vector2(60, -160), 160);
 
             firePetText = UiFactory.Label(root, "PetText", "", 40, new Vector2(620, 340), new Vector2(400, 80), UiTheme.Pink);
         }
@@ -220,7 +213,6 @@ namespace Farm.UI
             var badge = UiFactory.Box(root, "NewBadge", new Vector2(420, 50), new Vector2(440, 64), UiTheme.Pink);
             UiFactory.Label(badge.transform, "Text", "도감 NEW", 28, Vector2.zero, new Vector2(440, 64), UiTheme.TextLight);
             newBadge = badge.gameObject;
-            UiFactory.Tag(root, "ServeNote", "연출 후 자동 서빙", new Vector2(420, -30), 220);
             plateReactionText = UiFactory.Label(root, "Reaction", "", 28, new Vector2(420, -140), new Vector2(560, 120), UiTheme.Header);
             retryButton = UiFactory.CreateButton(root, "RetryButton", "다시 조리", new Vector2(-380, -280), new Vector2(240, 64),
                 UiTheme.Panel, UiTheme.Text, 26, false, true);
@@ -230,6 +222,8 @@ namespace Farm.UI
 
         private void Awake()
         {
+            UiFactory.HideByName(transform, "TrayNote", "BowlNote", "HowTo", "GaugeNote", "PanNote",
+                "TimingNote", "DonenessNote", "ServeNote");
             trayTemplate.gameObject.SetActive(false);
             noteButton.onClick.AddListener(() => notePopup.SetActive(!notePopup.activeSelf));
             for (int i = 0; i < bowlSlots.Length; i++)

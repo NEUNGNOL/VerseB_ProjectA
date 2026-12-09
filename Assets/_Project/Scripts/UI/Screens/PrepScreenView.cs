@@ -100,12 +100,10 @@ namespace Farm.UI
             {
                 slots.Add(BuildSlot($"Tray{i + 1}", KitchenSlotKind.Tray, new Vector2(-10 + i * 150, 230), locked: i == 2));
             }
-            UiFactory.Tag(transform, "TrayNote", "펫: 비면 창고에서 자동 보충", new Vector2(600, 230), 280);
 
             UiFactory.Label(transform, "Step2Title", "STEP 2  프라이팬", 26, new Vector2(140, 100),
                 new Vector2(400, 40), UiTheme.Text, TextAlignmentOptions.Left);
             slots.Add(BuildSlot("Pan", KitchenSlotKind.Pan, new Vector2(-10, 10), false));
-            UiFactory.Tag(transform, "PanNote", "펫: 굽기·볶기 가속", new Vector2(250, 10), 240);
 
             startButton = UiFactory.CreateButton(transform, "StartButton", "영업 시작", new Vector2(640, -340),
                 new Vector2(300, 90), UiTheme.Green, UiTheme.TextLight, 34);
@@ -154,6 +152,7 @@ namespace Farm.UI
 
         private void Awake()
         {
+            UiFactory.HideByName(transform, "TrayNote", "PanNote");
             for (int i = 0; i < cards.Count; i++)
             {
                 int captured = i;

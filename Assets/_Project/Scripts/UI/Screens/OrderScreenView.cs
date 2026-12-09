@@ -48,7 +48,6 @@ namespace Farm.UI
 
             var nameTag = UiFactory.Box(transform, "NameTag", new Vector2(-480, -250), new Vector2(300, 60), UiTheme.Cream, true, true);
             nameText = UiFactory.Label(nameTag.transform, "Text", "손님", 30, Vector2.zero, new Vector2(290, 56), UiTheme.Text);
-            UiFactory.Tag(transform, "BadgeNote", "종족 배지 탭 → 지식 카드 (예정)", new Vector2(-480, 330), 330);
 
             // 말풍선 (꼬리는 말풍선 왼쪽 가장자리 뒤에서 손님 머리 쪽으로 튀어나온다)
             var bubbleRoot = UiFactory.Rect(transform, "BubbleRoot", Vector2.zero, new Vector2(1920, 1010));
@@ -69,13 +68,13 @@ namespace Farm.UI
                 UiTheme.Cream, UiTheme.Text, 36, false, true);
 
             // 주문 다시 보기 카드 (카운터 위)
-            UiFactory.Tag(transform, "RecallNote", "주문 다시 보기", new Vector2(760, -110), 180);
             var recall = UiFactory.Box(transform, "RecallCard", new Vector2(760, -250), new Vector2(200, 220), Color.white, true, true);
             recallText = UiFactory.Label(recall.transform, "Text", "!", 80, Vector2.zero, new Vector2(180, 200), UiTheme.Text);
         }
 
         private void Awake()
         {
+            UiFactory.HideByName(transform, "BadgeNote", "RecallNote");
             okButton.onClick.AddListener(() =>
             {
                 okButton.interactable = false;
@@ -91,7 +90,7 @@ namespace Farm.UI
             SetBubbleVisible(false);
             customer.PlayEnter(order.Customer, () =>
             {
-                typeText.text = OrderTexts.TypeName(order.Type);
+                typeText.text = string.Empty; // 주문 유형은 데이터에만 둔다 (화면에 표시하지 않음)
                 bubbleText.text = OrderTexts.Bubble(order);
                 SetBubbleVisible(true);
                 okButton.gameObject.SetActive(true);
