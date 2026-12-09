@@ -149,4 +149,6 @@ Packages/packages-lock.json linguist-generated
 *.skel.bytes            lfs
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+# M2 아트 (팀 저장소와 같이 LFS 없이 일반 파일로)
+Assets/_Project/Art/** -filter -diff -merge -text
 * !text !filter !merge !diff
