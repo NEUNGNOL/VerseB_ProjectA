@@ -1,0 +1,195 @@
+using System;
+using ProjectA.Data.Save;
+
+namespace ProjectA.Save
+{
+    public enum SaveLoadStatus { NotLoaded, NoData, Loaded, Corrupted }
+
+    /// <summary>
+    /// 저장 데이터의 유일한 소유자. UI는 이 서비스를 통해서만 진행 상태를 읽고 바꾼다.
+    /// 값이 바뀌면 DataChanged 이벤트로 알린다(UI는 이벤트 기반으로 갱신).
+    /// 손상된 데이터를 불러온 경우 쓰기를 차단하여 자동으로 덮어쓰지 않는다.
+    /// </summary>
+    public class SaveService
+    {
+        private readonly ISaveStore store;
+        private string corruptedRaw;
+
+        public SaveData Data { get; private set; }
+        public SaveLoadStatus Status { get; private set; } = SaveLoadStatus.NotLoaded;
+        public string LastError { get; private set; }
+
+        /// <summary>손상 데이터가 감지되어 쓰기가 막힌 상태인지.</summary>
+        public bool IsWriteBlocked => Status == SaveLoadStatus.Corrupted;
+
+        public event Action<SaveData> DataChanged;
+
+        public SaveService(ISaveStore store)
+        {
+            this.store = store ?? throw new ArgumentNullException(nameof(store));
+        }
+
+        /// <summary>저장소에서 불러온다. 데이터가 없으면 메모리에 새 데이터를 준비한다(아직 쓰지 않음).</summary>
+        public SaveLoadStatus Load()
+        {
+            LastError = null;
+            corruptedRaw = null;
+
+            if (!store.HasData())
+            {
+                Data = SaveData.CreateNew();
+                Status = SaveLoadStatus.NoData;
+                return Status;
+            }
+
+            if (!store.TryRead(out string raw, out string readError))
+            {
+                LastError = readError;
+                Data = null;
+                Status = SaveLoadStatus.Corrupted;
+                return Status;
+            }
+
+            if (SaveSerializer.TryDeserialize(raw, out SaveData data, out string error))
+            {
+                Data = data;
+                Status = SaveLoadStatus.Loaded;
+            }
+            else
+            {
+                corruptedRaw = raw;
+                LastError = error;
+                Data = null;
+                Status = SaveLoadStatus.Corrupted;
+            }
+            return Status;
+        }
+
+        /// <summary>현재 데이터를 저장한다. 손상 상태이거나 데이터가 없으면 쓰지 않는다.</summary>
+        public bool Save()
+        {
+            if (IsWriteBlocked)
+            {
+                LastError = "손상된 저장 데이터가 있어 저장하지 않았습니다.";
+                return false;
+            }
+            if (Data == null)
+            {
+                LastError = "저장할 데이터가 없습니다.";
+                return false;
+            }
+
+            Data.saveVersion = SaveData.CurrentVersion;
+            Data.lastSavedUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            string raw = SaveSerializer.Serialize(Data);
+            if (!store.TryWrite(raw, out string error))
+            {
+                LastError = error;
+                return false;
+            }
+            if (Status == SaveLoadStatus.NoData) Status = SaveLoadStatus.Loaded;
+            LastError = null;
+            return true;
+        }
+
+        /// <summary>
+        /// 사용자가 명시적으로 선택했을 때만 호출: 손상 원본을 백업 키에 보관하고 새 데이터로 시작한다.
+        /// </summary>
+        public bool ResetCorruptedData()
+        {
+            if (Status != SaveLoadStatus.Corrupted) return false;
+            if (corruptedRaw != null && !store.TryBackup(corruptedRaw, out string backupError))
+            {
+                LastError = backupError;
+                return false;
+            }
+            store.Delete();
+            corruptedRaw = null;
+            Data = SaveData.CreateNew();
+            Status = SaveLoadStatus.NoData;
+            LastError = null;
+            Notify();
+            return true;
+        }
+
+        /// <summary>개발/테스트용: 저장 데이터를 완전히 삭제한다.</summary>
+        public void DeleteAll()
+        {
+            store.Delete();
+            corruptedRaw = null;
+            Data = SaveData.CreateNew();
+            Status = SaveLoadStatus.NoData;
+            LastError = null;
+            Notify();
+        }
+
+        // ---------- 진행 상태 변경 (변경 → 저장 → 이벤트) ----------
+
+        public bool CompletePrologue()
+        {
+            if (Data == null) return false;
+            Data.prologueCompleted = true;
+            return Commit();
+        }
+
+        public bool CompleteProfile(Gender gender, string nickname)
+        {
+            if (Data == null || gender == Gender.None) return false;
+            if (!NicknameValidator.Validate(nickname, out string normalized, out string error))
+            {
+                LastError = error;
+                return false;
+            }
+            Data.player.gender = gender;
+            Data.player.nickname = normalized;
+            Data.profileComplete = true;
+            return Commit();
+        }
+
+        public bool ChangeNickname(string nickname)
+        {
+            if (Data == null) return false;
+            if (!NicknameValidator.Validate(nickname, out string normalized, out string error))
+            {
+                LastError = error;
+                return false;
+            }
+            string before = Data.player.nickname;
+            Data.player.nickname = normalized;
+            if (Commit()) return true;
+            Data.player.nickname = before; // 저장 실패 시 메모리 값도 되돌린다
+            return false;
+        }
+
+        public bool AddGold(int amount)
+        {
+            if (Data == null || amount == 0) return false;
+            long next = (long)Data.player.gold + amount;
+            if (next < 0) return false;
+            Data.player.gold = (int)Math.Min(next, int.MaxValue);
+            return Commit();
+        }
+
+        public bool AddExp(int amount)
+        {
+            if (Data == null || amount <= 0) return false;
+            var p = Data.player;
+            p.exp += amount;
+            while (p.exp >= PlayerState.ExpToNextLevel(p.masteryLevel))
+            {
+                p.exp -= PlayerState.ExpToNextLevel(p.masteryLevel);
+                p.masteryLevel++;
+            }
+            return Commit();
+        }
+
+        private bool Commit()
+        {
+            bool ok = Save();
+            Notify();
+            return ok;
+        }
+
+        private void Notify() => DataChanged?.Invoke(Data);
+    }
+}
