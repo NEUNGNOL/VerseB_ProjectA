@@ -36,6 +36,9 @@ namespace Farm.UI
         [SerializeField] private int hopsPerWalk = 4;
         [SerializeField] private float reactionTime = 1.4f;
         [SerializeField] private float petScale = 0.72f;
+        [Tooltip("펫 그림(Portrait)이 있을 때 크기와 위치 (발밑 기준)")]
+        [SerializeField] private float petArtSize = 440f;
+        [SerializeField] private Vector2 petArtCenter = new Vector2(0, 470);
 
         private static readonly Color Skin = new Color(0.96f, 0.84f, 0.72f);
         private static readonly Color[] Shirts =
@@ -95,7 +98,13 @@ namespace Farm.UI
             bool hasArt = customer.Portrait != null;
             portrait.gameObject.SetActive(hasArt);
             shapeRoot.gameObject.SetActive(!hasArt);
-            if (hasArt) portrait.sprite = customer.Portrait;
+            if (hasArt)
+            {
+                portrait.sprite = customer.Portrait;
+                // 펫 그림은 정사각형이라 카운터 위로 머리가 보이도록 올린다. 사람 그림은 발밑 기준 전신.
+                portrait.rectTransform.anchoredPosition = pet ? petArtCenter : new Vector2(0, 380);
+                portrait.rectTransform.sizeDelta = pet ? new Vector2(petArtSize, petArtSize) : new Vector2(360, 760);
+            }
 
             var fur = PetFurs[hash % PetFurs.Length];
             body.color = pet ? fur : Shirts[hash % Shirts.Length];
@@ -109,7 +118,7 @@ namespace Farm.UI
             body.rectTransform.sizeDelta = pet ? new Vector2(300, 300) : new Vector2(340, 460);
             body.rectTransform.anchoredPosition = pet ? new Vector2(0, -80) : new Vector2(0, -150);
 
-            baseScale = pet ? petScale : 1f;
+            baseScale = pet && !hasArt ? petScale : 1f;
             figure.localScale = Vector3.one * baseScale;
             figure.localRotation = Quaternion.identity;
             speciesBadge.text = pet ? "펫" : "인간";

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: baked_potato
   displayName: "\uAC10\uC790\uAD6C\uC774"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 922d4c529baf4c8faacc8a23c9e74885, type: 3}
   ingredients:
   - ingredient: {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
     count: 1
