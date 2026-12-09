@@ -15,7 +15,7 @@ MonoBehaviour:
   id: mungchi
   displayName: "\uBB49\uCE58"
   species: 1
-  portrait: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 1caabd2bb4ba4440b830e61d4e328595, type: 3}
   orderType: 1
   wantedIngredient: {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
   wantedTags: 0

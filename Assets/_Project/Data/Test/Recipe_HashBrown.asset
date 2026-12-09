@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: hash_brown
   displayName: "\uD574\uC2DC\uBE0C\uB77C\uC6B4"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 84bcbb52abbf49f1bde4c086dfd18648, type: 3}
   ingredients:
   - ingredient: {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
     count: 2

@@ -75,6 +75,17 @@ namespace Farm.Editor
                 tomato, DishTag.Warm, "",
                 new[] { tomato }, null, new[] { bakedPotato, hashBrown });
 
+            // 그림 연결 (팀 디자인 브랜치 그림을 배경만 투명하게 바꾼 임시본, Assets/_Project/Art/M2)
+            SetSprite(potato, "icon", "Food/ing_potato");
+            SetSprite(tomato, "icon", "Food/ing_tomato");
+            SetSprite(bakedPotato, "icon", "Food/dish_baked_potato");
+            SetSprite(grilledTomato, "icon", "Food/dish_grilled_tomato");
+            SetSprite(hashBrown, "icon", "Food/dish_hash_brown");
+            SetSprite(tomatoSoup, "icon", "Food/dish_tomato_soup");
+            SetSprite(stew, "icon", "Food/dish_tomato_potato_stew");
+            SetSprite(Load<CustomerData>("Customer_Mungchi"), "portrait", "Resources/M2Pets/normal_earth");
+            SetSprite(Load<CustomerData>("Customer_Toto"), "portrait", "Resources/M2Pets/normal_fire");
+
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log($"[TestDataGenerator] 재료 2, 요리 5, 손님 5 생성 완료: {Root}");
@@ -88,6 +99,18 @@ namespace Farm.Editor
             var parent = path.Substring(0, slash);
             EnsureFolder(parent);
             AssetDatabase.CreateFolder(parent, path.Substring(slash + 1));
+        }
+
+        private const string ArtRoot = "Assets/_Project/Art/M2";
+
+        /// <summary>그림이 있으면 연결하고, 없으면 그대로 둔다 (도형으로 표시).</summary>
+        private static void SetSprite(Object asset, string field, string artPath)
+        {
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtRoot}/{artPath}.png");
+            if (sprite == null) return;
+            var so = new SerializedObject(asset);
+            so.FindProperty(field).objectReferenceValue = sprite;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static T Load<T>(string name) where T : ScriptableObject
