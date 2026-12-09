@@ -122,6 +122,30 @@ namespace Farm.UI
             o.effectDistance = new Vector2(2f, -2f);
         }
 
+        /// <summary>
+        /// 그림 아이콘 자리. 같은 이름의 자식이 있으면 그것을 쓰고, 없으면 런타임에 만든다
+        /// (씬을 다시 만들지 않아도 아이콘이 붙도록). sprite가 null이면 숨긴다.
+        /// </summary>
+        public static Image SetIcon(Transform parent, string name, Sprite sprite, Vector2 pos, float size)
+        {
+            var child = parent.Find(name);
+            Image img;
+            if (child != null)
+            {
+                img = child.GetComponent<Image>();
+            }
+            else
+            {
+                if (sprite == null) return null;
+                img = Rect(parent, name, pos, new Vector2(size, size)).gameObject.AddComponent<Image>();
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+            }
+            img.sprite = sprite;
+            img.gameObject.SetActive(sprite != null);
+            return img;
+        }
+
         /// <summary>예전 씬에 남아 있는 안내 태그 등을 이름으로 찾아 숨긴다 (씬을 다시 만들지 않아도 되도록).</summary>
         public static void HideByName(Transform root, params string[] names)
         {
