@@ -298,6 +298,11 @@ namespace Farm.UI
         {
             ShowStep(CookStep.Plate);
             dishText.text = recipe != null ? recipe.DisplayName : "정체불명의 요리";
+            // 요리 그림이 있으면 접시 위에 올리고 이름은 아래로 내린다
+            var dishIcon = recipe != null ? recipe.Icon : null;
+            UiFactory.SetIcon(dishText.transform.parent, "DishIcon", dishIcon, new Vector2(0, 30), 320);
+            dishText.transform.SetAsLastSibling();
+            dishText.rectTransform.anchoredPosition = dishIcon != null ? new Vector2(0, -175) : Vector2.zero;
             int s = Mathf.FloorToInt(seconds);
             statsText.text = $"조리 {s / 60}:{s % 60:00}\n완성도 --%";
             newBadge.SetActive(isNew);
@@ -345,6 +350,7 @@ namespace Farm.UI
                 var item = new TrayItem { button = button, trayIndex = i, nameText = texts[0], countText = texts[1],
                     hintText = texts.Length > 2 ? texts[2] : null };
                 item.nameText.text = trays.Trays[i].Ingredient.DisplayName;
+                UiFactory.SetIcon(button.transform, "Icon", trays.Trays[i].Ingredient.Icon, new Vector2(0, 12), 96);
                 int captured = i;
                 button.onClick.AddListener(() => TapTray(captured));
                 trayItems.Add(item);
@@ -435,7 +441,9 @@ namespace Farm.UI
             for (int i = 0; i < bowlSlots.Length; i++)
             {
                 var label = bowlSlots[i].GetComponentInChildren<TMP_Text>();
-                label.text = bowl[i] != null ? bowl[i].DisplayName : "+";
+                var icon = bowl[i] != null ? bowl[i].Icon : null;
+                UiFactory.SetIcon(bowlSlots[i].transform, "Icon", icon, new Vector2(0, 10), 120);
+                label.text = bowl[i] == null ? "+" : (icon != null ? string.Empty : bowl[i].DisplayName);
                 ((Image)bowlSlots[i].targetGraphic).color = bowl[i] != null ? UiTheme.Cream : UiTheme.Panel;
             }
             // 재료를 1개 이상 담으면 [조리 시작] 표시. 레시피에 없는 조합도 조리할 수 있다 (판정에서 실패).
