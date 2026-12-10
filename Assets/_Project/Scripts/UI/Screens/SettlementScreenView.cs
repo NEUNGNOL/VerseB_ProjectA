@@ -43,14 +43,15 @@ namespace Farm.UI
             foreach (var r in summary.Records)
             {
                 var dish = r.Recipe != null ? r.Recipe.DisplayName : "정체불명의 요리";
-                sb.AppendLine($"{r.Customer.DisplayName} · {dish} · {ReactionText.GradeName(r.Grade)} · {r.Price + r.Tip}G");
+                sb.AppendLine($"{r.Customer.DisplayName} · {dish} · {ReactionText.GradeName(r.Grade)} · 완성도 {r.Quality}% · {r.Price + r.Tip}G");
             }
             if (summary.Records.Count == 0) sb.AppendLine("받은 손님이 없어요.");
             listText.text = sb.ToString();
             totalText.text =
                 $"완벽 {summary.CountOf(JudgeGrade.Perfect)} · 괜찮음 {summary.CountOf(JudgeGrade.Okay)} · " +
                 $"실패 {summary.CountOf(JudgeGrade.Fail)} · 싫어함 {summary.CountOf(JudgeGrade.Disliked)}\n" +
-                $"매출 {summary.Sales}G + 팁 {summary.Tips}G = 총 {summary.Total}G";
+                $"매출 {summary.Sales}G + 팁 {summary.Tips}G = 총 {summary.Total}G" +
+                (summary.AverageQuality >= 0 ? $"   ·   평균 완성도 {summary.AverageQuality}%" : string.Empty);
         }
 
         public void Hide() => gameObject.SetActive(false);
