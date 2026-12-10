@@ -10,7 +10,7 @@ namespace Farm.Editor
     /// </summary>
     public static class TestDataGenerator
     {
-        private const string Root = "Assets/_Project/Data/Test";
+        private const string Root = "Assets/_Project/Restaurant/Data/Test";
 
         [MenuItem("Tools/Farm/테스트 데이터 생성")]
         public static void Generate()
@@ -75,7 +75,7 @@ namespace Farm.Editor
                 tomato, DishTag.Warm, "",
                 new[] { tomato }, null, new[] { bakedPotato, hashBrown });
 
-            // 그림 연결 (팀 디자인 브랜치 그림을 배경만 투명하게 바꾼 임시본, Assets/_Project/Art/M2)
+            // 그림 연결 (팀 디자인 브랜치 그림을 배경만 투명하게 바꾼 임시본, Assets/_Project/Restaurant/Art)
             SetSprite(potato, "icon", "Food/ing_potato");
             SetSprite(tomato, "icon", "Food/ing_tomato");
             SetSprite(bakedPotato, "icon", "Food/dish_baked_potato");
@@ -101,7 +101,7 @@ namespace Farm.Editor
             AssetDatabase.CreateFolder(parent, path.Substring(slash + 1));
         }
 
-        private const string ArtRoot = "Assets/_Project/Art/M2";
+        private const string ArtRoot = "Assets/_Project/Restaurant/Art";
 
         /// <summary>그림이 있으면 연결하고, 없으면 그대로 둔다 (도형으로 표시).</summary>
         private static void SetSprite(Object asset, string field, string artPath)

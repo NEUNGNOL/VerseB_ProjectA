@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace Farm.UI
 {
     /// <summary>
-    /// 효과용 흰색 그림 (Assets/_Project/Art/M2/Resources/M2Fx). Image.color로 색을 입혀 쓴다.
+    /// 효과용 흰색 그림 (Assets/_Project/Restaurant/Art/Resources/M2Fx). Image.color로 색을 입혀 쓴다.
     /// UiFactory.CircleSprite는 에디터 씬 빌더에서만 채워지므로 런타임에 만드는 원은 여기 Circle을 쓴다.
     /// </summary>
     public static class FxArt

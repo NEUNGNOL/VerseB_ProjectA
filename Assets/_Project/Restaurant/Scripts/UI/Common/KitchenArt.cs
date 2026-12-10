@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Farm.UI
 {
-    /// <summary>조리 도구 그림 (Assets/_Project/Art/M2/Resources/M2Tools). 없으면 null (도형으로 표시).</summary>
+    /// <summary>조리 도구 그림 (Assets/_Project/Restaurant/Art/Resources/M2Tools). 없으면 null (도형으로 표시).</summary>
     public static class KitchenArt
     {
         private static Sprite fryingPan;
