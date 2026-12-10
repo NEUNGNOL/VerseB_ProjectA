@@ -27,6 +27,6 @@ MonoBehaviour:
   cropId: ing_pepper
   harvestAmount: 4
   cropElement: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0c792c71db8ce874fa25a72a7f9090ba, type: 3}
   cropIcon: {fileID: 0}
   growthStageSprites: []
