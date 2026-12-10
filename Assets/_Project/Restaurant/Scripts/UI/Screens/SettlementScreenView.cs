@@ -1,8 +1,10 @@
 using System;
 using System.Text;
 using Farm.Restaurant;
+using ProjectA.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Farm.UI
@@ -14,6 +16,13 @@ namespace Farm.UI
         [SerializeField] private TMP_Text listText;
         [SerializeField] private TMP_Text totalText;
         [SerializeField] private Button nextDayButton;
+        [SerializeField] private Button lobbyButton;
+        [Tooltip("'로비로' 버튼으로 여는 씬 이름 (Build Settings에 등록되어 있어야 함)")]
+        [SerializeField] private string lobbySceneName = "Entry";
+
+        private static readonly Vector2 NextDayPos = new Vector2(-150, -330);
+        private static readonly Vector2 LobbyPos = new Vector2(150, -330);
+        private static readonly Vector2 ButtonSize = new Vector2(260, 70);
 
         public event Action NextDayPressed;
 
@@ -26,13 +35,32 @@ namespace Farm.UI
             listText = UiFactory.Label(panel.transform, "List", "", 28, new Vector2(0, 40), new Vector2(860, 440),
                 UiTheme.Text, TextAlignmentOptions.TopLeft);
             totalText = UiFactory.Label(panel.transform, "Total", "", 32, new Vector2(0, -240), new Vector2(900, 90), UiTheme.Header);
-            nextDayButton = UiFactory.CreateButton(panel.transform, "NextDayButton", "다음 날", new Vector2(0, -330),
-                new Vector2(260, 70), UiTheme.Green, UiTheme.TextLight, 30);
+            nextDayButton = UiFactory.CreateButton(panel.transform, "NextDayButton", "다음 날", NextDayPos,
+                ButtonSize, UiTheme.Green, UiTheme.TextLight, 30);
+            lobbyButton = CreateLobbyButton(panel.transform);
         }
 
         private void Awake()
         {
+            // 예전에 만든 씬에는 '로비로' 버튼이 없으므로 실행 중에 만들어 '다음 날' 옆에 둔다.
+            if (lobbyButton == null)
+            {
+                lobbyButton = CreateLobbyButton(nextDayButton.transform.parent);
+                ((RectTransform)nextDayButton.transform).anchoredPosition = NextDayPos;
+            }
             nextDayButton.onClick.AddListener(() => NextDayPressed?.Invoke());
+            lobbyButton.onClick.AddListener(GoToLobby);
+        }
+
+        private static Button CreateLobbyButton(Transform parent) =>
+            UiFactory.CreateButton(parent, "LobbyButton", "로비로", LobbyPos,
+                ButtonSize, UiTheme.Orange, UiTheme.TextLight, 30);
+
+        /// <summary>Entry 씬을 열고 타이틀 대신 로비를 띄운다 (농장 닫기 버튼과 같은 방식).</summary>
+        private void GoToLobby()
+        {
+            GameSession.RequestLobbyOnNextEntry();
+            SceneManager.LoadScene(lobbySceneName);
         }
 
         public void Show(int day, DaySummary summary)
