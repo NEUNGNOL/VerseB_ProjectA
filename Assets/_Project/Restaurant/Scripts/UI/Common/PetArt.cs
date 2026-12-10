@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Farm.UI
 {
     /// <summary>
-    /// 속성별 펫 그림 (Assets/_Project/Art/M2/Resources/M2Pets/{normal|hero}_{속성}.png).
+    /// 속성별 펫 그림 (Assets/_Project/Restaurant/Art/Resources/M2Pets/{normal|hero}_{속성}.png).
     /// 팀 디자인 브랜치 그림을 배경만 투명하게 바꿔 넣은 임시본이다. 없으면 null (도형으로 표시).
     /// </summary>
     public static class PetArt

@@ -17,9 +17,9 @@ namespace Farm.Editor
     /// </summary>
     public static class RestaurantMainSceneBuilder
     {
-        private const string DataRoot = "Assets/_Project/Data/Test";
-        private const string ScenePath = "Assets/_Project/Scenes/RestaurantMain.unity";
-        private const string FontPath = "Assets/_Project/Font/KOMACON SDF.asset";
+        private const string DataRoot = "Assets/_Project/Restaurant/Data/Test";
+        private const string ScenePath = "Assets/_Project/Restaurant/Scenes/RestaurantMain.unity";
+        private const string FontPath = "Assets/_Project/Restaurant/Font/KOMACON SDF.asset";
 
         [MenuItem("Tools/Farm/레스토랑 메인 씬 만들기")]
         public static void Build()
@@ -111,7 +111,7 @@ namespace Farm.Editor
             so.FindProperty("saveSystem").objectReferenceValue = saveSystem;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            TestDataGenerator.EnsureFolder("Assets/_Project/Scenes");
+            TestDataGenerator.EnsureFolder("Assets/_Project/Restaurant/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log($"[RestaurantMainSceneBuilder] {ScenePath} 생성 완료. Play로 확인하세요.");
         }
