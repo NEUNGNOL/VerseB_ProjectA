@@ -20,13 +20,17 @@ namespace Farm.Restaurant
         public float failRate;     // 실패일 때 요리 값의 몇 배를 받을지 (소액)
         public int failMinimum;    // 실패·알 수 없는 요리일 때 최소 금액
         public int dislikedReward; // 싫어함(금기) 보상 (거의 0)
+        public int tipQuality;     // 완성도가 이 값(%) 이상일 때만 팁을 준다. 0이면 완성도와 상관없이 준다
+        public int downgradeBelow; // 완성도가 이 값(%) 미만이면 등급을 한 단계 내린다. 0이면 내리지 않는다
 
         public static RewardRules Default => new RewardRules
         {
             tipRate = 0.2f,
             failRate = 0.1f,
             failMinimum = 1,
-            dislikedReward = 0
+            dislikedReward = 0,
+            tipQuality = 100,
+            downgradeBelow = 50
         };
     }
 
@@ -37,19 +41,24 @@ namespace Farm.Restaurant
         public RecipeData Recipe { get; }
         public int Price { get; }
         public int Tip { get; }
+        /// <summary>조리 완성도(0~100%). 불 조리 타이밍으로 정해진다.</summary>
+        public int Quality { get; }
         public int Total => Price + Tip;
 
-        public JudgeResult(JudgeGrade grade, RecipeData recipe, int price, int tip)
+        public JudgeResult(JudgeGrade grade, RecipeData recipe, int price, int tip, int quality = CookingJudge.FullQuality)
         {
             Grade = grade;
             Recipe = recipe;
             Price = price;
             Tip = tip;
+            Quality = quality;
         }
     }
 
     public static class CookingJudge
     {
+        public const int FullQuality = 100;
+
         /// <summary>담은 재료와 같은 레시피를 찾는다. 없으면 null.</summary>
         public static RecipeData FindRecipe(IReadOnlyList<IngredientAmount> picked, IReadOnlyList<RecipeData> recipes)
         {
@@ -61,31 +70,51 @@ namespace Farm.Restaurant
             return null;
         }
 
+        /// <summary>
+        /// 주문 판정 + 완성도 반영.
+        /// 완성도 &lt; rules.downgradeBelow 이면 등급 한 단계 내림 (완벽 → 괜찮음, 괜찮음 → 실패),
+        /// 완벽이어도 완성도 &lt; rules.tipQuality 이면 팁 없음. 레시피 없음·싫어함은 완성도와 상관없다.
+        /// </summary>
         public static JudgeResult Judge(Order order, IReadOnlyList<IngredientAmount> picked,
-            IReadOnlyList<RecipeData> recipes, RewardRules rules)
+            IReadOnlyList<RecipeData> recipes, RewardRules rules, int quality = FullQuality)
         {
+            quality = Math.Max(0, Math.Min(FullQuality, quality));
             var recipe = FindRecipe(picked, recipes);
             if (recipe == null)
             {
-                return new JudgeResult(JudgeGrade.Fail, null, rules.failMinimum, 0);
+                return new JudgeResult(JudgeGrade.Fail, null, rules.failMinimum, 0, quality);
             }
 
             if (IsDisliked(order.Customer, recipe))
             {
-                return new JudgeResult(JudgeGrade.Disliked, recipe, rules.dislikedReward, 0);
+                return new JudgeResult(JudgeGrade.Disliked, recipe, rules.dislikedReward, 0, quality);
             }
 
-            var grade = GradeAgainstOrder(order, recipe);
+            var grade = ApplyQuality(GradeAgainstOrder(order, recipe), quality, rules);
             switch (grade)
             {
                 case JudgeGrade.Perfect:
-                    var tip = (int)Math.Round(recipe.Price * rules.tipRate, MidpointRounding.AwayFromZero);
-                    return new JudgeResult(grade, recipe, recipe.Price, tip);
+                    var tip = quality >= rules.tipQuality
+                        ? (int)Math.Round(recipe.Price * rules.tipRate, MidpointRounding.AwayFromZero)
+                        : 0;
+                    return new JudgeResult(grade, recipe, recipe.Price, tip, quality);
                 case JudgeGrade.Okay:
-                    return new JudgeResult(grade, recipe, recipe.Price, 0);
+                    return new JudgeResult(grade, recipe, recipe.Price, 0, quality);
                 default:
                     var small = Math.Max(rules.failMinimum, (int)(recipe.Price * rules.failRate));
-                    return new JudgeResult(JudgeGrade.Fail, recipe, small, 0);
+                    return new JudgeResult(JudgeGrade.Fail, recipe, small, 0, quality);
+            }
+        }
+
+        /// <summary>완성도가 낮으면 등급을 한 단계 내린다 (실패·싫어함은 그대로).</summary>
+        public static JudgeGrade ApplyQuality(JudgeGrade grade, int quality, RewardRules rules)
+        {
+            if (quality >= rules.downgradeBelow) return grade;
+            switch (grade)
+            {
+                case JudgeGrade.Perfect: return JudgeGrade.Okay;
+                case JudgeGrade.Okay: return JudgeGrade.Fail;
+                default: return grade;
             }
         }
 
