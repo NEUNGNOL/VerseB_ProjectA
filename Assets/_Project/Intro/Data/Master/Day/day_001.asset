@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 365d0b43878185e49b54d79f59c54af5, type: 3}
+  m_Name: day_001
+  m_EditorClassIdentifier: 
+  id: day_001
+  displayName: "1\uC77C\uCC28"
+  description: "(\uC0D8\uD50C \uB370\uC774\uD130)"
+  dayNumber: 1
+  customerNpcIds:
+  - npc_villager_01
+  unlockRecipeIds:
+  - rcp_tomato_soup
+  targetGold: 0
