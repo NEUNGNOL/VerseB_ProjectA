@@ -62,6 +62,7 @@ namespace Farm.UI
                 }
             }
 
+            orderScreen.SetMenu(recipes);
             prepScreen.StartPressed += BeginBusiness;
             orderScreen.OkPressed += BeginCooking;
             cookScreen.IngredientsConfirmed += OnIngredientsConfirmed;
