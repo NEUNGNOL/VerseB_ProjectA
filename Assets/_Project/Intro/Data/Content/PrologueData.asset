@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3e85f8465744d841bce8bc831a493a4, type: 3}
+  m_Name: PrologueData
+  m_EditorClassIdentifier: 
+  cuts:
+  - cutId: cut_01
+    title: "\uC57C\uADFC"
+    illustration: {fileID: 21300000, guid: fa2683fedb38b9a41b02e0cc2b31e9a1, type: 3}
+    narration: "\uC624\uB298\uB3C4 \uC0AC\uBB34\uC2E4\uC5D0 \uB9C8\uC9C0\uB9C9\uAE4C\uC9C0
+      \uB0A8\uC740 \uC0AC\uB78C\uC740 \uB098\uC600\uB2E4. \uBAA8\uB2C8\uD130 \uC606,
+      \uD55C\uB3D9\uC548 \uD3BC\uCE58\uC9C0 \uBABB\uD55C \uB808\uC2DC\uD53C \uB178\uD2B8."
+    placeholderNote: "ELS \xB7 \uB2A6\uC740 \uBC24 \uC0AC\uBB34\uC2E4, \uBAA8\uB2C8\uD130
+      \uBE5B"
+  - cutId: cut_02
+    title: "\uD1F4\uADFC\uAE38"
+    illustration: {fileID: 21300000, guid: 5fc83c77c97e27b429ce38e0af2faa20, type: 3}
+    narration: "\uC5B4\uB9B4 \uB550 \uB0B4 \uC791\uC740 \uAC00\uAC8C\uB97C \uAC16\uB294
+      \uAC8C \uAFC8\uC774\uC5C8\uB294\uB370\u2026 \uC9C0\uAE08\uC740 \uADF8\uB0E5
+      \uD68C\uC0AC\uC6D0\uC774\uB2E4."
+    placeholderNote: "LS \xB7 \uD558\uC774\uC575\uAE00, \uAC00\uB85C\uB4F1 \uC544\uB798
+      \uD1F4\uADFC\uAE38"
+  - cutId: cut_03
+    title: "\uB9CC\uB450 \uD2B8\uB7ED"
+    illustration: {fileID: 21300000, guid: 127fbd844ba982142992fe6aac5b3836, type: 3}
+    narration: "\uBE60\uC559\u2014! \uACE0\uAC1C\uB97C \uB4E0 \uC21C\uAC04, \uB208\uBD80\uC2E0
+      \uD5E4\uB4DC\uB77C\uC774\uD2B8\uAC00 \uB208\uC55E\uAE4C\uC9C0 \uB2E4\uAC00\uC654\uB2E4."
+    placeholderNote: "MS \xB7 \uB85C\uC6B0\uC575\uAE00, \uB2E4\uAC00\uC624\uB294
+      \uD2B8\uB7ED"
+  - cutId: cut_04
+    title: "\uC12C\uAD11 \xB7 \uC554\uC804"
+    illustration: {fileID: 21300000, guid: f418334f6a98fdd47b133e9e10d31a22, type: 3}
+    narration: "\u2026\uC544, \uB0B4\uC77C \uBCF4\uACE0\uC11C\u2026."
+    placeholderNote: "\uC804\uD658 \uC5F0\uCD9C \xB7 \uD770 \uC12C\uAD11 \u2192 \uC554\uC804"
+  - cutId: cut_05
+    title: "\uB0AF\uC120 \uCC9C\uC7A5"
+    illustration: {fileID: 21300000, guid: 6f23fa435c3db17429657768b0881c2f, type: 3}
+    narration: "\u2026\uC5EC\uAE34, \uC5B4\uB514\uC9C0? \uCC98\uC74C \uBCF4\uB294
+      \uB098\uBB34 \uCC9C\uC7A5\uC774 \uB208\uC5D0 \uB4E4\uC5B4\uC654\uB2E4."
+    placeholderNote: "POV \xB7 1\uC778\uCE6D, \uB098\uBB34 \uCC9C\uC7A5"
+  - cutId: cut_06
+    title: "\uC774\uC138\uACC4 \uB18D\uC7A5 \uC2DD\uB2F9"
+    illustration: {fileID: 21300000, guid: 06ee347a670e13843907160e3a3808c2, type: 3}
+    narration: "\uCC3D\uBC16\uC5D4 \uB450 \uAC1C\uC758 \uD574. \uC791\uC740 \uBC2D\uC774
+      \uB538\uB9B0, \uB0A1\uC740 \uC2DD\uB2F9 \uD55C \uCC44."
+    placeholderNote: "ELS \xB7 \uC640\uC774\uB4DC, \uBC2D\uC774 \uB538\uB9B0 \uC2DD\uB2F9
+      \uC678\uAD00"
+  - cutId: cut_07
+    title: "\uCC45\uC0C1 \uC704 \uC218\uCCA9"
+    illustration: {fileID: 21300000, guid: de80b227bbdaebc4487bce0b968dba4a, type: 3}
+    narration: "\uCC45\uC0C1 \uC704\uC5D0 \uC190\uB54C \uBB3B\uC740 \uC218\uCCA9
+      \uD558\uB098\uAC00 \uB193\uC5EC \uC788\uC5C8\uB2E4."
+    placeholderNote: "OTS \xB7 \uBBF8\uB514\uC5C4\uC20F, \uCC45\uC0C1 \uC704 \uC218\uCCA9"
+  - cutId: cut_08
+    title: "\uC218\uCCA9\uC758 \uC0AC\uC5F0"
+    illustration: {fileID: 21300000, guid: cce92d17843066f4da92d19fe4207028, type: 3}
+    narration: "\"\uC5B8\uC820\uAC00 \uC774 \uC2DD\uB2F9\uC744 \uB2E4\uC2DC \uC190\uB2D8\uB4E4\uB85C
+      \uAC00\uB4DD \uCC44\uC6B0\uACE0 \uC2F6\uB2E4.\" \uC6D0\uB798 \uC8FC\uC778\uC774
+      \uB0A8\uAE34 \uB9C8\uC9C0\uB9C9 \uAE30\uB85D\uC774\uC5C8\uB2E4."
+    placeholderNote: "INSERT \xB7 \uC218\uCCA9 \uD398\uC774\uC9C0 \uD074\uB85C\uC988\uC5C5"
+  - cutId: cut_09
+    title: "\uC0C8 \uC5BC\uAD74"
+    illustration: {fileID: 21300000, guid: bd377610f821ef44cac48af629bf8acc, type: 3}
+    narration: "\uC720\uB9AC\uCC3D\uC5D0 \uBE44\uCE5C \uC5BC\uAD74\uC740\u2026 \uB0B4\uAC00
+      \uC544\uB2C8\uC5C8\uB2E4."
+    placeholderNote: "CU \xB7 \uC720\uB9AC\uCC3D\uC5D0 \uBE44\uCE5C \uC0C8 \uC5BC\uAD74"
+  - cutId: cut_10
+    title: "\uACB0\uC2EC"
+    illustration: {fileID: 21300000, guid: a4c62c29c39b06f4eb334e53a51f9531, type: 3}
+    narration: "\uC88B\uC544. \uC774\uBC88\uC5D4 \uAFC8\uC744 \uC811\uC9C0 \uC54A\uC744
+      \uAC70\uC57C. \uC774 \uC2DD\uB2F9, \uB0B4\uAC00 \uB2E4\uC2DC \uC5F4\uC5B4 \uBCF4\uACA0\uC5B4."
+    placeholderNote: "LS \xB7 \uB85C\uC6B0\uC575\uAE00, \uC2DD\uB2F9 \uC55E\uC5D0
+      \uC120 \uC8FC\uC778\uACF5"

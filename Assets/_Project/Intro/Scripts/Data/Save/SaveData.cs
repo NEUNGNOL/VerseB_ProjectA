@@ -1,0 +1,156 @@
+using System;
+using System.Collections.Generic;
+
+namespace ProjectA.Data.Save
+{
+    public enum Gender { None = 0, Male = 1, Female = 2 }
+
+    /// <summary>
+    /// 플레이어 진행 상태 전체. JsonUtility로 직렬화되므로 Dictionary/프로퍼티 대신 public 필드와 List만 사용한다.
+    /// Master 데이터는 ID(string)로만 참조한다.
+    /// </summary>
+    [Serializable]
+    public class SaveData
+    {
+        /// <summary>현재 저장 데이터 버전. 구조가 바뀌면 올리고 SaveMigrator에 변환을 추가한다.</summary>
+        public const int CurrentVersion = 1;
+
+        public int saveVersion = CurrentVersion;
+        public int currentDay = 1;
+        public bool prologueCompleted;
+        public bool profileComplete;
+        public long createdUnixTime;
+        public long lastSavedUnixTime;
+
+        public PlayerState player = new PlayerState();
+        public InventoryState inventory = new InventoryState();
+        public List<KnowledgeState> knowledge = new List<KnowledgeState>();
+        public List<PetState> pets = new List<PetState>();
+        public List<KitchenPlacement> kitchenPlacements = new List<KitchenPlacement>();
+        public List<RecipeFame> recipeFame = new List<RecipeFame>();
+        public List<FarmPlotState> farmPlots = new List<FarmPlotState>();
+        public List<ResidentState> residents = new List<ResidentState>();
+
+        public static SaveData CreateNew()
+        {
+            var data = new SaveData { createdUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };
+            for (int i = 0; i < data.player.slots.farmPlotSlots; i++)
+                data.farmPlots.Add(new FarmPlotState { plotIndex = i });
+            return data;
+        }
+
+        /// <summary>역직렬화 후 누락된 참조형 필드를 채운다(구버전/부분 손상 방어).</summary>
+        public void EnsureDefaults()
+        {
+            player ??= new PlayerState();
+            player.slots ??= new PlayerSlots();
+            inventory ??= new InventoryState();
+            inventory.items ??= new List<ItemStack>();
+            knowledge ??= new List<KnowledgeState>();
+            pets ??= new List<PetState>();
+            kitchenPlacements ??= new List<KitchenPlacement>();
+            recipeFame ??= new List<RecipeFame>();
+            farmPlots ??= new List<FarmPlotState>();
+            residents ??= new List<ResidentState>();
+            if (currentDay < 1) currentDay = 1;
+            if (player.masteryLevel < 1) player.masteryLevel = 1;
+        }
+    }
+
+    [Serializable]
+    public class PlayerState
+    {
+        public string nickname = "";
+        public Gender gender = Gender.None;
+        /// <summary>숙련도 레벨(플레이어 레벨).</summary>
+        public int masteryLevel = 1;
+        public int exp;
+        public int gold = 150;
+        public PlayerSlots slots = new PlayerSlots();
+
+        /// <summary>다음 레벨까지 필요한 경험치.</summary>
+        public static int ExpToNextLevel(int level) => 100 * Math.Max(1, level);
+    }
+
+    [Serializable]
+    public class PlayerSlots
+    {
+        public int farmPlotSlots = 4;
+        public int petSlots = 8;
+        public int kitchenStationSlots = 2;
+        public int recipeSlots = 12;
+        public int inventorySlots = 30;
+    }
+
+    [Serializable]
+    public class InventoryState
+    {
+        public List<ItemStack> items = new List<ItemStack>();
+    }
+
+    [Serializable]
+    public class ItemStack
+    {
+        public string itemId;
+        public int count;
+    }
+
+    [Serializable]
+    public class KnowledgeState
+    {
+        public string knowledgeId;
+        public bool unlocked;
+        public int progress;
+    }
+
+    [Serializable]
+    public class PetState
+    {
+        /// <summary>펫 개체 고유 ID (같은 종류 여러 마리 구분).</summary>
+        public string instanceId;
+        /// <summary>PetData ID.</summary>
+        public string petId;
+        public int level = 1;
+        public int exp;
+        public int affection;
+        /// <summary>배치 위치 (예: "farm", "kitchen", ""=대기).</summary>
+        public string assignment = "";
+        public bool IsWorking => !string.IsNullOrEmpty(assignment);
+    }
+
+    [Serializable]
+    public class KitchenPlacement
+    {
+        public int slotIndex;
+        public string stationId;
+    }
+
+    [Serializable]
+    public class RecipeFame
+    {
+        public string recipeId;
+        public int fame;
+        public int timesServed;
+    }
+
+    public enum FarmPlotStatus { Empty = 0, Growing = 1, Harvestable = 2 }
+
+    [Serializable]
+    public class FarmPlotState
+    {
+        public int plotIndex;
+        public string ingredientId = "";
+        public int plantedDay;
+        public float growthProgress;
+        public FarmPlotStatus status = FarmPlotStatus.Empty;
+    }
+
+    [Serializable]
+    public class ResidentState
+    {
+        /// <summary>CustomerNPCData ID.</summary>
+        public string residentId;
+        public int affinity;
+        public int visitCount;
+    }
+}

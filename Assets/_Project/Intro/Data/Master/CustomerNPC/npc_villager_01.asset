@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ae5f8f38893fb442a725370cbb38e78, type: 3}
+  m_Name: npc_villager_01
+  m_EditorClassIdentifier: 
+  id: npc_villager_01
+  displayName: "\uB9C8\uC744 \uC8FC\uBBFC"
+  description: "(\uC0D8\uD50C \uB370\uC774\uD130)"
+  raceId: race_human
+  preferredRecipeIds:
+  - rcp_tomato_soup
+  patienceSeconds: 30
+  tipRate: 0.1
+  isResident: 1
+  portrait: {fileID: 0}
