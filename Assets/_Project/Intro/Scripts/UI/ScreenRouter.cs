@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace ProjectA.UI
 {
-    public enum ScreenId { Title, Prologue, CharacterCreate, Lobby }
+    // 값은 프리팹·씬에 숫자로 저장되므로 새 화면은 항상 맨 뒤에 추가한다.
+    public enum ScreenId { Title, Prologue, CharacterCreate, Lobby, SeedShop }
 
     /// <summary>한 번에 하나의 화면만 활성화한다. 비활성 화면은 렌더/레이캐스트 비용이 없다.</summary>
     public class ScreenRouter : MonoBehaviour
