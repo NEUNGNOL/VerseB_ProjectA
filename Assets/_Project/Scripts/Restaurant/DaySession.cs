@@ -13,6 +13,7 @@ namespace Farm.Restaurant
         public JudgeGrade Grade { get; }
         public int Price { get; }
         public int Tip { get; }
+        public int Quality { get; }
 
         public ServiceRecord(CustomerData customer, Order order, JudgeResult result)
         {
@@ -22,6 +23,7 @@ namespace Farm.Restaurant
             Grade = result.Grade;
             Price = result.Price;
             Tip = result.Tip;
+            Quality = result.Quality;
         }
     }
 
@@ -31,15 +33,22 @@ namespace Farm.Restaurant
         public int Sales { get; }
         public int Tips { get; }
         public int Total => Sales + Tips;
+        /// <summary>평균 완성도(%). 받은 손님이 없으면 -1.</summary>
+        public int AverageQuality { get; }
 
         public DaySummary(IReadOnlyList<ServiceRecord> records)
         {
             Records = records;
+            int qualitySum = 0;
             foreach (var r in records)
             {
                 Sales += r.Price;
                 Tips += r.Tip;
+                qualitySum += r.Quality;
             }
+            AverageQuality = records.Count > 0
+                ? (int)Math.Round(qualitySum / (double)records.Count, MidpointRounding.AwayFromZero)
+                : -1;
         }
 
         public int CountOf(JudgeGrade grade)
@@ -100,13 +109,17 @@ namespace Farm.Restaurant
         }
 
         /// <summary>담은 재료로 조리 → 자동 서빙 → 평가 → 다음 손님.</summary>
-        public ServeStatus Serve(IReadOnlyList<IngredientAmount> picked, out ServiceRecord record)
+        public ServeStatus Serve(IReadOnlyList<IngredientAmount> picked, out ServiceRecord record) =>
+            Serve(picked, CookingJudge.FullQuality, out record);
+
+        /// <summary>완성도(0~100%)를 함께 넘겨 판정한다.</summary>
+        public ServeStatus Serve(IReadOnlyList<IngredientAmount> picked, int quality, out ServiceRecord record)
         {
             record = null;
             if (CurrentOrder == null) return ServeStatus.NoCustomer;
             if (!stock.TryConsume(picked)) return ServeStatus.NotEnoughIngredients;
 
-            var result = CookingJudge.Judge(CurrentOrder, picked, recipes, rules);
+            var result = CookingJudge.Judge(CurrentOrder, picked, recipes, rules, quality);
             record = new ServiceRecord(CurrentCustomer, CurrentOrder, result);
             records.Add(record);
             Served?.Invoke(record);
