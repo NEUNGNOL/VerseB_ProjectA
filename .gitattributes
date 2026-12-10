@@ -172,3 +172,8 @@ LightingData.asset     binary
 
 # M2 아트 (팀 저장소와 같이 LFS 없이 일반 파일로)
 Assets/_Project/Art/** -filter -diff -merge -text
+
+# 팀 저장소에서 합쳐 온 폴더 (팀 저장소는 LFS를 쓰지 않으므로 일반 파일로)
+Assets/_Project/Intro/** -filter -diff -merge -text
+Assets/_Project/Farm/** -filter -diff -merge -text
+Assets/StreamingAssets/** -filter -diff -merge -text

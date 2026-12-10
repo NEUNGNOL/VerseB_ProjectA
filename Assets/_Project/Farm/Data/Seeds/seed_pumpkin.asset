@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2f77be5e4cacd4f93be264e089313b, type: 3}
+  m_Name: seed_pumpkin
+  m_EditorClassIdentifier: 
+  id: seed_pumpkin
+  displayName: "\uD638\uBC15 \uC528\uC557"
+  description: "\uCEE4\uB2E4\uB780 \uD638\uBC15\uC774 \uC5F4\uB9AC\uB294 \uC528\uC557.
+    \uB2EC\uCF64\uD55C \uC218\uD504\uC640 \uB514\uC800\uD2B8\uC5D0 \uC4F0\uC778\uB2E4."
+  price: 100
+  maxPerPurchase: 99
+  isVisible: 1
+  displayOrder: 90
+  unlockCondition:
+    type: 0
+    requiredLevel: 1
+  growthMinutes: 80
+  cropId: ing_pumpkin
+  harvestAmount: 1
+  cropElement: 3
+  icon: {fileID: 0}
+  cropIcon: {fileID: 0}
+  growthStageSprites: []

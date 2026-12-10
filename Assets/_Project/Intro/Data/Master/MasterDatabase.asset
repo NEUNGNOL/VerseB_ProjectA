@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 042992009b6df9b4d87deeb68f2d8e7d, type: 3}
+  m_Name: MasterDatabase
+  m_EditorClassIdentifier: 
+  days:
+  - {fileID: 11400000, guid: be4a11bd337d35545a3e7d4974a1fc1d, type: 2}
+  customers:
+  - {fileID: 11400000, guid: 0073ae510f292e34889a976452c59cb5, type: 2}
+  races:
+  - {fileID: 11400000, guid: 2e02a4d87601a004aa7e0dcc6af43b4c, type: 2}
+  knowledge:
+  - {fileID: 11400000, guid: e9efc8a6eb4a11f4e8e1abd7a2768ca3, type: 2}
+  recipes:
+  - {fileID: 11400000, guid: e3d96fdd84a074c47a12e5f23ce39130, type: 2}
+  ingredients:
+  - {fileID: 11400000, guid: 1e0b4ad4191ab6a45a5a5cd53e69455e, type: 2}
+  - {fileID: 11400000, guid: be3fd9bb03105ff40a10fbb807f417c0, type: 2}
+  pets:
+  - {fileID: 11400000, guid: a7ce455d5637a6641a75ebbe53ed85ae, type: 2}
+  stations:
+  - {fileID: 11400000, guid: 3356e49f3ad9ff54abc26d20d8fd88de, type: 2}
