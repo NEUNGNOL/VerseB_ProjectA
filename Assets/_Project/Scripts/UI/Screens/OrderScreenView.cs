@@ -75,6 +75,7 @@ namespace Farm.UI
         private void Awake()
         {
             UiFactory.HideByName(transform, "BadgeNote", "RecallNote");
+            RestaurantBackdrop.Ensure(transform); // 식당 실내 배경 (씬을 다시 만들 필요 없음)
             okButton.onClick.AddListener(() =>
             {
                 okButton.interactable = false;
@@ -120,6 +121,10 @@ namespace Farm.UI
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        /// <summary>벽에 걸린 메뉴판에 오늘 팔 요리(그림 + 이름 + 가격)를 적는다.</summary>
+        public void SetMenu(System.Collections.Generic.IReadOnlyList<RecipeData> recipes) =>
+            RestaurantBackdrop.SetMenu(transform, recipes);
 
         private void SetBubbleIcon(Sprite icon)
         {
