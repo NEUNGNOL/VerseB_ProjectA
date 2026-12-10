@@ -91,6 +91,7 @@ namespace Farm.UI
         private float fireTime;
         private float doneness;
         private string panPet;
+        private FlameEffect flame;
         private bool useWok;
 
         // ---------- 에디터 빌드 ----------
@@ -306,6 +307,26 @@ namespace Farm.UI
             var handle = panButton.transform.parent.Find("Handle");
             if (handle != null) handle.gameObject.SetActive(sprite == null);
             UiFactory.SetIcon(panButton.transform, "CookwareIcon", sprite, new Vector2(70, -10), 600);
+            EnsureFlame();
+            UpdateFlame();
+        }
+
+        /// <summary>팬·웍 밑 가스불. 팬보다 먼저 그려서 팬 뒤로 불꽃이 올라오게 한다.</summary>
+        private void EnsureFlame()
+        {
+            if (flame != null) return;
+            var station = panButton.transform.parent;
+            // 도구 그림의 몸통 가운데(x≈-400) 아래, 몸통 밑면보다 조금 낮은 곳에 밑동을 둔다
+            flame = FlameEffect.Create(station, "Flame", new Vector2(-400, -120), 300);
+            if (flame != null) flame.transform.SetSiblingIndex(panButton.transform.GetSiblingIndex());
+        }
+
+        /// <summary>불 세기: 꺼짐(조리 끝) / 약불(다 익음) / 화르륵(펫) / 보통.</summary>
+        private void UpdateFlame()
+        {
+            if (flame == null) return;
+            float intensity = !fireRunning ? 0f : doneness >= 1f ? 0.45f : panPet != null ? 1.5f : 1f;
+            flame.SetIntensity(intensity);
         }
 
         /// <summary>완성 단계 표시. reaction은 서빙 후 채운다.</summary>
@@ -333,6 +354,7 @@ namespace Farm.UI
 
         private void Update()
         {
+            UpdateFlame();
             if (Step != CookStep.Fire || !fireRunning) return;
             fireTime += Time.deltaTime;
 
