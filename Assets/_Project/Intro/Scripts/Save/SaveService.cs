@@ -5,6 +5,8 @@ namespace ProjectA.Save
 {
     public enum SaveLoadStatus { NotLoaded, NoData, Loaded, Corrupted }
 
+    public enum PurchaseResult { Success, InvalidRequest, NotEnoughGold, SaveFailed }
+
     /// <summary>
     /// 저장 데이터의 유일한 소유자. UI는 이 서비스를 통해서만 진행 상태를 읽고 바꾼다.
     /// 값이 바뀌면 DataChanged 이벤트로 알린다(UI는 이벤트 기반으로 갱신).
@@ -168,6 +170,52 @@ namespace ProjectA.Save
             if (next < 0) return false;
             Data.player.gold = (int)Math.Min(next, int.MaxValue);
             return Commit();
+        }
+
+        /// <summary>인벤토리에 있는 아이템 개수. 없으면 0.</summary>
+        public int GetItemCount(string itemId)
+        {
+            if (Data == null || string.IsNullOrEmpty(itemId)) return 0;
+            var stack = Data.inventory.items.Find(s => s.itemId == itemId);
+            return stack != null ? stack.count : 0;
+        }
+
+        /// <summary>
+        /// 코인(gold)으로 아이템을 산다: 코인 확인 → 차감 → 인벤토리 추가 → 저장 → 이벤트.
+        /// 코인이 부족하면 아무것도 바꾸지 않는다. 저장에 실패하면 메모리 값도 되돌린다.
+        /// </summary>
+        public PurchaseResult Purchase(string itemId, int unitPrice, int quantity)
+        {
+            if (Data == null || string.IsNullOrEmpty(itemId) || unitPrice < 0 || quantity <= 0)
+                return PurchaseResult.InvalidRequest;
+            if (IsWriteBlocked) return PurchaseResult.SaveFailed;
+
+            long total = (long)unitPrice * quantity;
+            if (total > Data.player.gold) return PurchaseResult.NotEnoughGold;
+
+            int goldBefore = Data.player.gold;
+            var items = Data.inventory.items;
+            var stack = items.Find(s => s.itemId == itemId);
+            bool created = stack == null;
+            int countBefore = created ? 0 : stack.count;
+            if (created)
+            {
+                stack = new ItemStack { itemId = itemId, count = 0 };
+                items.Add(stack);
+            }
+
+            Data.player.gold = (int)(goldBefore - total);
+            stack.count = (int)Math.Min((long)countBefore + quantity, int.MaxValue);
+
+            if (!Save())
+            {
+                Data.player.gold = goldBefore;
+                if (created) items.Remove(stack);
+                else stack.count = countBefore;
+                return PurchaseResult.SaveFailed;
+            }
+            Notify();
+            return PurchaseResult.Success;
         }
 
         public bool AddExp(int amount)

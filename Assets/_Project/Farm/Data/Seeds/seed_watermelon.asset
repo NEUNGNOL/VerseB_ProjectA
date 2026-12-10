@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2f77be5e4cacd4f93be264e089313b, type: 3}
+  m_Name: seed_watermelon
+  m_EditorClassIdentifier: 
+  id: seed_watermelon
+  displayName: "\uC218\uBC15 \uC528\uC557"
+  description: "\uC2DC\uC6D0\uD55C \uC218\uBC15\uC774 \uC5F4\uB9AC\uB294 \uC528\uC557.
+    \uC790\uB77C\uB294 \uB370 \uC624\uB798 \uAC78\uB9AC\uC9C0\uB9CC \uAC12\uC5B4\uCE58\uAC00
+    \uB192\uB2E4."
+  price: 160
+  maxPerPurchase: 99
+  isVisible: 1
+  displayOrder: 70
+  unlockCondition:
+    type: 1
+    requiredLevel: 3
+  growthMinutes: 120
+  cropId: ing_watermelon
+  harvestAmount: 1
+  cropElement: 2
+  icon: {fileID: 0}
+  cropIcon: {fileID: 0}
+  growthStageSprites: []

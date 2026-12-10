@@ -34,7 +34,8 @@ namespace ProjectA.Core
             Application.targetFrameRate = targetFrameRate;
             Input.multiTouchEnabled = false; // UI 전용 단계: 멀티터치로 인한 중복 클릭 방지
 
-            var saveService = new SaveService(new LocalSaveStore());
+            // 농장 씬 등 다른 씬과 같은 저장 서비스를 쓰도록 세션에서 가져온다.
+            var saveService = GameSession.GetOrCreateSave();
             Context = new GameContext(saveService, router, toast, modal, settings, profileEdit,
                 masterDatabase, prologueData, appearanceData);
 
@@ -46,7 +47,13 @@ namespace ProjectA.Core
 
         private void Start()
         {
-            router.Show(ScreenId.Title);
+            // 다른 씬(농장 등)에서 돌아온 경우에는 타이틀을 건너뛰고 로비로 간다.
+            bool backFromOtherScene = GameSession.ConsumeLobbyRequest();
+            bool loaded = Context.Save.Status == SaveLoadStatus.Loaded || Context.Save.Status == SaveLoadStatus.NoData;
+            if (backFromOtherScene && loaded && Context.ResolveEntryScreen() == ScreenId.Lobby)
+                router.Show(ScreenId.Lobby);
+            else
+                router.Show(ScreenId.Title);
         }
     }
 }
