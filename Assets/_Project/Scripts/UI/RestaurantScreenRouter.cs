@@ -179,6 +179,9 @@ namespace Farm.UI
         private void OnIngredientsConfirmed(List<IngredientAmount> amounts)
         {
             picked = amounts;
+            // 국물 요리(수프·스튜)가 될 재료면 웍, 아니면 프라이팬
+            var recipe = CookingJudge.FindRecipe(amounts, recipes);
+            cookScreen.SetCookware(recipe != null && recipe.HasTags(DishTag.Soup));
             cookScreen.ShowStep(CookStep.Prep);
         }
 

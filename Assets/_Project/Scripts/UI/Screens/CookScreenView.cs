@@ -91,6 +91,7 @@ namespace Farm.UI
         private float fireTime;
         private float doneness;
         private string panPet;
+        private bool useWok;
 
         // ---------- 에디터 빌드 ----------
 
@@ -283,8 +284,28 @@ namespace Farm.UI
                     fireRunning = true;
                     donenessGauge.localScale = new Vector3(1f, 0f, 1f);
                     firePetText.text = panPet != null ? $"{panPet} 화르륵! 굽기 가속" : "익을 때까지 기다려요";
+                    ApplyCookware();
                     break;
             }
+        }
+
+        /// <summary>불 조리 도구 선택: 국물 요리는 웍, 나머지는 프라이팬.</summary>
+        public void SetCookware(bool wok) => useWok = wok;
+
+        /// <summary>도형 팬(원 + 손잡이)을 숨기고 도구 그림을 올린다. 그림이 없으면 도형 그대로.</summary>
+        private void ApplyCookware()
+        {
+            var sprite = useWok ? KitchenArt.Wok : KitchenArt.FryingPan;
+            var panShape = panButton.targetGraphic as Image;
+            if (panShape != null)
+            {
+                panShape.color = sprite != null ? Color.clear : UiTheme.Pan; // 투명해도 탭은 받는다
+                var outline = panShape.GetComponent<Outline>();
+                if (outline != null) outline.enabled = sprite == null;
+            }
+            var handle = panButton.transform.parent.Find("Handle");
+            if (handle != null) handle.gameObject.SetActive(sprite == null);
+            UiFactory.SetIcon(panButton.transform, "CookwareIcon", sprite, new Vector2(70, -10), 600);
         }
 
         /// <summary>완성 단계 표시. reaction은 서빙 후 채운다.</summary>
