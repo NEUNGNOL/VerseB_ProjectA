@@ -1390,6 +1390,7 @@ MonoBehaviour:
   maleLabel: "\uB0A8\uC790"
   femaleLabel: "\uC5EC\uC790"
   farmSceneName: Farm
+  restaurantSceneName: RestaurantMain
 --- !u!1 &4884610754392797236
 GameObject:
   m_ObjectHideFlags: 0
@@ -4031,18 +4032,34 @@ PrefabInstance:
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 4932341622251775352}
+      objectReference: {fileID: 1798346463201683991}
+    - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1798346463201683991}
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Notify
+      value: OnClickRestaurant
+      objectReference: {fileID: 0}
+    - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: OnClickRestaurant
       objectReference: {fileID: 0}
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ProjectA.UI.ComingSoonButton, Assembly-CSharp
+      value: ProjectA.UI.LobbyScreen, ProjectA
+      objectReference: {fileID: 0}
+    - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: ProjectA.UI.LobbyScreen, ProjectA
       objectReference: {fileID: 0}
     - target: {fileID: 4046195670937517760, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_Pivot.x
@@ -4143,30 +4160,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7962324737073840752, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4932341622251775352}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
---- !u!1 &2491488538691880430 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7962324737073840752, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
-  m_PrefabInstance: {fileID: 5542901489946085278}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4932341622251775352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2491488538691880430}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dc9aaf97e8ff0e4d8f3b913e82984b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  featureName: "\uB808\uC2A4\uD1A0\uB791"
-  toast: {fileID: 0}
 --- !u!224 &8415730237249976670 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4046195670937517760, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
