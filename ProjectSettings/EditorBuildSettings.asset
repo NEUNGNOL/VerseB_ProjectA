@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/_Project/Intro/Scenes/Entry.unity
     guid: f55bddbb5e86d1540900c91ea3772ba1
   - enabled: 1
-    path: Assets/_Project/Scenes/RestaurantMain.unity
+    path: Assets/_Project/Restaurant/Scenes/RestaurantMain.unity
     guid: ddfffb2bf62c61348b2dec1337d4a9e1
   - enabled: 1
     path: Assets/_Project/Farm/Scenes/Farm.unity
