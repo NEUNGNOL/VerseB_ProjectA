@@ -63,6 +63,12 @@ namespace Farm.UI
             }
 
             orderScreen.SetMenu(recipes);
+            // 예전 씬에는 완성도 기준값이 저장돼 있지 않아 0으로 들어올 수 있다 → 기본값 사용
+            if (rewardRules.tipQuality == 0 && rewardRules.downgradeBelow == 0)
+            {
+                rewardRules.tipQuality = RewardRules.Default.tipQuality;
+                rewardRules.downgradeBelow = RewardRules.Default.downgradeBelow;
+            }
             prepScreen.StartPressed += BeginBusiness;
             orderScreen.OkPressed += BeginCooking;
             cookScreen.IngredientsConfirmed += OnIngredientsConfirmed;
@@ -164,7 +170,7 @@ namespace Farm.UI
         private void ShowOrder()
         {
             Go(UiScreen.Order);
-            header.ShowBusiness(day, Clock(session.CustomerIndex), "--%");
+            header.ShowBusiness(day, Clock(session.CustomerIndex), SatisfactionText());
             orderScreen.PresentOrder(session.CurrentOrder);
         }
 
@@ -210,7 +216,7 @@ namespace Farm.UI
             serveRoutine = null;
 
             var customer = session.CurrentCustomer;
-            var status = session.Serve(picked, out var record);
+            var status = session.Serve(picked, cookScreen.LastQuality, out var record);
             if (status != ServeStatus.Served)
             {
                 // 그릇에는 트레이에 있는 만큼만 담겨서 보통은 오지 않는다.
@@ -234,6 +240,13 @@ namespace Farm.UI
                 if (session.IsFinished) ShowSettlement();
                 else ShowOrder();
             });
+        }
+
+        /// <summary>상단 만족도 = 오늘 서빙한 요리의 평균 완성도. 아직 없으면 --%.</summary>
+        private string SatisfactionText()
+        {
+            int avg = session != null ? session.GetSummary().AverageQuality : -1;
+            return avg >= 0 ? $"{avg}%" : "--%";
         }
 
         // ---------- 정산 ----------

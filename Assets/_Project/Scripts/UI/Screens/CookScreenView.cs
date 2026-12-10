@@ -20,7 +20,7 @@ namespace Farm.UI
     /// <summary>
     /// B. 조리 화면 · 4단계 스테이션 (스케치 v7). [다음] 버튼 없이 단계가 끝나면 자동으로 넘어간다.
     /// 주방 펫 규칙은 노션 1-6 기준: 트레이 펫 = 자동 보충, 프라이팬 펫 = 굽기 가속. 손질은 플레이어가 직접.
-    /// 손질·불 조리 조작은 아직 임시(탭)이고, 미니게임·타이밍 판정은 다음 단계.
+    /// 불 조리: 다 익은 뒤 팬을 탭한 순간 타이밍 바 마커 위치로 완성도(100/70/40%)를 정한다.
     /// </summary>
     public class CookScreenView : MonoBehaviour
     {
@@ -75,6 +75,20 @@ namespace Farm.UI
         [Tooltip("프라이팬에 펫이 있을 때 익는 속도 배수 (노션 1-6: 굽기·볶기 가속)")]
         [SerializeField] private float petFireSpeed = 2f;
 
+        [Header("완성도 (타이밍 바)")]
+        [Tooltip("마커가 초록 칸 밖이어도 이 거리(px) 안이면 '가까움'")]
+        [SerializeField] private float nearZoneMargin = 60f;
+        [SerializeField, Range(0, 100)] private int qualityInZone = 100;
+        [SerializeField, Range(0, 100)] private int qualityNear = 70;
+        [SerializeField, Range(0, 100)] private int qualityFar = 40;
+
+        [Header("볶기 연출")]
+        [SerializeField] private float stirSwing = 32f;      // 앞뒤로 미는 거리(px)
+        [SerializeField] private float stirTilt = 5f;        // 앞뒤로 기울이는 각도
+        [SerializeField] private float stirSpeed = 1.6f;     // 초당 앞뒤 왕복 수
+        [SerializeField] private float tossInterval = 1.6f;  // 토스 간격(초)
+        [SerializeField] private float tossHeight = 46f;
+
         /// <summary>[조리 시작]을 눌러 재료가 정해졌을 때.</summary>
         public event Action<List<IngredientAmount>> IngredientsConfirmed;
         public event Action PrepFinished;
@@ -82,6 +96,9 @@ namespace Farm.UI
         public event Action RetryPressed;
 
         public CookStep Step { get; private set; }
+
+        /// <summary>마지막 불 조리의 완성도(0~100%). 팬을 탭할 때 정해진다.</summary>
+        public int LastQuality { get; private set; } = CookingJudge.FullQuality;
 
         private readonly List<TrayItem> trayItems = new List<TrayItem>();
         private readonly IngredientData[] bowl = new IngredientData[2];
@@ -92,6 +109,10 @@ namespace Farm.UI
         private float doneness;
         private string panPet;
         private FlameEffect flame;
+        private Vector2 panHome;
+        private bool panHomeSaved;
+        private float stirTime;
+        private float stirAmount;
         private bool useWok;
 
         // ---------- 에디터 빌드 ----------
@@ -283,6 +304,8 @@ namespace Farm.UI
                     fireTime = 0f;
                     doneness = 0f;
                     fireRunning = true;
+                    stirTime = 0f;
+                    LastQuality = CookingJudge.FullQuality;
                     donenessGauge.localScale = new Vector3(1f, 0f, 1f);
                     firePetText.text = panPet != null ? $"{panPet} 화르륵! 굽기 가속" : "익을 때까지 기다려요";
                     ApplyCookware();
@@ -307,8 +330,24 @@ namespace Farm.UI
             var handle = panButton.transform.parent.Find("Handle");
             if (handle != null) handle.gameObject.SetActive(sprite == null);
             UiFactory.SetIcon(panButton.transform, "CookwareIcon", sprite, new Vector2(70, -10), 600);
+            ApplyHand(sprite != null);
             EnsureFlame();
             UpdateFlame();
+        }
+
+        /// <summary>
+        /// 손잡이를 잡은 손. 팬의 자식이라 볶을 때 같이 움직인다.
+        /// 팬과 웍은 손잡이 끝 위치가 달라서 따로 맞춘다 (도구 그림 600px 기준 좌표).
+        /// </summary>
+        private void ApplyHand(bool hasCookwareArt)
+        {
+            var handSprite = hasCookwareArt ? KitchenArt.Hand : null;
+            var pos = useWok ? new Vector2(305, -205) : new Vector2(285, -165);
+            var hand = UiFactory.SetIcon(panButton.transform, "Hand", handSprite, pos, 150);
+            if (hand == null) return;
+            hand.rectTransform.anchoredPosition = pos;
+            hand.rectTransform.localRotation = Quaternion.Euler(0, 0, useWok ? -28f : -32f);
+            hand.transform.SetAsLastSibling(); // 도구 그림 위에
         }
 
         /// <summary>팬·웍 밑 가스불. 팬보다 먼저 그려서 팬 뒤로 불꽃이 올라오게 한다.</summary>
@@ -340,7 +379,7 @@ namespace Farm.UI
             dishText.transform.SetAsLastSibling();
             dishText.rectTransform.anchoredPosition = dishIcon != null ? new Vector2(0, -175) : Vector2.zero;
             int s = Mathf.FloorToInt(seconds);
-            statsText.text = $"조리 {s / 60}:{s % 60:00}\n완성도 --%";
+            statsText.text = $"조리 {s / 60}:{s % 60:00}\n완성도 {LastQuality}%";
             newBadge.SetActive(isNew);
             plateReactionText.text = string.Empty;
             retryButton.interactable = true;
@@ -355,6 +394,7 @@ namespace Farm.UI
         private void Update()
         {
             UpdateFlame();
+            UpdateStir();
             if (Step != CookStep.Fire || !fireRunning) return;
             fireTime += Time.deltaTime;
 
@@ -504,7 +544,54 @@ namespace Farm.UI
             if (Step != CookStep.Fire || !fireRunning) return;
             if (doneness < 1f) return; // 덜 익었으면 아직 못 꺼낸다
             fireRunning = false;
+            LastQuality = MeasureQuality();
+            firePetText.text = LastQuality >= qualityInZone ? "딱 좋은 타이밍!" : LastQuality >= qualityNear ? "조금 아쉬워요" : "타이밍을 놓쳤어요";
             StartCoroutine(AfterDelay(() => FireFinished?.Invoke()));
+        }
+
+        /// <summary>마커와 초록 칸(GoodZone) 사이 거리로 완성도를 정한다. 씬에서 칸을 옮겨도 그대로 따라간다.</summary>
+        private int MeasureQuality()
+        {
+            var zone = timingTrack.Find("GoodZone") as RectTransform;
+            if (zone == null) return CookingJudge.FullQuality;
+            float x = timingMarker.anchoredPosition.x;
+            float gap = Mathf.Abs(x - zone.anchoredPosition.x) - zone.rect.width * 0.5f;
+            if (gap <= 0f) return qualityInZone;
+            return gap <= nearZoneMargin ? qualityNear : qualityFar;
+        }
+
+        /// <summary>
+        /// 볶기: 팬을 앞뒤로 밀고 당기며 살짝 기울이고, tossInterval마다 위로 톡 튀긴다.
+        /// 펫이 있으면 빨라지고, 다 익으면 잦아들어 멈춘다. 불 단계가 아니면 제자리.
+        /// </summary>
+        private void UpdateStir()
+        {
+            var rt = (RectTransform)panButton.transform;
+            if (!panHomeSaved)
+            {
+                panHome = rt.anchoredPosition;
+                panHomeSaved = true;
+            }
+
+            bool stirring = Step == CookStep.Fire && fireRunning && doneness < 1f;
+            stirAmount = Mathf.MoveTowards(stirAmount, stirring ? 1f : 0f, Time.deltaTime * 2f);
+            if (stirAmount <= 0f)
+            {
+                rt.anchoredPosition = panHome;
+                rt.localRotation = Quaternion.identity;
+                return;
+            }
+
+            float speed = panPet != null ? 1.6f : 1f;
+            stirTime += Time.deltaTime * speed;
+            float wave = Mathf.Sin(stirTime * stirSpeed * Mathf.PI * 2f);
+
+            // 토스: 간격의 앞 30% 동안 위로 들렸다 내려온다 (손목을 꺾듯 더 기울인다)
+            float tossPhase = Mathf.Repeat(stirTime, tossInterval) / tossInterval;
+            float toss = tossPhase < 0.3f ? Mathf.Sin(tossPhase / 0.3f * Mathf.PI) : 0f;
+
+            rt.anchoredPosition = panHome + new Vector2(wave * stirSwing, toss * tossHeight) * stirAmount;
+            rt.localRotation = Quaternion.Euler(0, 0, (wave * stirTilt + toss * 8f) * stirAmount);
         }
 
         // ----- 공통 -----

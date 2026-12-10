@@ -119,5 +119,21 @@ namespace Farm.Tests
             s.Serve(Pick(Amt(d.Potato, 2)), out var close); // 해시브라운: 감자는 들었지만 다른 요리
             Assert.AreEqual(JudgeGrade.Okay, close.Grade);
         }
+    
+        [Test]
+        public void 완성도가_기록되고_평균이_나온다()
+        {
+            var s = NewSession(d.Tom, d.Magda);
+            s.Serve(Pick(Amt(d.Potato, 1)), 100, out var first);
+            s.Serve(Pick(Amt(d.Tomato, 1)), 70, out var second);
+
+            Assert.AreEqual(100, first.Quality);
+            Assert.AreEqual(70, second.Quality);
+            Assert.AreEqual(85, s.GetSummary().AverageQuality);
+        }
+
+        [Test]
+        public void 받은손님이_없으면_평균완성도는_마이너스1() =>
+            Assert.AreEqual(-1, NewSession(d.Tom).GetSummary().AverageQuality);
     }
 }

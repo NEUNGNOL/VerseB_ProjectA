@@ -13,10 +13,13 @@ namespace Farm.Tests
         [SetUp] public void SetUp() { d = new TestFixtureData(); rules = RewardRules.Default; }
         [TearDown] public void TearDown() => d.Dispose();
 
-        private JudgeResult Judge(CustomerData c, params IngredientAmount[] picked)
+        private JudgeResult Judge(CustomerData c, params IngredientAmount[] picked) =>
+            JudgeQ(c, CookingJudge.FullQuality, picked);
+
+        private JudgeResult JudgeQ(CustomerData c, int quality, params IngredientAmount[] picked)
         {
             var order = OrderGenerator.Create(c, null, d.Recipes);
-            return CookingJudge.Judge(order, picked, d.Recipes, rules);
+            return CookingJudge.Judge(order, picked, d.Recipes, rules, quality);
         }
 
         // --- 레시피 매칭 ---
@@ -91,6 +94,50 @@ namespace Farm.Tests
             Assert.AreEqual(JudgeGrade.Fail, r.Grade);
             Assert.IsNull(r.Recipe);
             Assert.AreEqual(rules.failMinimum, r.Total);
+        }
+    
+        // --- 완성도 ---
+
+        [Test] public void 완성도100_완벽이면_팁그대로()
+        {
+            var r = JudgeQ(d.Tom, 100, Amt(d.Potato, 1));
+            Assert.AreEqual(JudgeGrade.Perfect, r.Grade);
+            Assert.AreEqual(6, r.Tip);
+            Assert.AreEqual(100, r.Quality);
+        }
+
+        [Test] public void 완성도70_완벽이어도_팁없음()
+        {
+            var r = JudgeQ(d.Tom, 70, Amt(d.Potato, 1));
+            Assert.AreEqual(JudgeGrade.Perfect, r.Grade);
+            Assert.AreEqual(30, r.Price);
+            Assert.AreEqual(0, r.Tip);
+        }
+
+        [Test] public void 완성도40_완벽은_괜찮음으로()
+        {
+            var r = JudgeQ(d.Tom, 40, Amt(d.Potato, 1));
+            Assert.AreEqual(JudgeGrade.Okay, r.Grade);
+            Assert.AreEqual(30, r.Total);
+        }
+
+        [Test] public void 완성도40_괜찮음은_실패로()
+        {
+            var r = JudgeQ(d.Magda, 40, Amt(d.Tomato, 1));
+            Assert.AreEqual(JudgeGrade.Fail, r.Grade);
+            Assert.AreEqual(3, r.Total);
+        }
+
+        [Test] public void 완성도가_낮아도_싫어함은_그대로() =>
+            Assert.AreEqual(JudgeGrade.Disliked, JudgeQ(d.Toto, 40, Amt(d.Potato, 1)).Grade);
+
+        [Test] public void 완성도_기준값이_0이면_반영안함()
+        {
+            rules.tipQuality = 0;
+            rules.downgradeBelow = 0;
+            var r = JudgeQ(d.Tom, 40, Amt(d.Potato, 1));
+            Assert.AreEqual(JudgeGrade.Perfect, r.Grade);
+            Assert.AreEqual(6, r.Tip);
         }
     }
 }
