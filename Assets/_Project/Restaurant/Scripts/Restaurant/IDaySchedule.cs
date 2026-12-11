@@ -13,9 +13,13 @@ namespace Farm.Restaurant
         public IReadOnlyCollection<OrderType> OrderTypePool { get; }
         /// <summary>영업 시간(초). 아직 쓰는 곳 없음.</summary>
         public int BusinessSec { get; }
+        /// <summary>실제로 쓴 스케줄의 일차. 정해 둔 날 이후면 마지막 날 (반복).</summary>
+        public int SourceDay { get; }
 
-        public DayPlan(IReadOnlyList<CustomerData> customers, IEnumerable<OrderType> orderTypePool, int businessSec = 0)
+        public DayPlan(IReadOnlyList<CustomerData> customers, IEnumerable<OrderType> orderTypePool, int businessSec = 0,
+            int sourceDay = 0)
         {
+            SourceDay = sourceDay;
             Customers = customers ?? Array.Empty<CustomerData>();
             OrderTypePool = new HashSet<OrderType>(orderTypePool ?? AllTypes);
             BusinessSec = businessSec;
@@ -28,7 +32,8 @@ namespace Farm.Restaurant
     /// <summary>일차별 영업 구성. 정해 둔 날이 없으면 null.</summary>
     public interface IDaySchedule
     {
-        DayPlan GetPlan(int day);
+        /// <summary>rng가 있으면 후보 중 손님 수만큼 랜덤으로 뽑고 순서를 섞는다. 없으면 목록 앞에서부터 순서대로.</summary>
+        DayPlan GetPlan(int day, Random rng = null);
     }
 
     /// <summary>DayPlan의 손님 목록을 DaySession이 받는 형태로 넘긴다.</summary>
