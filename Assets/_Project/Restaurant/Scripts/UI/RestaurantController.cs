@@ -89,7 +89,7 @@ namespace Farm.UI
             if ((order.WantedTags & DishTag.Warm) != 0) parts.Add("[따뜻한 것 그림]");
             if ((order.WantedTags & DishTag.Red) != 0) parts.Add("[빨간 것 그림]");
             if ((order.WantedTags & DishTag.Soup) != 0) parts.Add("[국물 그림]");
-            parts.Add("[ ]");
+            if (order.WantedTags == DishTag.None) parts.Add("[♥]");
             return string.Join(" + ", parts);
         }
 

@@ -85,6 +85,10 @@ namespace Farm.UI
             cookScreen.FireFinished += OnFireFinished;
             cookScreen.RetryPressed += OnRetry;
             settlementScreen.NextDayPressed += OnNextDay;
+            settlementScreen.LobbyPressed += OnLobby;
+
+            // 씬에 스케줄을 연결하지 않았으면 기본 스케줄(테스트 데이터 생성이 만드는 Resources 에셋)을 쓴다.
+            if (daySchedule == null) daySchedule = Resources.Load<DayScheduleData>(DefaultSchedulePath);
 
             isGameWarehouse = useGameWarehouse && GameWarehouse.TryOpen(out warehouse);
 
@@ -105,12 +109,27 @@ namespace Farm.UI
 
         // ---------- 저장 ----------
 
+        /// <summary>Resources 아래 기본 스케줄 경로.</summary>
+        public const string DefaultSchedulePath = "Restaurant/DaySchedule";
+
+        private bool leaving;
+
         /// <summary>하루 정산 후 [다음 날]: 날짜를 넘기고 자동 저장.</summary>
         private void OnNextDay()
         {
             day++;
             if (saveSystem != null) saveSystem.Save(CaptureSave());
             ShowPrep();
+        }
+
+        /// <summary>하루 정산 후 [로비로]: [다음 날]처럼 하루를 끝내고 저장한 뒤 로비로 간다.</summary>
+        private void OnLobby()
+        {
+            if (leaving) return;
+            leaving = true;
+            day++;
+            if (saveSystem == null) { settlementScreen.GoToLobby(); return; }
+            saveSystem.Save(CaptureSave(), _ => settlementScreen.GoToLobby());
         }
 
         private SaveData CaptureSave()
@@ -183,6 +202,7 @@ namespace Farm.UI
             var context = new OrderContext(plan != null ? plan.OrderTypePool : DayPlan.AllTypes,
                 () => discovered.Count, feelingUnlockRecipeCount, _ => false);
             session = new DaySession(source, recipes, trays, rewardRules, context);
+            LogDayStart(plan, source);
             session.DayEnded += s => pendingSummary = s;
             session.Begin(); // 첫 주문이 만들어진다
             if (session.IsFinished) { ShowSettlement(); return; }
@@ -280,6 +300,15 @@ namespace Farm.UI
             ReturnTraysToWarehouse();
             Go(UiScreen.Settlement);
             settlementScreen.Show(day, pendingSummary ?? session.GetSummary());
+        }
+
+        private void LogDayStart(DayPlan plan, ICustomerSource source)
+        {
+            var names = new List<string>();
+            foreach (var c in source.GetCustomersForToday()) if (c != null) names.Add(c.DisplayName);
+            string pool = plan != null ? string.Join(", ", plan.OrderTypePool) : "전체";
+            Debug.Log($"[Restaurant] {day}일차 · 스케줄 {(plan != null ? "연결됨" : "없음(기본 손님 목록)")} · " +
+                      $"손님: {string.Join(", ", names)} · 주문 유형 풀: {pool} · 창고: {(isGameWarehouse ? "게임 세이브" : "테스트 재고")}");
         }
 
         /// <summary>트레이에 남은 재료를 창고에 돌려놓는다 (영업 종료·씬 나가기·앱 종료).</summary>
