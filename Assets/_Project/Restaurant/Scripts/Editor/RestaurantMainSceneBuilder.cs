@@ -25,7 +25,7 @@ namespace Farm.Editor
         public static void Build()
         {
             if (AssetDatabase.LoadAssetAtPath<RecipeData>($"{DataRoot}/Recipe_BakedPotato.asset") == null
-                || AssetDatabase.LoadAssetAtPath<DayScheduleData>($"{DataRoot}/{TestDataGenerator.ScheduleAssetName}.asset") == null)
+                || AssetDatabase.LoadAssetAtPath<DayScheduleData>(TestDataGenerator.SchedulePath) == null)
             {
                 TestDataGenerator.Generate();
             }
@@ -105,7 +105,7 @@ namespace Farm.Editor
                 "Customer_Magda", "Customer_Toto");
             SetStock(so, ("Ingredient_Potato", 12), ("Ingredient_Tomato", 8));
             so.FindProperty("daySchedule").objectReferenceValue =
-                AssetDatabase.LoadAssetAtPath<DayScheduleData>($"{DataRoot}/{TestDataGenerator.ScheduleAssetName}.asset");
+                AssetDatabase.LoadAssetAtPath<DayScheduleData>(TestDataGenerator.SchedulePath);
             so.FindProperty("header").objectReferenceValue = header;
             so.FindProperty("prepScreen").objectReferenceValue = prep;
             so.FindProperty("orderScreen").objectReferenceValue = order;

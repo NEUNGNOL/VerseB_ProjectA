@@ -97,7 +97,9 @@ namespace Farm.Editor
             Debug.Log($"[TestDataGenerator] 재료 2, 요리 5, 손님 5, 스케줄 3일 생성 완료: {Root}");
         }
 
-        public const string ScheduleAssetName = "DaySchedule";
+        /// <summary>기본 스케줄 위치. 라우터가 스케줄 칸이 비어 있으면 Resources.Load로 불러온다.</summary>
+        public const string ScheduleFolder = "Assets/_Project/Restaurant/Resources/Restaurant";
+        public const string SchedulePath = ScheduleFolder + "/DaySchedule.asset";
 
         /// <summary>
         /// 테스트 스케줄 1~3일차 (데이터 아키텍처 DayData 구조). 4일차부터는 3일차를 반복한다.
@@ -111,7 +113,14 @@ namespace Farm.Editor
             var mungchi = Load<CustomerData>("Customer_Mungchi");
             var toto = Load<CustomerData>("Customer_Toto");
 
-            var schedule = Load<DayScheduleData>(ScheduleAssetName);
+            EnsureFolder(ScheduleFolder);
+            var schedule = AssetDatabase.LoadAssetAtPath<DayScheduleData>(SchedulePath);
+            if (schedule == null)
+            {
+                schedule = ScriptableObject.CreateInstance<DayScheduleData>();
+                AssetDatabase.CreateAsset(schedule, SchedulePath);
+            }
+            EditorUtility.SetDirty(schedule);
             schedule.EditorSetDays(new List<DayScheduleData.DayEntry>
             {
                 new DayScheduleData.DayEntry
@@ -138,6 +147,7 @@ namespace Farm.Editor
         }
 
         /// <summary>지금 열린 씬에 레스토랑 라우터가 있고 스케줄이 비어 있으면 연결한다 (씬을 다시 만들지 않아도 되도록).</summary>
+        /// <remarks>연결하지 않아도 라우터가 Resources에서 기본 스케줄을 불러온다.</remarks>
         private static void AssignScheduleToOpenScene(DayScheduleData schedule)
         {
             var router = Object.FindObjectOfType<RestaurantScreenRouter>();
