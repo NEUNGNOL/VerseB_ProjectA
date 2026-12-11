@@ -132,12 +132,31 @@ namespace Farm.Restaurant
             return false;
         }
 
+        /// <summary>레시피 재료가 모두 이 재료 하나뿐인지 (수량은 상관없음).</summary>
+        public static bool ContainsOnly(RecipeData recipe, IngredientData ingredient)
+        {
+            if (recipe == null || ingredient == null || recipe.Ingredients.Count == 0) return false;
+            foreach (var a in recipe.Ingredients)
+            {
+                if (a.Ingredient != ingredient) return false;
+            }
+            return true;
+        }
+
         /// <summary>
         /// 주문 조건을 하나씩 세어 전부 맞으면 완벽, 일부면 괜찮음, 하나도 없으면 실패.
         /// 조건: 원하는 재료 포함, 원하는 태그 각각, (소문형·이름형) 그 요리 자체.
         /// </summary>
         public static JudgeGrade GradeAgainstOrder(Order order, RecipeData recipe)
         {
+            // 그림형 "[재료] + [♥]" (특징 그림 없음): 그 재료만 들어간 요리를 원한다.
+            // 그 재료만 → 완벽, 다른 재료와 함께 → 괜찮음, 그 재료 없음 → 실패.
+            if (order.Type == OrderType.Picture && order.WantedTags == DishTag.None && order.WantedIngredient != null)
+            {
+                if (!recipe.Contains(order.WantedIngredient)) return JudgeGrade.Fail;
+                return ContainsOnly(recipe, order.WantedIngredient) ? JudgeGrade.Perfect : JudgeGrade.Okay;
+            }
+
             if (order.TargetRecipe != null)
             {
                 if (recipe == order.TargetRecipe) return JudgeGrade.Perfect;
