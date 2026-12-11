@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Farm.Data;
 
@@ -14,16 +15,23 @@ namespace Farm.Restaurant
         bool TryConsume(IReadOnlyList<IngredientAmount> amounts);
     }
 
-    /// <summary>테스트·개발용 메모리 재고.</summary>
-    public class InMemoryIngredientStock : IIngredientStock
+    /// <summary>
+    /// 테스트·개발용 메모리 재고. 게임 세이브 없이 레스토랑 씬만 바로 플레이할 때
+    /// 시작 재고로 매일 다시 채우는 대체 창고로도 쓴다.
+    /// </summary>
+    public class InMemoryIngredientStock : IWarehouse
     {
+        public event Action Changed;
+
         private readonly Dictionary<IngredientData, int> counts = new Dictionary<IngredientData, int>();
 
-        public void Add(IngredientData ingredient, int count)
+        public bool Add(IngredientData ingredient, int count)
         {
-            if (ingredient == null || count <= 0) return;
+            if (ingredient == null || count <= 0) return false;
             counts.TryGetValue(ingredient, out var current);
             counts[ingredient] = current + count;
+            Changed?.Invoke();
+            return true;
         }
 
         public int GetCount(IngredientData ingredient)
@@ -48,6 +56,7 @@ namespace Farm.Restaurant
             {
                 counts[pair.Key] -= pair.Value;
             }
+            if (need.Count > 0) Changed?.Invoke();
             return true;
         }
     }
