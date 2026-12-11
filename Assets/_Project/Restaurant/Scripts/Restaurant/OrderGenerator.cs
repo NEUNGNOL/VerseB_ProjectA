@@ -12,6 +12,8 @@ namespace Farm.Restaurant
     /// context.Random이 있으면 날마다 주문이 달라진다:
     ///   - 펫 손님: 그림형 고정 (특징 그림은 손님 데이터 고정), 원하는 재료만 랜덤
     ///   - 사람 손님: 지금 쓸 수 있는 유형 중 랜덤 (재료형 + 풀에 있고 조건이 되는 소문형·이름형 + 열린 느낌형)
+    ///   - 소문형: 오늘·어제 다른 손님이 맛있게 먹은 요리 (RumorBoard)
+    ///   - 이름형: 이름이 마을에 퍼진 요리 (IOrderContext.IsNameKnown, RecipeFameTracker)
     ///   - 원하는 재료: 선호 재료 중 랜덤, 싫어하는 재료와 금기(IsTaboo)는 제외
     /// 손님 데이터에 대사가 없는 유형은 기본 대사로 만든다.
     /// </summary>
@@ -40,7 +42,7 @@ namespace Farm.Restaurant
             switch (type)
             {
                 case OrderType.Rumor:
-                    var heard = FindHeardRecipe(customer, wanted, history);
+                    var heard = RumorBoard.Find(customer, wanted, history, context.YesterdayDishes);
                     if (heard != null)
                     {
                         // UnityEngine.Object는 ?? 대신 == null로 검사해야 안전하다.
@@ -49,16 +51,18 @@ namespace Farm.Restaurant
                             ? customer.OrderLine
                             : DefaultRumorLine;
                         return new Order(customer, OrderType.Rumor, hint,
-                            DishTag.None, heard.Recipe, Fill(template, heard.Customer.DisplayName, hint));
+                            DishTag.None, heard.Recipe, Fill(template, heard.CustomerName, hint));
                     }
                     // 들은 소문이 없으면 재료형으로 주문한다.
                     return IngredientOrder(customer, wanted);
 
                 case OrderType.Name:
-                    var named = FindRecipeWith(wanted, recipes);
-                    if (named != null && context.IsNameKnown(named))
+                    var named = PickNamedRecipe(customer, wanted, recipes, context, rng);
+                    if (named != null)
                     {
-                        return new Order(customer, OrderType.Name, wanted,
+                        // 원하는 재료가 그 요리에 없으면 요리의 첫 재료로 바꾼다 (재료만 맞으면 '괜찮음' 판정용).
+                        var nameHint = wanted != null && named.Contains(wanted) ? wanted : FirstIngredient(named);
+                        return new Order(customer, OrderType.Name, nameHint,
                             DishTag.None, named, $"{named.DisplayName} 주세요!");
                     }
                     return IngredientOrder(customer, wanted);
@@ -99,13 +103,11 @@ namespace Farm.Restaurant
         {
             var candidates = new List<OrderType> { OrderType.Ingredient };
             if (context.DiscoveredRecipeCount >= context.FeelingUnlockRecipeCount) candidates.Add(OrderType.Feeling);
-            if (context.IsInPool(OrderType.Rumor) && FindHeardRecipe(customer, wanted, history) != null)
+            if (context.IsInPool(OrderType.Rumor)
+                && RumorBoard.Find(customer, wanted, history, context.YesterdayDishes) != null)
                 candidates.Add(OrderType.Rumor);
-            if (context.IsInPool(OrderType.Name))
-            {
-                var named = FindRecipeWith(wanted, recipes);
-                if (named != null && context.IsNameKnown(named)) candidates.Add(OrderType.Name);
-            }
+            if (context.IsInPool(OrderType.Name) && PickNamedRecipe(customer, wanted, recipes, context, null) != null)
+                candidates.Add(OrderType.Name);
             return candidates[rng.Next(candidates.Count)];
         }
 
@@ -184,29 +186,37 @@ namespace Farm.Restaurant
         private static IngredientData FirstIngredient(RecipeData recipe)
             => recipe != null && recipe.Ingredients.Count > 0 ? recipe.Ingredients[0].Ingredient : null;
 
-        /// <summary>다른 손님이 오늘 '완벽'·'괜찮음'으로 먹은 요리 중 원하는 재료가 든 가장 최근 것.</summary>
-        private static ServiceRecord FindHeardRecipe(CustomerData customer, IngredientData wanted,
-            IReadOnlyList<ServiceRecord> history)
-        {
-            if (history == null) return null;
-            for (int i = history.Count - 1; i >= 0; i--)
-            {
-                var r = history[i];
-                if (r.Customer == customer || r.Recipe == null) continue;
-                if (r.Grade != JudgeGrade.Perfect && r.Grade != JudgeGrade.Okay) continue;
-                if (wanted == null || r.Recipe.Contains(wanted)) return r;
-            }
-            return null;
-        }
-
-        private static RecipeData FindRecipeWith(IngredientData ingredient, IReadOnlyList<RecipeData> recipes)
+        /// <summary>
+        /// 이름형 요리: 이름이 마을에 퍼진 요리 중에서 고른다. 원하는 재료가 든 요리를 먼저 보고,
+        /// 없으면 싫어하는 재료·금기가 없는 퍼진 요리 중에서 고른다. rng가 없으면 첫 번째.
+        /// </summary>
+        private static RecipeData PickNamedRecipe(CustomerData customer, IngredientData wanted,
+            IReadOnlyList<RecipeData> recipes, IOrderContext context, Random rng)
         {
             if (recipes == null) return null;
+            var withWanted = new List<RecipeData>();
+            var others = new List<RecipeData>();
             foreach (var r in recipes)
             {
-                if (r != null && (ingredient == null || r.Contains(ingredient))) return r;
+                if (r == null || !context.IsNameKnown(r) || HasAvoided(customer, r, context)) continue;
+                if (wanted != null && r.Contains(wanted)) withWanted.Add(r);
+                else others.Add(r);
             }
-            return null;
+            var pool = withWanted.Count > 0 ? withWanted : others;
+            if (pool.Count == 0) return null;
+            return rng != null ? pool[rng.Next(pool.Count)] : pool[0];
+        }
+
+        private static bool HasAvoided(CustomerData customer, RecipeData recipe, IOrderContext context)
+        {
+            if (customer == null) return false;
+            foreach (var a in recipe.Ingredients)
+            {
+                if (a.Ingredient == null) continue;
+                foreach (var d in customer.DislikedIngredients) if (d == a.Ingredient) return true;
+                if (context.IsTaboo(customer, a.Ingredient)) return true;
+            }
+            return false;
         }
 
         private static string Fill(string template, string otherName, IngredientData ingredient)

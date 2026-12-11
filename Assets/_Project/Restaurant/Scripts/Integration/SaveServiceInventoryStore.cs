@@ -8,6 +8,7 @@ namespace Farm.Integration
 {
     /// <summary>
     /// 게임 세이브(ProjectA SaveService)의 inventory.items를 읽고 바꾼다.
+    /// (같은 파일 아래쪽: recipeFame = 마을 인지도)
     /// 레스토랑 코드에서 게임 세이브 타입을 직접 쓰는 곳은 이 파일뿐이다.
     ///
     /// SaveService에는 아이템을 빼는 함수가 없어서 여기서 직접 처리한다:
@@ -67,6 +68,98 @@ namespace Farm.Integration
             foreach (var pair in countBefore) pair.Key.count = pair.Value;
             return false;
         }
+    }
+
+    /// <summary>
+    /// 게임 세이브의 recipeFame(마을 인지도)을 읽고 바꾼다. 판매 수는 timesServed에 쌓는다.
+    /// fame 필드는 다른 시스템 몫일 수 있어서 건드리지 않는다.
+    /// 저장에 실패하면 바꾸기 전으로 되돌린다 (창고와 같은 방식).
+    /// </summary>
+    public class SaveServiceRecipeFameStore : IRecipeFameStore
+    {
+        private readonly SaveService save;
+
+        public SaveServiceRecipeFameStore(SaveService save)
+        {
+            this.save = save;
+        }
+
+        public bool IsAvailable => save != null && save.Data != null && !save.IsWriteBlocked;
+
+        public int GetSales(string recipeId)
+        {
+            if (!IsAvailable || string.IsNullOrEmpty(recipeId) || save.Data.recipeFame == null) return 0;
+            var entry = save.Data.recipeFame.Find(f => f != null && f.recipeId == recipeId);
+            return entry != null ? entry.timesServed : 0;
+        }
+
+        public bool TryAddSales(IReadOnlyDictionary<string, int> sales)
+        {
+            if (!IsAvailable || sales == null) return false;
+            foreach (var pair in sales)
+            {
+                if (string.IsNullOrEmpty(pair.Key) || pair.Value < 0) return false;
+            }
+            if (sales.Count == 0) return true;
+
+            if (save.Data.recipeFame == null) save.Data.recipeFame = new List<RecipeFame>();
+            var list = save.Data.recipeFame;
+            var listBefore = new List<RecipeFame>(list);
+            var countBefore = new Dictionary<RecipeFame, int>();
+            foreach (var f in list) if (f != null) countBefore[f] = f.timesServed;
+
+            foreach (var pair in sales)
+            {
+                if (pair.Value == 0) continue;
+                var entry = list.Find(f => f != null && f.recipeId == pair.Key);
+                if (entry == null)
+                {
+                    entry = new RecipeFame { recipeId = pair.Key };
+                    list.Add(entry);
+                }
+                long next = (long)entry.timesServed + pair.Value;
+                entry.timesServed = next > int.MaxValue ? int.MaxValue : (int)next;
+            }
+
+            if (save.Save()) return true;
+
+            list.Clear();
+            list.AddRange(listBefore);
+            foreach (var pair in countBefore) pair.Key.timesServed = pair.Value;
+            return false;
+        }
+
+        /// <summary>개발용: 판매 수를 모두 지운다 (에디터 메뉴 "마을 인지도 초기화").</summary>
+        public bool TryClearAll()
+        {
+            if (!IsAvailable) return false;
+            if (save.Data.recipeFame == null) save.Data.recipeFame = new List<RecipeFame>();
+            var before = new List<RecipeFame>(save.Data.recipeFame);
+            save.Data.recipeFame.Clear();
+            if (save.Save()) return true;
+            save.Data.recipeFame.AddRange(before);
+            return false;
+        }
+    }
+
+    /// <summary>레스토랑이 쓸 마을 인지도 저장소를 고른다.</summary>
+    public static class GameRecipeFame
+    {
+        /// <summary>게임 세이브가 불러와져 있으면 그 recipeFame을 연다. 없거나 손상됐으면 false.</summary>
+        public static bool TryOpen(out SaveServiceRecipeFameStore store)
+        {
+            store = null;
+            var save = GameSession.GetOrCreateSave();
+            if (save.Status == SaveLoadStatus.NotLoaded) save.Load();
+            if (save.Status != SaveLoadStatus.Loaded) return false;
+
+            var s = new SaveServiceRecipeFameStore(save);
+            if (!s.IsAvailable) return false;
+            store = s;
+            return true;
+        }
+
+        public static string LastError => GameSession.GetOrCreateSave().LastError;
     }
 
     /// <summary>레스토랑이 쓸 창고를 고른다.</summary>
