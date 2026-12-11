@@ -23,5 +23,6 @@ MonoBehaviour:
     \uC5B4\uCA4C\uACE0\uC694!"
   likedIngredients:
   - {fileID: 11400000, guid: a9828c67043197d458c0b0d17d613d97, type: 2}
+  - {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
   dislikedIngredients: []
   dislikedRecipes: []
