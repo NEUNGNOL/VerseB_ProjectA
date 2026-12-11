@@ -35,6 +35,15 @@ namespace Farm.Data
             displayName = newName;
             element = newElement;
         }
+
+        /// <summary>시트 가져오기용. 빈 값이면 기본 규칙("ing_" + id)을 쓴다.</summary>
+        public void EditorSetInventoryItemId(string itemId)
+        {
+            inventoryItemId = itemId ?? string.Empty;
+        }
+
+        /// <summary>시트 내보내기용: 직접 적어 둔 창고 아이템 ID (기본 규칙이면 빈 값).</summary>
+        public string EditorRawInventoryItemId => inventoryItemId ?? string.Empty;
 #endif
     }
 }

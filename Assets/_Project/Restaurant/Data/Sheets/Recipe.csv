@@ -1,0 +1,7 @@
+﻿recipeId,name,ingredients,price,tags
+# 요리 id,이름,재료id:개수 를 ;로 구분. 예: potato:2;tomato:1,판매가 (0 이상),특징을 ;로 구분: Cooked·Warm·Red·Soup·Grilled (익힘·따뜻함·빨강·국물·구이)
+baked_potato,감자구이,potato:1,30,Cooked;Grilled
+grilled_tomato,구운 토마토,tomato:1,30,Cooked;Red;Grilled
+hash_brown,해시브라운,potato:2,50,Cooked;Grilled
+tomato_soup,토마토 수프,tomato:2,50,Cooked;Warm;Red;Soup
+tomato_potato_stew,토마토 감자 스튜,potato:1;tomato:1,70,Cooked;Warm;Red;Soup
