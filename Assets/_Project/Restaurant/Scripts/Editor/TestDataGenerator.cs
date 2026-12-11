@@ -1,5 +1,8 @@
+using System.Collections.Generic;
 using Farm.Data;
+using Farm.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Farm.Editor
@@ -63,7 +66,7 @@ namespace Farm.Editor
             Load<CustomerData>("Customer_Magda").EditorSetup(
                 "magda", "마그다", Species.Human, OrderType.Feeling,
                 null, DishTag.Warm | DishTag.Red, "속이 뜨끈해지는 빨간 거, 그런 것도 되나?",
-                null, null, null);
+                new[] { tomato }, null, null); // 느낌형이 아직 안 열렸을 때는 토마토로 재료형 주문
 
             Load<CustomerData>("Customer_Mungchi").EditorSetup(
                 "mungchi", "뭉치", Species.Pet, OrderType.Picture,
@@ -86,9 +89,66 @@ namespace Farm.Editor
             SetSprite(Load<CustomerData>("Customer_Mungchi"), "portrait", "Resources/M2Pets/normal_earth");
             SetSprite(Load<CustomerData>("Customer_Toto"), "portrait", "Resources/M2Pets/normal_fire");
 
+            var schedule = BuildSchedule();
+            AssignScheduleToOpenScene(schedule);
+
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log($"[TestDataGenerator] 재료 2, 요리 5, 손님 5 생성 완료: {Root}");
+            Debug.Log($"[TestDataGenerator] 재료 2, 요리 5, 손님 5, 스케줄 3일 생성 완료: {Root}");
+        }
+
+        public const string ScheduleAssetName = "DaySchedule";
+
+        /// <summary>
+        /// 테스트 스케줄 1~3일차 (데이터 아키텍처 DayData 구조). 4일차부터는 3일차를 반복한다.
+        /// 느낌형(마그다)은 풀과 상관없이 요리를 3개 발견해야 열린다. 이름형은 마을 인지도가 생기기 전까지 안 열린다.
+        /// </summary>
+        private static DayScheduleData BuildSchedule()
+        {
+            var tom = Load<CustomerData>("Customer_Tom");
+            var roy = Load<CustomerData>("Customer_Roy");
+            var magda = Load<CustomerData>("Customer_Magda");
+            var mungchi = Load<CustomerData>("Customer_Mungchi");
+            var toto = Load<CustomerData>("Customer_Toto");
+
+            var schedule = Load<DayScheduleData>(ScheduleAssetName);
+            schedule.EditorSetDays(new List<DayScheduleData.DayEntry>
+            {
+                new DayScheduleData.DayEntry
+                {
+                    day = 1, customerCount = 3,
+                    npcOrder = new List<CustomerData> { tom, mungchi, toto },
+                    orderTypePool = new List<OrderType> { OrderType.Ingredient, OrderType.Picture }
+                },
+                new DayScheduleData.DayEntry
+                {
+                    day = 2, customerCount = 4,
+                    npcOrder = new List<CustomerData> { tom, mungchi, roy, magda },
+                    orderTypePool = new List<OrderType> { OrderType.Ingredient, OrderType.Picture, OrderType.Rumor }
+                },
+                new DayScheduleData.DayEntry
+                {
+                    day = 3, customerCount = 5,
+                    npcOrder = new List<CustomerData> { tom, toto, roy, magda, mungchi },
+                    orderTypePool = new List<OrderType>
+                        { OrderType.Ingredient, OrderType.Picture, OrderType.Rumor, OrderType.Name }
+                }
+            });
+            return schedule;
+        }
+
+        /// <summary>지금 열린 씬에 레스토랑 라우터가 있고 스케줄이 비어 있으면 연결한다 (씬을 다시 만들지 않아도 되도록).</summary>
+        private static void AssignScheduleToOpenScene(DayScheduleData schedule)
+        {
+            var router = Object.FindObjectOfType<RestaurantScreenRouter>();
+            if (router == null) return;
+            var so = new SerializedObject(router);
+            var prop = so.FindProperty("daySchedule");
+            if (prop == null || prop.objectReferenceValue != null) return;
+            prop.objectReferenceValue = schedule;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorSceneManager.MarkSceneDirty(router.gameObject.scene);
+            Debug.Log("[TestDataGenerator] 열린 씬의 RestaurantScreenRouter에 스케줄을 연결했어요. 씬을 저장해 주세요.");
         }
 
         /// <summary>AssetDatabase가 아는 폴더로 만든다 (System.IO로 만들면 CreateAsset이 실패할 수 있음).</summary>
