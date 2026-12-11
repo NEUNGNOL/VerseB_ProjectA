@@ -153,7 +153,7 @@ namespace Farm.UI
         private void Awake()
         {
             UiFactory.HideByName(transform, "TrayNote", "PanNote");
-            UiFactory.SetIcon(transform, "PanArt", KitchenArt.FryingPan, new Vector2(150, 10), 130); // STEP 2 프라이팬 칸 옆
+            UiFactory.SetIcon(transform, "PanArt", null, new Vector2(150, 10), 130); // STEP 2 프라이팬 칸 옆 그림은 보이지 않게 (예전 씬에 남은 것도 숨김)
             for (int i = 0; i < cards.Count; i++)
             {
                 int captured = i;
