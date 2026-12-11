@@ -25,6 +25,8 @@ namespace Farm.UI
         private static readonly Vector2 ButtonSize = new Vector2(260, 70);
 
         public event Action NextDayPressed;
+        /// <summary>[로비로]. 구독자가 있으면 그쪽이 저장한 뒤 GoToLobby를 부른다. 없으면 바로 로비로 간다.</summary>
+        public event Action LobbyPressed;
 
         public void Build()
         {
@@ -49,7 +51,11 @@ namespace Farm.UI
                 ((RectTransform)nextDayButton.transform).anchoredPosition = NextDayPos;
             }
             nextDayButton.onClick.AddListener(() => NextDayPressed?.Invoke());
-            lobbyButton.onClick.AddListener(GoToLobby);
+            lobbyButton.onClick.AddListener(() =>
+            {
+                if (LobbyPressed != null) LobbyPressed();
+                else GoToLobby();
+            });
         }
 
         private static Button CreateLobbyButton(Transform parent) =>
@@ -57,7 +63,7 @@ namespace Farm.UI
                 ButtonSize, UiTheme.Orange, UiTheme.TextLight, 30);
 
         /// <summary>Entry 씬을 열고 타이틀 대신 로비를 띄운다 (농장 닫기 버튼과 같은 방식).</summary>
-        private void GoToLobby()
+        public void GoToLobby()
         {
             GameSession.RequestLobbyOnNextEntry();
             SceneManager.LoadScene(lobbySceneName);
