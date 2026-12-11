@@ -21,6 +21,7 @@ MonoBehaviour:
   wantedTags: 6
   orderLine: "\uC18D\uC774 \uB728\uB048\uD574\uC9C0\uB294 \uBE68\uAC04 \uAC70, \uADF8\uB7F0
     \uAC83\uB3C4 \uB418\uB098?"
-  likedIngredients: []
+  likedIngredients:
+  - {fileID: 11400000, guid: a9828c67043197d458c0b0d17d613d97, type: 2}
   dislikedIngredients: []
   dislikedRecipes: []

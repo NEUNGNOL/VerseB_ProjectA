@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: "\uAC10\uC790"
   icon: {fileID: 21300000, guid: 0b929231ce9347c4a597aea98574e2b0, type: 3}
   element: 3
+  inventoryItemId: 
