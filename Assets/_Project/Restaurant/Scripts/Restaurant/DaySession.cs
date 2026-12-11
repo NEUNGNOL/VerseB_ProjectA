@@ -76,6 +76,7 @@ namespace Farm.Restaurant
         private readonly IReadOnlyList<RecipeData> recipes;
         private readonly IIngredientStock stock;
         private readonly RewardRules rules;
+        private readonly IOrderContext orderContext;
         private readonly List<ServiceRecord> records = new List<ServiceRecord>();
         private int index = -1;
 
@@ -92,7 +93,15 @@ namespace Farm.Restaurant
 
         public DaySession(ICustomerSource source, IReadOnlyList<RecipeData> recipes,
             IIngredientStock stock, RewardRules rules)
+            : this(source, recipes, stock, rules, OrderContext.Unrestricted)
         {
+        }
+
+        /// <summary>orderContext: 오늘 주문 유형 풀 · 발견 요리 수 등 (주문 유형 등장 조건).</summary>
+        public DaySession(ICustomerSource source, IReadOnlyList<RecipeData> recipes,
+            IIngredientStock stock, RewardRules rules, IOrderContext orderContext)
+        {
+            this.orderContext = orderContext ?? OrderContext.Unrestricted;
             customers = source.GetCustomersForToday();
             this.recipes = recipes;
             this.stock = stock;
@@ -146,7 +155,7 @@ namespace Farm.Restaurant
                 EndDay();
                 return;
             }
-            CurrentOrder = OrderGenerator.Create(customers[index], records, recipes);
+            CurrentOrder = OrderGenerator.Create(customers[index], records, recipes, orderContext);
             OrderPlaced?.Invoke(CurrentOrder);
         }
     }
