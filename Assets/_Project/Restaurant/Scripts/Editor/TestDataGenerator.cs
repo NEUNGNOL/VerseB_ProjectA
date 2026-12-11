@@ -55,18 +55,18 @@ namespace Farm.Editor
             // 손님 (노션 5장)
             Load<CustomerData>("Customer_Tom").EditorSetup(
                 "tom", "톰", Species.Human, OrderType.Ingredient,
-                potato, DishTag.None, "감자 하나 넣은 걸로 부탁하네!",
-                new[] { potato }, null, null);
+                potato, DishTag.None, "{ingredient} 하나 넣은 걸로 부탁하네!",
+                new[] { potato, tomato }, null, null);
 
             Load<CustomerData>("Customer_Roy").EditorSetup(
                 "roy", "로이", Species.Human, OrderType.Rumor,
                 null, DishTag.None, "{customer} 님이 먹었다는 그 {ingredient} 어쩌고요!",
-                new[] { tomato }, null, null);
+                new[] { tomato, potato }, null, null);
 
             Load<CustomerData>("Customer_Magda").EditorSetup(
                 "magda", "마그다", Species.Human, OrderType.Feeling,
                 null, DishTag.Warm | DishTag.Red, "속이 뜨끈해지는 빨간 거, 그런 것도 되나?",
-                new[] { tomato }, null, null); // 느낌형이 아직 안 열렸을 때는 토마토로 재료형 주문
+                new[] { tomato, potato }, null, null); // 느낌형이 아직 안 열렸을 때는 선호 재료로 재료형 주문
 
             Load<CustomerData>("Customer_Mungchi").EditorSetup(
                 "mungchi", "뭉치", Species.Pet, OrderType.Picture,
@@ -103,6 +103,7 @@ namespace Farm.Editor
 
         /// <summary>
         /// 테스트 스케줄 1~3일차 (데이터 아키텍처 DayData 구조). 4일차부터는 3일차를 반복한다.
+        /// 날마다 후보(npcOrder) 중 손님 수만큼 랜덤으로 뽑아서, 같은 날도 영업마다 구성이 달라진다.
         /// 느낌형(마그다)은 풀과 상관없이 요리를 3개 발견해야 열린다. 이름형은 마을 인지도가 생기기 전까지 안 열린다.
         /// </summary>
         private static DayScheduleData BuildSchedule()
@@ -126,19 +127,19 @@ namespace Farm.Editor
                 new DayScheduleData.DayEntry
                 {
                     day = 1, customerCount = 3,
-                    npcOrder = new List<CustomerData> { tom, mungchi, toto },
+                    npcOrder = new List<CustomerData> { tom, roy, magda, mungchi, toto },
                     orderTypePool = new List<OrderType> { OrderType.Ingredient, OrderType.Picture }
                 },
                 new DayScheduleData.DayEntry
                 {
                     day = 2, customerCount = 4,
-                    npcOrder = new List<CustomerData> { tom, mungchi, roy, magda },
+                    npcOrder = new List<CustomerData> { tom, roy, magda, mungchi, toto },
                     orderTypePool = new List<OrderType> { OrderType.Ingredient, OrderType.Picture, OrderType.Rumor }
                 },
                 new DayScheduleData.DayEntry
                 {
-                    day = 3, customerCount = 5,
-                    npcOrder = new List<CustomerData> { tom, toto, roy, magda, mungchi },
+                    day = 3, customerCount = 4,
+                    npcOrder = new List<CustomerData> { tom, roy, magda, mungchi, toto },
                     orderTypePool = new List<OrderType>
                         { OrderType.Ingredient, OrderType.Picture, OrderType.Rumor, OrderType.Name }
                 }

@@ -18,6 +18,12 @@ namespace Farm.Restaurant
 
         /// <summary>요리 이름이 마을에 퍼졌는지 (RecipeFame.nameKnown). 이름형 개방에 쓴다.</summary>
         bool IsNameKnown(RecipeData recipe);
+
+        /// <summary>이 손님이 절대 원하지 않는 재료인지 (종족 금기 자리. 종족 데이터가 생기면 연결).</summary>
+        bool IsTaboo(CustomerData customer, IngredientData ingredient);
+
+        /// <summary>주문 랜덤용. null이면 손님 데이터 그대로 주문한다 (테스트·기존 동작).</summary>
+        Random Random { get; }
     }
 
     /// <summary>IOrderContext 기본 구현. 값은 함수로 받아서 영업 중 바뀌는 값(발견 요리 수)도 그때그때 읽는다.</summary>
@@ -26,13 +32,18 @@ namespace Farm.Restaurant
         private readonly HashSet<OrderType> pool;
         private readonly Func<int> discovered;
         private readonly Func<RecipeData, bool> nameKnown;
+        private readonly Func<CustomerData, IngredientData, bool> taboo;
 
         public int FeelingUnlockRecipeCount { get; }
         public int DiscoveredRecipeCount => discovered != null ? discovered() : 0;
+        public Random Random { get; }
 
         public OrderContext(IEnumerable<OrderType> pool, Func<int> discoveredRecipeCount,
-            int feelingUnlockRecipeCount, Func<RecipeData, bool> nameKnown = null)
+            int feelingUnlockRecipeCount, Func<RecipeData, bool> nameKnown = null,
+            Random random = null, Func<CustomerData, IngredientData, bool> taboo = null)
         {
+            Random = random;
+            this.taboo = taboo;
             this.pool = new HashSet<OrderType>(pool ?? DayPlan.AllTypes);
             discovered = discoveredRecipeCount;
             FeelingUnlockRecipeCount = Math.Max(0, feelingUnlockRecipeCount);
@@ -42,6 +53,9 @@ namespace Farm.Restaurant
         public bool IsInPool(OrderType type) => pool.Contains(type);
 
         public bool IsNameKnown(RecipeData recipe) => recipe != null && nameKnown != null && nameKnown(recipe);
+
+        public bool IsTaboo(CustomerData customer, IngredientData ingredient) =>
+            taboo != null && customer != null && ingredient != null && taboo(customer, ingredient);
 
         /// <summary>제한 없음: 모든 유형이 바로 열린다 (기존 동작, 테스트용).</summary>
         public static OrderContext Unrestricted { get; } =
