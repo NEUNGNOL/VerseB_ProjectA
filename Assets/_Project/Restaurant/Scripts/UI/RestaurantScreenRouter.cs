@@ -24,6 +24,13 @@ namespace Farm.UI
         [SerializeField] private List<CustomerData> customers = new List<CustomerData>();
         [Tooltip("느낌형 주문이 열리는 발견 요리 수 (시스템 디자인 1-3 '요리 수가 늘어난 뒤'. 기획 확정 전 임시값)")]
         [SerializeField, Min(0)] private int feelingUnlockRecipeCount = 3;
+
+        [Header("테스트")]
+        [Tooltip("켜면 랜덤 결과가 매번 같다 (시드 + 일차). 끄면 영업을 시작할 때마다 새로 뽑는다")]
+        [SerializeField] private bool useFixedSeed;
+        [SerializeField] private int fixedSeed = 1234;
+        [Tooltip("0보다 크면 세이브와 상관없이 이 일차부터 시작한다 (테스트용)")]
+        [SerializeField, Min(0)] private int testStartDay;
         [Tooltip("게임 세이브가 없을 때(레스토랑 씬만 바로 플레이) 쓰는 테스트 재고. 매일 다시 채운다.")]
         [SerializeField] private List<IngredientAmount> startingStock = new List<IngredientAmount>();
         [Tooltip("켜면 게임 세이브의 창고를 쓴다 (농장과 같은 재고). 끄면 항상 테스트 재고를 쓴다.")]
@@ -94,6 +101,7 @@ namespace Farm.UI
 
             if (saveSystem == null)
             {
+                ApplyTestStartDay();
                 header.SetGold(gold);
                 ShowPrep();
                 return;
@@ -102,6 +110,7 @@ namespace Farm.UI
             saveSystem.Load(data =>
             {
                 ApplySave(data);
+                ApplyTestStartDay();
                 header.SetGold(gold);
                 ShowPrep();
             });
@@ -130,6 +139,13 @@ namespace Farm.UI
             day++;
             if (saveSystem == null) { settlementScreen.GoToLobby(); return; }
             saveSystem.Save(CaptureSave(), _ => settlementScreen.GoToLobby());
+        }
+
+        private void ApplyTestStartDay()
+        {
+            if (testStartDay <= 0) return;
+            day = testStartDay;
+            Debug.Log($"[Restaurant] 테스트 시작 일차: {day}일차부터 (라우터 testStartDay)");
         }
 
         private SaveData CaptureSave()
@@ -196,11 +212,14 @@ namespace Farm.UI
             trays.RefillAll();
 
             pendingSummary = null;
-            var plan = daySchedule != null ? daySchedule.GetPlan(day) : null;
+            // 랜덤: 영업마다 새로 뽑는다. 고정 시드를 켜면 (시드 + 일차)로 매번 같은 결과.
+            var rng = useFixedSeed ? new System.Random(unchecked(fixedSeed * 397 + day)) : new System.Random();
+            var plan = daySchedule != null ? daySchedule.GetPlan(day, rng) : null;
             ICustomerSource source = plan != null ? new DayPlanCustomerSource(plan) : new FixedCustomerSource(customers);
             // 이름형은 마을 인지도(RecipeFame.nameKnown)가 생기기 전까지 열리지 않는다.
+            // 종족 금기(taboo)는 종족 데이터가 생기면 연결한다.
             var context = new OrderContext(plan != null ? plan.OrderTypePool : DayPlan.AllTypes,
-                () => discovered.Count, feelingUnlockRecipeCount, _ => false);
+                () => discovered.Count, feelingUnlockRecipeCount, _ => false, rng);
             session = new DaySession(source, recipes, trays, rewardRules, context);
             LogDayStart(plan, source);
             session.DayEnded += s => pendingSummary = s;
@@ -307,7 +326,9 @@ namespace Farm.UI
             var names = new List<string>();
             foreach (var c in source.GetCustomersForToday()) if (c != null) names.Add(c.DisplayName);
             string pool = plan != null ? string.Join(", ", plan.OrderTypePool) : "전체";
-            Debug.Log($"[Restaurant] {day}일차 · 스케줄 {(plan != null ? "연결됨" : "없음(기본 손님 목록)")} · " +
+            string repeat = plan != null && plan.SourceDay != day ? $"({plan.SourceDay}일차 설정 반복) " : string.Empty;
+            string seed = useFixedSeed ? $"고정 시드 {fixedSeed}" : "랜덤";
+            Debug.Log($"[Restaurant] {day}일차 {repeat}· 스케줄 {(plan != null ? "연결됨" : "없음(기본 손님 목록)")} · {seed} · " +
                       $"손님: {string.Join(", ", names)} · 주문 유형 풀: {pool} · 창고: {(isGameWarehouse ? "게임 세이브" : "테스트 재고")}");
         }
 
