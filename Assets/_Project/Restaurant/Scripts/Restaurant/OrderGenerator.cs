@@ -5,14 +5,20 @@ namespace Farm.Restaurant
 {
     /// <summary>
     /// 손님 데이터와 오늘의 서빙 기록으로 주문을 만든다 (노션 1-3).
-    /// 이름형은 마을 인지도(다른 담당)가 필요해서, 지금은 손님이 원하는 재료가 든 요리 이름으로 만든다.
+    /// 먼저 OrderTypeRules로 오늘 쓸 수 있는 유형을 정하고, 조건이 안 되면 재료형으로 만든다.
+    /// 이름형은 손님이 원하는 재료가 든 요리를 고른 뒤, 그 요리 이름이 마을에 퍼졌을 때(IsNameKnown)만 쓴다.
     /// </summary>
     public static class OrderGenerator
     {
         public static Order Create(CustomerData customer, IReadOnlyList<ServiceRecord> history,
-            IReadOnlyList<RecipeData> recipes)
+            IReadOnlyList<RecipeData> recipes) =>
+            Create(customer, history, recipes, OrderContext.Unrestricted);
+
+        public static Order Create(CustomerData customer, IReadOnlyList<ServiceRecord> history,
+            IReadOnlyList<RecipeData> recipes, IOrderContext context)
         {
-            switch (customer.OrderType)
+            context ??= OrderContext.Unrestricted;
+            switch (OrderTypeRules.Resolve(customer, context))
             {
                 case OrderType.Rumor:
                     var heard = FindHeardRecipe(customer, history);
@@ -29,7 +35,7 @@ namespace Farm.Restaurant
 
                 case OrderType.Name:
                     var named = FindRecipeWith(customer.WantedIngredient, recipes);
-                    if (named != null)
+                    if (named != null && context.IsNameKnown(named))
                     {
                         return new Order(customer, OrderType.Name, customer.WantedIngredient,
                             DishTag.None, named, $"{named.DisplayName} 주세요!");
