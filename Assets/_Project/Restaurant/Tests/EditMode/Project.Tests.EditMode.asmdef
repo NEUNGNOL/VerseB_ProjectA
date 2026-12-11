@@ -3,6 +3,7 @@
     "rootNamespace": "Farm.Tests",
     "references": [
         "Project.Runtime",
+        "ProjectA",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
