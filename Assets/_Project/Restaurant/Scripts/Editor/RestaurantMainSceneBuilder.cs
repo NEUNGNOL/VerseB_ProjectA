@@ -119,12 +119,21 @@ namespace Farm.Editor
             Debug.Log($"[RestaurantMainSceneBuilder] {ScenePath} 생성 완료. Play로 확인하세요.");
         }
 
-        [MenuItem("Tools/Farm/저장 데이터 지우기 (에디터)")]
+        [MenuItem("Tools/Farm/레스토랑 세이브 초기화 (1일차부터)")]
         public static void DeleteLocalSave()
         {
+            if (EditorApplication.isPlaying)
+            {
+                EditorUtility.DisplayDialog("레스토랑 세이브 초기화", "플레이를 멈춘 뒤 다시 눌러 주세요.", "확인");
+                return;
+            }
+            if (!EditorUtility.DisplayDialog("레스토랑 세이브 초기화",
+                    "레스토랑 세이브(일차, 골드, 발견한 요리, 주방 펫 배치)를 지우고 1일차부터 시작해요.\n" +
+                    "창고와 캐릭터가 든 게임 세이브는 그대로예요.", "지우기", "취소"))
+                return;
             var service = new LocalFileSaveService();
             service.Delete();
-            Debug.Log($"[Save] 지웠어요: {service.FilePath}");
+            Debug.Log($"[Save] 레스토랑 세이브를 지웠어요: {service.FilePath}");
         }
 
         [MenuItem("Tools/Farm/저장 파일 위치 열기 (에디터)")]
