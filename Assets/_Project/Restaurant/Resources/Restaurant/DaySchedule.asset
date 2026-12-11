@@ -18,6 +18,8 @@ MonoBehaviour:
     customerCount: 3
     npcOrder:
     - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
+    - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
+    - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
     - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
     - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
     orderTypePool: 0000000001000000
@@ -26,17 +28,18 @@ MonoBehaviour:
     customerCount: 4
     npcOrder:
     - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
-    - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
     - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
     - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
+    - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
+    - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
     orderTypePool: 000000000100000003000000
   - day: 3
     businessSec: 0
-    customerCount: 5
+    customerCount: 4
     npcOrder:
     - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
-    - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
     - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
     - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
     - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
+    - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
     orderTypePool: 00000000010000000300000004000000

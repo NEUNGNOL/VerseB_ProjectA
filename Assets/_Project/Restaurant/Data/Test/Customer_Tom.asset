@@ -19,8 +19,9 @@ MonoBehaviour:
   orderType: 0
   wantedIngredient: {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
   wantedTags: 0
-  orderLine: "\uAC10\uC790 \uD558\uB098 \uB123\uC740 \uAC78\uB85C \uBD80\uD0C1\uD558\uB124!"
+  orderLine: "{ingredient} \uD558\uB098 \uB123\uC740 \uAC78\uB85C \uBD80\uD0C1\uD558\uB124!"
   likedIngredients:
   - {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
+  - {fileID: 11400000, guid: a9828c67043197d458c0b0d17d613d97, type: 2}
   dislikedIngredients: []
   dislikedRecipes: []
