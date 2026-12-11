@@ -5,7 +5,7 @@ namespace Farm.Save
     /// <summary>SaveData ↔ JSON. 버전이 다르면 Migrate로 맞춘다.</summary>
     public static class SaveSerializer
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         public static string ToJson(SaveData data) => JsonUtility.ToJson(data);
 
@@ -33,10 +33,16 @@ namespace Farm.Save
                 // 더 새 버전 게임이 만든 저장. 아는 필드만 읽고 그대로 진행한다.
                 Debug.LogWarning($"[Save] 더 새 버전의 저장이에요 (v{data.schemaVersion} > v{CurrentVersion}).");
             }
-            // 예: if (data.schemaVersion < 2) { ...v1 → v2 변환... data.schemaVersion = 2; }
+            // v1 → v2: 어제 소문(yesterdayDishes) 추가. 예전 저장에는 없으니 빈 목록으로 시작한다.
+            if (data.schemaVersion < 2)
+            {
+                data.yesterdayDishes = new System.Collections.Generic.List<RumorEntry>();
+                data.schemaVersion = 2;
+            }
             if (data.day < 1) data.day = 1;
             if (data.discoveredRecipeIds == null) data.discoveredRecipeIds = new System.Collections.Generic.List<string>();
             if (data.petPlacements == null) data.petPlacements = new System.Collections.Generic.List<PetPlacement>();
+            if (data.yesterdayDishes == null) data.yesterdayDishes = new System.Collections.Generic.List<RumorEntry>();
             return data;
         }
     }

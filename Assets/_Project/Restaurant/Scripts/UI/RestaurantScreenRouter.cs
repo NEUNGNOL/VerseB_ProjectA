@@ -24,6 +24,8 @@ namespace Farm.UI
         [SerializeField] private List<CustomerData> customers = new List<CustomerData>();
         [Tooltip("느낌형 주문이 열리는 발견 요리 수 (시스템 디자인 1-3 '요리 수가 늘어난 뒤'. 기획 확정 전 임시값)")]
         [SerializeField, Min(0)] private int feelingUnlockRecipeCount = 3;
+        [Tooltip("요리 이름이 마을에 퍼지는 누적 판매 수 ('완벽'·'괜찮음'만 셈). 퍼지면 다음 날부터 이름형 주문이 나온다")]
+        [SerializeField, Min(1)] private int nameKnownSales = RecipeFameTracker.DefaultNameKnownSales;
 
         [Header("테스트")]
         [Tooltip("켜면 랜덤 결과가 매번 같다 (시드 + 일차). 끄면 영업을 시작할 때마다 새로 뽑는다")]
@@ -67,6 +69,10 @@ namespace Farm.UI
         private Coroutine serveRoutine;
         private readonly List<IngredientData> ingredients = new List<IngredientData>();
         private readonly HashSet<RecipeData> discovered = new HashSet<RecipeData>();
+        private RecipeFameTracker fame;              // 마을 인지도: 게임 세이브 recipeFame, 없으면 이번 실행에서만
+        private bool isGameFame;
+        private List<HeardDish> yesterdayDishes = new List<HeardDish>(); // 어제 소문 (레스토랑 세이브)
+        private bool dayCommitted;                   // 오늘 정산을 인지도·소문에 반영했는지
 
         private void Start()
         {
@@ -98,6 +104,8 @@ namespace Farm.UI
             if (daySchedule == null) daySchedule = Resources.Load<DayScheduleData>(DefaultSchedulePath);
 
             isGameWarehouse = useGameWarehouse && GameWarehouse.TryOpen(out warehouse);
+            isGameFame = GameRecipeFame.TryOpen(out var fameStore);
+            fame = new RecipeFameTracker(isGameFame ? (IRecipeFameStore)fameStore : new InMemoryRecipeFameStore(), nameKnownSales);
 
             if (saveSystem == null)
             {
@@ -126,6 +134,7 @@ namespace Farm.UI
         /// <summary>하루 정산 후 [다음 날]: 날짜를 넘기고 자동 저장.</summary>
         private void OnNextDay()
         {
+            CommitDay();
             day++;
             if (saveSystem != null) saveSystem.Save(CaptureSave());
             ShowPrep();
@@ -136,9 +145,30 @@ namespace Farm.UI
         {
             if (leaving) return;
             leaving = true;
+            CommitDay();
             day++;
             if (saveSystem == null) { settlementScreen.GoToLobby(); return; }
             saveSystem.Save(CaptureSave(), _ => settlementScreen.GoToLobby());
+        }
+
+        /// <summary>
+        /// 하루 정산 반영: 오늘 판매를 마을 인지도에 더하고(게임 세이브), 오늘 먹은 요리를 내일의 소문으로 넘긴다.
+        /// [다음 날]·[로비로]에서 한 번만 부른다. 정산 화면에서 그냥 나가면 그날은 반영하지 않는다.
+        /// </summary>
+        private void CommitDay()
+        {
+            if (dayCommitted || session == null) return;
+            dayCommitted = true;
+            var records = (pendingSummary ?? session.GetSummary()).Records;
+
+            var result = fame.RecordDay(records);
+            if (!result.Saved) Debug.LogWarning($"[Restaurant] 마을 인지도를 저장하지 못했어요: {GameRecipeFame.LastError}");
+            var sold = new List<string>();
+            foreach (var pair in result.Sales) sold.Add($"{pair.Key.DisplayName} +{pair.Value}({fame.GetSales(pair.Key)}/{fame.NameKnownSales})");
+            if (sold.Count > 0) Debug.Log($"[Restaurant] {day}일차 판매 반영 · {string.Join(", ", sold)}");
+            foreach (var r in result.NewlyKnown) Debug.Log($"[Restaurant] '{r.DisplayName}' 이름이 마을에 퍼졌어요! 내일부터 이름형 주문이 나와요.");
+
+            yesterdayDishes = RumorBoard.FromRecords(records);
         }
 
         private void ApplyTestStartDay()
@@ -153,6 +183,10 @@ namespace Farm.UI
             var data = new SaveData { day = day, gold = gold };
             foreach (var r in discovered) data.discoveredRecipeIds.Add(r.Id);
             data.petPlacements = prepScreen.GetPlacements();
+            foreach (var h in yesterdayDishes)
+            {
+                if (h.Recipe != null) data.yesterdayDishes.Add(new RumorEntry(h.Recipe.Id, h.CustomerId, h.CustomerName));
+            }
             return data;
         }
 
@@ -168,6 +202,12 @@ namespace Farm.UI
                 if (recipe != null) discovered.Add(recipe);
             }
             prepScreen.ApplyPlacements(data.petPlacements);
+            yesterdayDishes = new List<HeardDish>();
+            foreach (var e in data.yesterdayDishes ?? new List<RumorEntry>())
+            {
+                var recipe = e != null ? recipes.Find(r => r != null && r.Id == e.recipeId) : null;
+                if (recipe != null) yesterdayDishes.Add(new HeardDish(e.customerId, e.customerName, recipe));
+            }
         }
 
         private void Go(UiScreen next)
@@ -212,14 +252,16 @@ namespace Farm.UI
             trays.RefillAll();
 
             pendingSummary = null;
+            dayCommitted = false;
             // 랜덤: 영업마다 새로 뽑는다. 고정 시드를 켜면 (시드 + 일차)로 매번 같은 결과.
             var rng = useFixedSeed ? new System.Random(unchecked(fixedSeed * 397 + day)) : new System.Random();
             var plan = daySchedule != null ? daySchedule.GetPlan(day, rng) : null;
             ICustomerSource source = plan != null ? new DayPlanCustomerSource(plan) : new FixedCustomerSource(customers);
-            // 이름형은 마을 인지도(RecipeFame.nameKnown)가 생기기 전까지 열리지 않는다.
+            // 이름형: 이름이 마을에 퍼진 요리만 (RecipeFameTracker). 소문형: 오늘 + 어제 먹은 요리.
             // 종족 금기(taboo)는 종족 데이터가 생기면 연결한다.
             var context = new OrderContext(plan != null ? plan.OrderTypePool : DayPlan.AllTypes,
-                () => discovered.Count, feelingUnlockRecipeCount, _ => false, rng);
+                () => discovered.Count, feelingUnlockRecipeCount, fame.IsNameKnown, rng,
+                yesterdayDishes: yesterdayDishes);
             session = new DaySession(source, recipes, trays, rewardRules, context);
             LogDayStart(plan, source);
             session.DayEnded += s => pendingSummary = s;
@@ -328,8 +370,14 @@ namespace Farm.UI
             string pool = plan != null ? string.Join(", ", plan.OrderTypePool) : "전체";
             string repeat = plan != null && plan.SourceDay != day ? $"({plan.SourceDay}일차 설정 반복) " : string.Empty;
             string seed = useFixedSeed ? $"고정 시드 {fixedSeed}" : "랜덤";
+            var known = new List<string>();
+            foreach (var r in recipes) if (fame.IsNameKnown(r)) known.Add(r.DisplayName);
+            var heard = new List<string>();
+            foreach (var h in yesterdayDishes) heard.Add($"{h.CustomerName}:{h.Recipe.DisplayName}");
             Debug.Log($"[Restaurant] {day}일차 {repeat}· 스케줄 {(plan != null ? "연결됨" : "없음(기본 손님 목록)")} · {seed} · " +
                       $"손님: {string.Join(", ", names)} · 주문 유형 풀: {pool} · 창고: {(isGameWarehouse ? "게임 세이브" : "테스트 재고")}");
+            Debug.Log($"[Restaurant] 마을 인지도({(isGameFame ? "게임 세이브" : "이번 실행만")}) · 이름 퍼진 요리: " +
+                      $"{(known.Count > 0 ? string.Join(", ", known) : "없음")} · 어제 소문: {(heard.Count > 0 ? string.Join(", ", heard) : "없음")}");
         }
 
         /// <summary>트레이에 남은 재료를 창고에 돌려놓는다 (영업 종료·씬 나가기·앱 종료).</summary>
