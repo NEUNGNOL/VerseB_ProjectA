@@ -24,7 +24,8 @@ namespace Farm.Editor
         [MenuItem("Tools/Farm/레스토랑 메인 씬 만들기")]
         public static void Build()
         {
-            if (AssetDatabase.LoadAssetAtPath<RecipeData>($"{DataRoot}/Recipe_BakedPotato.asset") == null)
+            if (AssetDatabase.LoadAssetAtPath<RecipeData>($"{DataRoot}/Recipe_BakedPotato.asset") == null
+                || AssetDatabase.LoadAssetAtPath<DayScheduleData>($"{DataRoot}/{TestDataGenerator.ScheduleAssetName}.asset") == null)
             {
                 TestDataGenerator.Generate();
             }
@@ -103,6 +104,8 @@ namespace Farm.Editor
             SetList(so, "customers", "Customer_Tom", "Customer_Mungchi", "Customer_Roy",
                 "Customer_Magda", "Customer_Toto");
             SetStock(so, ("Ingredient_Potato", 12), ("Ingredient_Tomato", 8));
+            so.FindProperty("daySchedule").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<DayScheduleData>($"{DataRoot}/{TestDataGenerator.ScheduleAssetName}.asset");
             so.FindProperty("header").objectReferenceValue = header;
             so.FindProperty("prepScreen").objectReferenceValue = prep;
             so.FindProperty("orderScreen").objectReferenceValue = order;

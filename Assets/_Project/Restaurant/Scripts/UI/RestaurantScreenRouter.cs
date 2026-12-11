@@ -19,7 +19,11 @@ namespace Farm.UI
 
         [Header("데이터")]
         [SerializeField] private List<RecipeData> recipes = new List<RecipeData>();
+        [Tooltip("일차별 손님 · 주문 유형 풀. 비워 두면 아래 손님 목록이 매일 오고 모든 주문 유형이 열린다")]
+        [SerializeField] private DayScheduleData daySchedule;
         [SerializeField] private List<CustomerData> customers = new List<CustomerData>();
+        [Tooltip("느낌형 주문이 열리는 발견 요리 수 (시스템 디자인 1-3 '요리 수가 늘어난 뒤'. 기획 확정 전 임시값)")]
+        [SerializeField, Min(0)] private int feelingUnlockRecipeCount = 3;
         [Tooltip("게임 세이브가 없을 때(레스토랑 씬만 바로 플레이) 쓰는 테스트 재고. 매일 다시 채운다.")]
         [SerializeField] private List<IngredientAmount> startingStock = new List<IngredientAmount>();
         [Tooltip("켜면 게임 세이브의 창고를 쓴다 (농장과 같은 재고). 끄면 항상 테스트 재고를 쓴다.")]
@@ -173,7 +177,12 @@ namespace Farm.UI
             trays.RefillAll();
 
             pendingSummary = null;
-            session = new DaySession(new FixedCustomerSource(customers), recipes, trays, rewardRules);
+            var plan = daySchedule != null ? daySchedule.GetPlan(day) : null;
+            ICustomerSource source = plan != null ? new DayPlanCustomerSource(plan) : new FixedCustomerSource(customers);
+            // 이름형은 마을 인지도(RecipeFame.nameKnown)가 생기기 전까지 열리지 않는다.
+            var context = new OrderContext(plan != null ? plan.OrderTypePool : DayPlan.AllTypes,
+                () => discovered.Count, feelingUnlockRecipeCount, _ => false);
+            session = new DaySession(source, recipes, trays, rewardRules, context);
             session.DayEnded += s => pendingSummary = s;
             session.Begin(); // 첫 주문이 만들어진다
             if (session.IsFinished) { ShowSettlement(); return; }
