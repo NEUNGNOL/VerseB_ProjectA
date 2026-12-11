@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Farm.Data;
+using Farm.Integration;
 using Farm.Restaurant;
 using Farm.Save;
 using UnityEngine;
@@ -19,7 +20,10 @@ namespace Farm.UI
         [Header("데이터")]
         [SerializeField] private List<RecipeData> recipes = new List<RecipeData>();
         [SerializeField] private List<CustomerData> customers = new List<CustomerData>();
+        [Tooltip("게임 세이브가 없을 때(레스토랑 씬만 바로 플레이) 쓰는 테스트 재고. 매일 다시 채운다.")]
         [SerializeField] private List<IngredientAmount> startingStock = new List<IngredientAmount>();
+        [Tooltip("켜면 게임 세이브의 창고를 쓴다 (농장과 같은 재고). 끄면 항상 테스트 재고를 쓴다.")]
+        [SerializeField] private bool useGameWarehouse = true;
         [SerializeField] private RewardRules rewardRules = RewardRules.Default;
         [Tooltip("재료 트레이 하나의 용량")]
         [SerializeField, Min(1)] private int trayCapacity = 5;
@@ -42,7 +46,8 @@ namespace Farm.UI
         public bool IsCooking => current == UiScreen.Cook;
         private int day = 1;
         private int gold;
-        private InMemoryIngredientStock warehouse; // 창고 (창고 담당 시스템이 생기기 전까지 임시)
+        private IWarehouse warehouse;                // 창고: 게임 세이브 창고, 없으면 테스트 재고
+        private bool isGameWarehouse;
         private KitchenTrays trays;                  // 주방 재료 트레이 (조리는 여기서 꺼낸다)
         private DaySession session;
         private DaySummary pendingSummary;
@@ -76,6 +81,8 @@ namespace Farm.UI
             cookScreen.FireFinished += OnFireFinished;
             cookScreen.RetryPressed += OnRetry;
             settlementScreen.NextDayPressed += OnNextDay;
+
+            isGameWarehouse = useGameWarehouse && GameWarehouse.TryOpen(out warehouse);
 
             if (saveSystem == null)
             {
@@ -140,16 +147,24 @@ namespace Farm.UI
             Go(UiScreen.Prep);
             header.ShowPrep(day);
             prepScreen.Show();
+
+            // 게임 세이브 창고가 없으면 테스트 재고로 매일 다시 채운다.
+            if (!isGameWarehouse)
+            {
+                var stock = new InMemoryIngredientStock();
+                foreach (var a in startingStock) stock.Add(a.Ingredient, a.Count);
+                warehouse = stock;
+            }
+            WarehouseStockPanel.Show(prepScreen.transform, ingredients, warehouse, TrayCount(), trayCapacity, isGameWarehouse);
         }
+
+        /// <summary>열린 트레이 수만큼 재료를 앞에서부터 하나씩 배정한다.</summary>
+        private int TrayCount() => Mathf.Min(prepScreen.OpenSlotCount(KitchenSlotKind.Tray), ingredients.Count);
 
         private void BeginBusiness()
         {
-            // 창고 연동 전까지는 매일 시작 재고로 다시 채운다.
-            warehouse = new InMemoryIngredientStock();
-            foreach (var a in startingStock) warehouse.Add(a.Ingredient, a.Count);
-
-            // 열린 트레이 수만큼 재료를 하나씩 배정하고, 영업 시작 때 한 번 채운다.
-            int trayCount = Mathf.Min(prepScreen.OpenSlotCount(KitchenSlotKind.Tray), ingredients.Count);
+            // 열린 트레이 수만큼 재료를 하나씩 배정하고, 영업 시작 때 한 번 채운다 (창고에서 빠진다).
+            int trayCount = TrayCount();
             trays = new KitchenTrays(warehouse, ingredients.GetRange(0, trayCount), trayCapacity);
             for (int i = 0; i < trayCount; i++)
             {
@@ -253,9 +268,22 @@ namespace Farm.UI
 
         private void ShowSettlement()
         {
+            ReturnTraysToWarehouse();
             Go(UiScreen.Settlement);
             settlementScreen.Show(day, pendingSummary ?? session.GetSummary());
         }
+
+        /// <summary>트레이에 남은 재료를 창고에 돌려놓는다 (영업 종료·씬 나가기·앱 종료).</summary>
+        private void ReturnTraysToWarehouse()
+        {
+            if (trays == null) return;
+            trays.ReturnAll();
+            trays = null;
+        }
+
+        private void OnDestroy() => ReturnTraysToWarehouse();
+
+        private void OnApplicationQuit() => ReturnTraysToWarehouse();
 
         /// <summary>임시 시계: 오전 11시부터 손님 한 명당 20분.</summary>
         private static string Clock(int customerIndex)
