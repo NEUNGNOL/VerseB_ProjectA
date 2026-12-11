@@ -24,6 +24,9 @@ namespace Farm.Restaurant
 
         /// <summary>주문 랜덤용. null이면 손님 데이터 그대로 주문한다 (테스트·기존 동작).</summary>
         Random Random { get; }
+
+        /// <summary>어제 다른 손님들이 맛있게 먹은 요리 (소문형). 없으면 빈 목록.</summary>
+        IReadOnlyList<HeardDish> YesterdayDishes { get; }
     }
 
     /// <summary>IOrderContext 기본 구현. 값은 함수로 받아서 영업 중 바뀌는 값(발견 요리 수)도 그때그때 읽는다.</summary>
@@ -37,12 +40,15 @@ namespace Farm.Restaurant
         public int FeelingUnlockRecipeCount { get; }
         public int DiscoveredRecipeCount => discovered != null ? discovered() : 0;
         public Random Random { get; }
+        public IReadOnlyList<HeardDish> YesterdayDishes { get; }
 
         public OrderContext(IEnumerable<OrderType> pool, Func<int> discoveredRecipeCount,
             int feelingUnlockRecipeCount, Func<RecipeData, bool> nameKnown = null,
-            Random random = null, Func<CustomerData, IngredientData, bool> taboo = null)
+            Random random = null, Func<CustomerData, IngredientData, bool> taboo = null,
+            IReadOnlyList<HeardDish> yesterdayDishes = null)
         {
             Random = random;
+            YesterdayDishes = yesterdayDishes ?? Array.Empty<HeardDish>();
             this.taboo = taboo;
             this.pool = new HashSet<OrderType>(pool ?? DayPlan.AllTypes);
             discovered = discoveredRecipeCount;
@@ -68,8 +74,8 @@ namespace Farm.Restaurant
     /// - 재료형: 처음부터
     /// - 그림형: 펫 손님이고 풀에 있을 때 (사람 손님은 재료형)
     /// - 느낌형: 발견한 요리가 N개 이상일 때만 (풀과 상관없음)
-    /// - 소문형: 풀에 있을 때 (실제로 들은 소문이 없으면 OrderGenerator가 재료형으로 바꾼다)
-    /// - 이름형: 풀에 있을 때 (요리 이름이 퍼졌는지는 OrderGenerator가 요리를 정한 뒤 IsNameKnown으로 본다)
+    /// - 소문형: 풀에 있을 때 (오늘·어제 들은 소문이 없으면 OrderGenerator가 재료형으로 바꾼다)
+    /// - 이름형: 풀에 있을 때 (이름이 퍼진 요리가 없으면 OrderGenerator가 재료형으로 바꾼다)
     /// </summary>
     public static class OrderTypeRules
     {
