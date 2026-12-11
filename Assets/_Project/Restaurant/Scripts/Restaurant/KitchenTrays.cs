@@ -10,6 +10,7 @@ namespace Farm.Restaurant
     /// - 펫이 없는 트레이: 플레이어가 탭해서 직접 채운다
     /// - 창고까지 비면 펫도 채울 수 없다
     /// 조리 중 재료는 창고가 아니라 이 트레이에서 빠지므로, DaySession에는 이 객체를 재고로 넘긴다.
+    /// 트레이에 담는 순간 창고에서 빠진다. 영업이 끝나면 ReturnAll로 남은 재료를 창고에 돌려놓는다.
     /// </summary>
     public class KitchenTrays : IIngredientStock
     {
@@ -22,17 +23,17 @@ namespace Farm.Restaurant
             internal Tray(IngredientData ingredient) { Ingredient = ingredient; }
         }
 
-        private readonly IIngredientStock warehouse;
+        private readonly IWarehouse warehouse;
         private readonly List<Tray> trays = new List<Tray>();
 
         public int Capacity { get; }
         public IReadOnlyList<Tray> Trays => trays;
-        public IIngredientStock Warehouse => warehouse;
+        public IWarehouse Warehouse => warehouse;
 
         /// <summary>트레이 내용이 바뀔 때마다 (UI 갱신용).</summary>
         public event Action Changed;
 
-        public KitchenTrays(IIngredientStock warehouse, IEnumerable<IngredientData> trayIngredients, int capacity)
+        public KitchenTrays(IWarehouse warehouse, IEnumerable<IngredientData> trayIngredients, int capacity)
         {
             this.warehouse = warehouse;
             Capacity = Math.Max(1, capacity);
@@ -66,6 +67,24 @@ namespace Farm.Restaurant
         public void RefillAll()
         {
             for (int i = 0; i < trays.Count; i++) Refill(i);
+        }
+
+        /// <summary>
+        /// 트레이에 남은 재료를 모두 창고에 돌려놓는다 (영업 종료·씬 나가기).
+        /// 돌려놓지 못한 트레이(저장 실패 등)는 그대로 두고, 돌려놓은 개수의 합을 돌려준다.
+        /// </summary>
+        public int ReturnAll()
+        {
+            int returned = 0;
+            foreach (var t in trays)
+            {
+                if (t.Amount <= 0) continue;
+                if (!warehouse.Add(t.Ingredient, t.Amount)) continue;
+                returned += t.Amount;
+                t.Amount = 0;
+            }
+            if (returned > 0) Changed?.Invoke();
+            return returned;
         }
 
         /// <summary>펫이 있는 빈 트레이를 채운다.</summary>
