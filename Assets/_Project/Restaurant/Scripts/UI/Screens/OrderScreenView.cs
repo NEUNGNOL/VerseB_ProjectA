@@ -152,7 +152,7 @@ namespace Farm.UI
             if ((order.WantedTags & DishTag.Warm) != 0) s += " + [따뜻한 것]";
             else if ((order.WantedTags & DishTag.Red) != 0) s += " + [빨간 것]";
             else if ((order.WantedTags & DishTag.Soup) != 0) s += " + [국물]";
-            else s += " + [ ]";
+            else s += " + [♥]"; // 하트 = 이 재료만 들어간 요리
             return s;
         }
 
