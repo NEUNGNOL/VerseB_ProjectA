@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 098c230e334caf6408e208858e7dcd33, type: 3}
+  m_Name: pet_mongsil
+  m_EditorClassIdentifier: 
+  id: pet_mongsil
+  displayName: "\uBABD\uC2E4"
+  description: "\uD30C\uB780 \uBB3C\uACB0\uBB34\uB2AC\uAC00 \uC788\uB294 \uD558\uC580
+    \uC544\uAE30 \uBB3C\uBC94"
+  grade: 0
+  elements: 02000000
+  goodAt: 05000000
+  likes: 6
+  dislikes: 9
+  icon: {fileID: 21300000, guid: a6a0d32927afd5f4aa47dde7cdffd208, type: 3}

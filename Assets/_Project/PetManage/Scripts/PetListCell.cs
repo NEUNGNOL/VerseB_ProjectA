@@ -1,0 +1,136 @@
+using System;
+using Gacha.Core;
+using Gacha.UI;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PetManage
+{
+    /// <summary>
+    /// 펫 관리 왼쪽 슬롯 목록의 칸 1개 (노션 '시스템 디자인 - 펫 관리': 펫 이미지, 이름, 속성 아이콘).
+    /// 보유 펫 / 빈 칸 / 열 수 있는 칸(코인) / 잠긴 칸으로 보인다. 칸 전체가 버튼이다.
+    /// </summary>
+    public class PetListCell : MonoBehaviour
+    {
+        public static readonly Vector2 Size = new Vector2(290, 218);
+
+        [SerializeField] private Button button;
+        [SerializeField] private Image frame;
+        [SerializeField] private Image inner;
+        [SerializeField] private GameObject petContent;
+        [SerializeField] private Image art;
+        [SerializeField] private Image artPlaceholder;
+        [SerializeField] private TMP_Text initialText;
+        [SerializeField] private TMP_Text nameText;
+        [SerializeField] private TMP_Text levelText;
+        [SerializeField] private Image elementDot;
+        [SerializeField] private GameObject upBadge;
+        [SerializeField] private GameObject workBadge;
+        [SerializeField] private TMP_Text stateText;
+
+        /// <summary>에디터 씬 빌더에서만 부른다.</summary>
+        public static PetListCell Build(Transform parent, string name)
+        {
+            var root = GachaUi.Rect(parent, name, Vector2.zero, Size);
+            var cell = root.gameObject.AddComponent<PetListCell>();
+
+            cell.frame = GachaUi.Box(root, "Frame", Vector2.zero, Size, GachaUi.PanelEdge);
+            GachaUi.AddShadow(cell.frame);
+            cell.button = cell.frame.gameObject.AddComponent<Button>();
+            cell.button.targetGraphic = cell.frame;
+            var colors = cell.button.colors;
+            colors.disabledColor = Color.white; // 빈 칸 · 잠긴 칸은 흐리게 하지 않고 색으로만 구분
+            cell.button.colors = colors;
+            cell.inner = GachaUi.Box(cell.frame.transform, "Inner", Vector2.zero, Size - new Vector2(12, 12), GachaUi.Panel);
+            cell.inner.raycastTarget = false;
+
+            var content = GachaUi.Stretch(cell.inner.transform, "PetContent");
+            cell.petContent = content.gameObject;
+            cell.artPlaceholder = GachaUi.Box(content, "ArtPlaceholder", new Vector2(0, 18), new Vector2(110, 110),
+                GachaUi.GradeColor(PetGrade.Normal));
+            cell.artPlaceholder.raycastTarget = false;
+            cell.initialText = GachaUi.Label(cell.artPlaceholder.transform, "Initial", "?", 52, Vector2.zero,
+                new Vector2(110, 110), Color.white);
+            cell.art = GachaUi.Box(content, "Art", new Vector2(0, 18), new Vector2(140, 140), Color.white, false);
+            cell.art.preserveAspect = true;
+            cell.art.raycastTarget = false;
+            cell.nameText = GachaUi.Label(content, "Name", "이름", 26, new Vector2(0, -78), new Vector2(260, 36), GachaUi.Ink);
+            cell.levelText = GachaUi.Label(content, "Level", "Lv.1", 20, new Vector2(-100, 84), new Vector2(80, 28),
+                GachaUi.SubInk, TextAlignmentOptions.Left);
+            cell.elementDot = GachaUi.Box(content, "ElementDot", new Vector2(122, 86), new Vector2(18, 18),
+                GachaUi.ElementColor(PetElement.None));
+            cell.elementDot.raycastTarget = false;
+
+            var up = GachaUi.Box(content, "UpBadge", new Vector2(100, 50), new Vector2(56, 28), GachaUi.Accent);
+            up.raycastTarget = false;
+            GachaUi.Label(up.transform, "Text", "UP", 18, Vector2.zero, new Vector2(56, 28), Color.white);
+            cell.upBadge = up.gameObject;
+            var work = GachaUi.Box(content, "WorkBadge", new Vector2(-92, 50), new Vector2(76, 28), GachaUi.Banner);
+            work.raycastTarget = false;
+            GachaUi.Label(work.transform, "Text", "일하는 중", 16, Vector2.zero, new Vector2(76, 28), GachaUi.AccentDark);
+            cell.workBadge = work.gameObject;
+
+            cell.stateText = GachaUi.Label(cell.inner.transform, "State", "빈 칸", 28, Vector2.zero, Size, GachaUi.SubInk);
+            return cell;
+        }
+
+        public void BindPet(OwnedPet pet, GachaPetData data, bool selected, Action onClick)
+        {
+            gameObject.SetActive(true);
+            petContent.SetActive(true);
+            stateText.gameObject.SetActive(false);
+
+            var grade = data != null ? data.Grade : PetGrade.Normal;
+            var gradeColor = GachaUi.GradeColor(grade);
+            frame.color = selected ? GachaUi.AccentDark : gradeColor;
+            inner.color = selected ? GachaUi.Banner : GachaUi.Panel;
+
+            string displayName = data != null ? data.DisplayName : pet.PetId;
+            nameText.text = displayName;
+            levelText.text = $"Lv.{pet.Level}";
+            bool hasArt = data != null && data.Icon != null;
+            art.gameObject.SetActive(hasArt);
+            art.sprite = hasArt ? data.Icon : null;
+            artPlaceholder.gameObject.SetActive(!hasArt);
+            artPlaceholder.color = gradeColor;
+            initialText.text = string.IsNullOrEmpty(displayName) ? "?" : displayName.Substring(0, 1);
+            elementDot.color = GachaUi.ElementColor(data != null ? data.MainElement : PetElement.None);
+            upBadge.SetActive(PetGrowthService.CanLevelUp(pet));
+            workBadge.SetActive(pet.IsWorking);
+
+            button.interactable = true;
+            GachaUi.OnClick(button, () => onClick?.Invoke());
+        }
+
+        public void BindEmpty()
+        {
+            BindState("빈 칸", GachaUi.PanelEdge, GachaUi.Panel, null);
+        }
+
+        /// <summary>다음에 열 수 있는 잠긴 칸 (누르면 코인으로 해금을 묻는다).</summary>
+        public void BindUnlockable(int cost, Action onClick)
+        {
+            BindState($"잠긴 칸\n{cost:N0}코인으로 열기", GachaUi.Accent, GachaUi.Banner, onClick);
+        }
+
+        public void BindLocked()
+        {
+            BindState("잠긴 칸", GachaUi.Disabled, GachaUi.Disabled, null);
+        }
+
+        public void Hide() => gameObject.SetActive(false);
+
+        private void BindState(string text, Color frameColor, Color innerColor, Action onClick)
+        {
+            gameObject.SetActive(true);
+            petContent.SetActive(false);
+            stateText.gameObject.SetActive(true);
+            stateText.text = text;
+            frame.color = frameColor;
+            inner.color = innerColor;
+            button.interactable = onClick != null;
+            GachaUi.OnClick(button, () => onClick?.Invoke());
+        }
+    }
+}
