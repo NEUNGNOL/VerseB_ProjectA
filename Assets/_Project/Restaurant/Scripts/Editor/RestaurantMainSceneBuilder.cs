@@ -112,6 +112,8 @@ namespace Farm.Editor
             so.FindProperty("cookScreen").objectReferenceValue = cook;
             so.FindProperty("settlementScreen").objectReferenceValue = settlement;
             so.FindProperty("saveSystem").objectReferenceValue = saveSystem;
+            so.FindProperty("petDatabase").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<ScriptableObject>(RestaurantPetLink.DatabasePath);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             TestDataGenerator.EnsureFolder("Assets/_Project/Scenes");
@@ -142,7 +144,7 @@ namespace Farm.Editor
             EditorUtility.RevealInFinder(Application.persistentDataPath);
         }
 
-        /// <summary>펫 시스템이 생기기 전까지 쓰는 임시 펫.</summary>
+        /// <summary>임시 펫: 게임 세이브가 없을 때(레스토랑 씬만 바로 플레이)만 쓴다. 세이브가 있으면 가챠 펫으로 바뀐다.</summary>
         private static List<PrepScreenView.PetInfo> DefaultPets()
         {
             return new List<PrepScreenView.PetInfo>
