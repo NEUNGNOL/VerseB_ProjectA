@@ -36,7 +36,23 @@ namespace ProjectA.Data.Save
             var data = new SaveData { createdUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };
             for (int i = 0; i < data.player.slots.farmPlotSlots; i++)
                 data.farmPlots.Add(new FarmPlotState { plotIndex = i });
+            AddStarterPets(data);
             return data;
+        }
+
+        /// <summary>
+        /// 새 게임 때 펫 관리 칸에 넣어 주는 시작 펫 (노션 '컨텐츠 리스트 - 펫': 화롱 · 포포 · 모찌).
+        /// ID는 가챠 펫 데이터(Assets/_Project/Gacha/Data/Pets)의 ID와 같다.
+        /// </summary>
+        public static readonly string[] StarterPetIds = { "pet_hwarong", "pet_popo", "pet_mochi" };
+
+        /// <summary>시작 펫을 pets 목록에 추가한다. 이미 있는 펫은 건드리지 않는다.</summary>
+        public static void AddStarterPets(SaveData data)
+        {
+            if (data == null) return;
+            data.pets ??= new List<PetState>();
+            foreach (var petId in StarterPetIds)
+                data.pets.Add(new PetState { instanceId = Guid.NewGuid().ToString("N"), petId = petId });
         }
 
         /// <summary>역직렬화 후 누락된 참조형 필드를 채운다(구버전/부분 손상 방어).</summary>
