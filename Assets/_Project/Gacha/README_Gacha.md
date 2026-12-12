@@ -23,10 +23,10 @@
 | 확인 순서 | 티켓 부족 → 펫 관리 빈 칸 부족 (10회는 빈 칸 10칸 필요) |
 | 천장 | 없음 (기획 미정) |
 | 광고 보상 | 1회 3장, 하루 10번 (값만 `GachaDatabase`에 있음, 버튼은 '준비 중') |
-| 상세보기 | 펫 관리 화면이 없어서 '준비 중' |
+| 상세보기 · 내 펫 | 펫 관리 씬으로 이동 (`PetManage/README_PetManage.md`) |
 | 시작 펫 | 새 게임 때 화롱 · 포포 · 모찌 (팀 `SaveData.CreateNew`) |
 | 펫 관리 칸 | 처음 9칸 (`PlayerSlots.DefaultPetSlots`). 8칸이던 예전 세이브도 불러올 때 9칸 |
-| 숲으로 돌려보내기 | 가챠 화면 '내 펫' 또는 칸 부족 팝업의 '펫 돌려보내기'. 9칸씩 한 페이지, 확인 창 후 1마리 제거. 농장·주방에서 일하는 펫(`assignment`가 있는 펫)은 막음. 되돌릴 수 없음 |
+| 숲으로 돌려보내기 | 펫 관리 화면에서. 칸 부족 팝업의 '펫 관리로' 버튼으로도 감 |
 
 확률은 `GachaDatabase` 에셋에서 만분율(합 10000)로 고칩니다. 합이 10000이 아니거나, 확률이 있는 등급에 펫이 없으면 뽑기를 막고 경고합니다.
 
@@ -48,22 +48,22 @@
 Gacha/
 ├── Scripts/Core/      Project.Gacha.Core (팀 코드 참조 없음)
 │   PetTypes · GachaPetData · GachaDatabase · IGachaStore · IRandomSource · GachaDrawer · GachaService
-│   PetRelease (IPetRoster · PetReleaseService: 숲으로 돌려보내기)
+│   PetRelease (숲으로 돌려보내기) · PetGrowth (레벨 · 경험치 · 칸 해금, 펫 관리 화면이 씀)
 ├── Scripts/Runtime/   Project.Gacha
 │   Integration/SaveServiceGachaStore.cs  ← 팀 세이브 타입을 쓰는 유일한 런타임 파일
-│   UI/  GachaScreen · GachaResultPopup · GachaNoticePopup · PetCardView · PetReleasePopup · PetSlotView · GachaUi
+│   Integration/PetScreenRoute.cs  ← 펫 관리 씬으로 가고 돌아오기
+│   UI/  GachaScreen · GachaResultPopup · GachaNoticePopup · PetCardView · GachaUi
 ├── Editor/            씬 빌더 · 데이터 생성 · 로비 버튼 설치 · 개발 메뉴 · 그림 임포트 설정
 ├── Art/Pets/          펫 그림 (노멀 10 · 희귀 10, 신화 5종은 아직 없음 → 등급 색 + 첫 글자)
 ├── Data/              GachaDatabase.asset, Pets/pet_*.asset (메뉴로 생성)
 └── Tests/EditMode/    확률 · 진행 · 세이브 연동 테스트
 ```
 
-손댄 팀 파일: `Intro/Scripts/UI/LobbyScreen.cs` (가챠 씬 이동 한 줄), `Intro/Scripts/Data/Save/SaveData.cs` (시작 펫, 펫 칸 9칸).
+손댄 팀 파일: `Intro/Scripts/UI/LobbyScreen.cs` (가챠 · 펫 관리 씬 이동), `Intro/Scripts/Data/Save/SaveData.cs` (시작 펫, 펫 칸 9칸).
 로비 프리팹과 Build Settings는 위 메뉴를 실행할 때 바뀝니다.
 
 ## 나중에 붙일 곳
 
 - 광고: `GachaScreen.OnClickAd` 에서 시청 완료 시 `store.TryAddTickets(database.AdTicketReward)` (하루 `AdDailyLimit`번).
 - 주민 호감도 · 지식 팩토리 보상: `IGachaStore.TryAddTickets`.
-- 펫 관리 화면: `GachaScreen.OnClickDetail`.
 - 천장: `GachaService.Draw` 안에서 뽑기 결과를 고칩니다.

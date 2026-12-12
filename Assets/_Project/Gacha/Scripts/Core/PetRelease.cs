@@ -8,15 +8,18 @@ namespace Gacha.Core
         public readonly string InstanceId;
         public readonly string PetId;
         public readonly int Level;
+        /// <summary>지금 레벨에서 쌓인 경험치.</summary>
+        public readonly int Exp;
         /// <summary>배치 위치 ("farm", "kitchen" 등). 비어 있으면 대기 중.</summary>
         public readonly string Assignment;
 
-        public OwnedPet(string instanceId, string petId, int level, string assignment)
+        public OwnedPet(string instanceId, string petId, int level, string assignment, int exp = 0)
         {
             InstanceId = instanceId;
             PetId = petId;
-            Level = level;
+            Level = level < 1 ? 1 : level;
             Assignment = assignment ?? "";
+            Exp = exp < 0 ? 0 : exp;
         }
 
         public bool IsWorking => !string.IsNullOrEmpty(Assignment);
