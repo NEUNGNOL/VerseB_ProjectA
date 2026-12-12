@@ -45,6 +45,11 @@ namespace Farm.Save
     {
         public int slotIndex;
         public string petName;
+        /// <summary>
+        /// 게임 세이브 펫 고유 번호 (가챠 펫 연결 후). 같은 펫을 여러 마리 가질 수 있어서 이름 대신 이걸로 찾는다.
+        /// 예전 저장에는 없어서 비어 있으면 이름으로 찾는다 → 빈 값이 기본이라 저장 버전은 올리지 않았다.
+        /// </summary>
+        public string petInstanceId = "";
 
         public PetPlacement() { }
 
