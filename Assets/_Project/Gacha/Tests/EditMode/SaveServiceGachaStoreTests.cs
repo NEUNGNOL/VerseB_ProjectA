@@ -278,5 +278,44 @@ namespace Gacha.Tests
             Assert.IsFalse(store.TryGrantStarterPets());
             Assert.AreEqual(3, save.Data.pets.Count);
         }
+
+        [Test]
+        public void 배치를_한번에_저장하고_실패하면_되돌린다()
+        {
+            var file = new FakeSaveStore();
+            var store = new SaveServiceGachaStore(LoadedSave(file, 2, 9));
+            Assert.IsTrue(store.TryCommit(2, new List<string> { "pet_a", "pet_b" }));
+            string a = store.OwnedPets[0].InstanceId, b = store.OwnedPets[1].InstanceId;
+
+            Assert.IsTrue(store.TrySetAssignments(new Dictionary<string, string> { { a, PetPlaces.Kitchen }, { b, PetPlaces.Farm } }));
+            var reloaded = new SaveService(file);
+            reloaded.Load();
+            Assert.AreEqual("kitchen", reloaded.Data.pets[0].assignment);
+            Assert.AreEqual("farm", reloaded.Data.pets[1].assignment);
+
+            file.failWrite = true;
+            Assert.IsFalse(store.TrySetAssignments(new Dictionary<string, string> { { a, "" }, { b, "" } }));
+            Assert.AreEqual("kitchen", store.OwnedPets[0].Assignment);
+            Assert.AreEqual("farm", store.OwnedPets[1].Assignment);
+        }
+
+        [Test]
+        public void 일한_경험치를_한번에_더하고_실패하면_되돌린다()
+        {
+            var file = new FakeSaveStore();
+            var store = new SaveServiceGachaStore(LoadedSave(file, 2, 9));
+            Assert.IsTrue(store.TryCommit(2, new List<string> { "pet_a", "pet_b" }));
+            string a = store.OwnedPets[0].InstanceId, b = store.OwnedPets[1].InstanceId;
+
+            Assert.IsTrue(store.TryAddExp(new Dictionary<string, int> { { a, 30 }, { b, 5 } }));
+            var reloaded = new SaveService(file);
+            reloaded.Load();
+            Assert.AreEqual(30, reloaded.Data.pets[0].exp);
+            Assert.AreEqual(5, reloaded.Data.pets[1].exp);
+
+            file.failWrite = true;
+            Assert.IsFalse(store.TryAddExp(new Dictionary<string, int> { { a, 100 } }));
+            Assert.AreEqual(30, store.OwnedPets[0].Exp);
+        }
     }
 }

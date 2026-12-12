@@ -22,7 +22,7 @@ namespace Gacha.Integration
     /// 알려진 한계: SaveService의 변경 알림(Notify)이 private이라 부를 수 없다.
     /// 가챠는 별도 씬이라 로비는 돌아올 때 새로 읽으므로 문제없다.
     /// </summary>
-    public class SaveServiceGachaStore : IGachaStore, IPetManageStore
+    public class SaveServiceGachaStore : IGachaStore, IPetManageStore, IPetWorkStore
     {
         private readonly SaveService save;
         private readonly Func<string> newInstanceId;
@@ -173,6 +173,43 @@ namespace Gacha.Integration
 
             data.player.gold += cost;
             data.player.slots.petSlots -= 1;
+            return false;
+        }
+
+        /// <summary>배치를 한 번에 바꾼다 (레스토랑 · 농장 배치). 저장에 실패하면 모두 되돌린다.</summary>
+        public bool TrySetAssignments(IReadOnlyDictionary<string, string> changes)
+        {
+            if (!IsAvailable || changes == null || save.Data.pets == null) return false;
+            if (changes.Count == 0) return true;
+            var before = new Dictionary<PetState, string>();
+            foreach (var p in save.Data.pets)
+            {
+                if (p == null || p.instanceId == null || !changes.TryGetValue(p.instanceId, out var place)) continue;
+                before[p] = p.assignment;
+                p.assignment = place ?? "";
+            }
+            if (before.Count == 0) return false;
+            if (save.Save()) return true;
+            foreach (var pair in before) pair.Key.assignment = pair.Value;
+            return false;
+        }
+
+        /// <summary>여러 펫에 경험치를 한 번에 더한다 (일한 경험치). 저장에 실패하면 모두 되돌린다.</summary>
+        public bool TryAddExp(IReadOnlyDictionary<string, int> amounts)
+        {
+            if (!IsAvailable || amounts == null || save.Data.pets == null) return false;
+            if (amounts.Count == 0) return true;
+            var before = new Dictionary<PetState, int>();
+            foreach (var p in save.Data.pets)
+            {
+                if (p == null || p.instanceId == null || !amounts.TryGetValue(p.instanceId, out var add) || add <= 0) continue;
+                before[p] = p.exp;
+                long exp = (long)p.exp + add;
+                p.exp = exp > int.MaxValue ? int.MaxValue : (int)exp;
+            }
+            if (before.Count == 0) return false;
+            if (save.Save()) return true;
+            foreach (var pair in before) pair.Key.exp = pair.Value;
             return false;
         }
 
