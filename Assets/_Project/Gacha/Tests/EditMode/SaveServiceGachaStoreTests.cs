@@ -45,12 +45,13 @@ namespace Gacha.Tests
         {
             var data = SaveData.CreateNew();
             data.pets.Clear();
-            data.player.slots.petSlots = slots;
             if (tickets > 0) data.inventory.items.Add(new ItemStack { itemId = GachaIds.TicketItemId, count = tickets });
             data.inventory.items.Add(new ItemStack { itemId = "seed_potato", count = 4 });
             file.raw = SaveSerializer.Serialize(data);
             var save = new SaveService(file);
             Assert.AreEqual(SaveLoadStatus.Loaded, save.Load());
+            // 불러올 때 최소 9칸으로 맞추므로, 칸 수는 불러온 뒤 메모리에서 바꾼다.
+            save.Data.player.slots.petSlots = slots;
             return save;
         }
 
@@ -152,6 +153,27 @@ namespace Gacha.Tests
             var data = SaveData.CreateNew();
             Assert.AreEqual(3, data.pets.Count);
             CollectionAssert.AreEqual(SaveData.StarterPetIds, data.pets.ConvertAll(p => p.petId));
+        }
+
+        [Test]
+        public void 새_게임은_펫_칸_9칸에_빈_칸_6칸()
+        {
+            var file = new FakeSaveStore { raw = SaveSerializer.Serialize(SaveData.CreateNew()) };
+            var save = new SaveService(file);
+            Assert.AreEqual(SaveLoadStatus.Loaded, save.Load());
+            Assert.AreEqual(9, save.Data.player.slots.petSlots);
+            Assert.AreEqual(6, new SaveServiceGachaStore(save).FreePetSlots);
+        }
+
+        [Test]
+        public void 펫_칸이_8칸인_예전_세이브는_9칸으로_불러온다()
+        {
+            var data = SaveData.CreateNew();
+            data.player.slots.petSlots = 8;
+            var file = new FakeSaveStore { raw = SaveSerializer.Serialize(data) };
+            var save = new SaveService(file);
+            Assert.AreEqual(SaveLoadStatus.Loaded, save.Load());
+            Assert.AreEqual(9, save.Data.player.slots.petSlots);
         }
 
         [Test]
