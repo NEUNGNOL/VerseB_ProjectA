@@ -1,0 +1,14 @@
+{
+    "name": "Project.PetManage",
+    "rootNamespace": "PetManage",
+    "references": ["Project.Gacha.Core", "Project.Gacha", "ProjectA", "UnityEngine.UI", "Unity.TextMeshPro"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

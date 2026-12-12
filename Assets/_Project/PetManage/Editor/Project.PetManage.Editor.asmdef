@@ -1,0 +1,14 @@
+{
+    "name": "Project.PetManage.Editor",
+    "rootNamespace": "PetManage.EditorTools",
+    "references": ["Project.PetManage", "Project.Gacha.Core", "Project.Gacha", "Project.Gacha.Editor", "ProjectA", "UnityEngine.UI", "Unity.TextMeshPro"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
