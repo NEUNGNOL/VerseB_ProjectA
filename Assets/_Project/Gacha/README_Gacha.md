@@ -25,6 +25,8 @@
 | 광고 보상 | 1회 3장, 하루 10번 (값만 `GachaDatabase`에 있음, 버튼은 '준비 중') |
 | 상세보기 | 펫 관리 화면이 없어서 '준비 중' |
 | 시작 펫 | 새 게임 때 화롱 · 포포 · 모찌 (팀 `SaveData.CreateNew`) |
+| 펫 관리 칸 | 처음 9칸 (`PlayerSlots.DefaultPetSlots`). 8칸이던 예전 세이브도 불러올 때 9칸 |
+| 숲으로 돌려보내기 | 가챠 화면 '내 펫' 또는 칸 부족 팝업의 '펫 돌려보내기'. 9칸씩 한 페이지, 확인 창 후 1마리 제거. 농장·주방에서 일하는 펫(`assignment`가 있는 펫)은 막음. 되돌릴 수 없음 |
 
 확률은 `GachaDatabase` 에셋에서 만분율(합 10000)로 고칩니다. 합이 10000이 아니거나, 확률이 있는 등급에 펫이 없으면 뽑기를 막고 경고합니다.
 
@@ -35,6 +37,7 @@
 | 가챠 티켓 | `SaveData.inventory.items`, itemId `ticket_gacha` |
 | 보유 펫 | `SaveData.pets` (`PetState`: instanceId, petId, level 1) |
 | 펫 관리 칸 수 | `SaveData.player.slots.petSlots` |
+| 돌려보내기 | `SaveData.pets`에서 그 `PetState` 1개를 뺌 (`IPetRoster.TryRemovePet`) |
 
 레스토랑 주방이 펫을 읽을 때: `SaveData.pets`의 petId로 `GachaDatabase.Get(petId)`를 찾으면 이름·속성·잘하는 일이 나오고,
 `GachaDatabase.RestaurantAccuracyOf(grade)`가 기본 정확도(60 / 70 / 85%)입니다. `PetElement` 번호는 레스토랑 `Element`와 같습니다.
@@ -45,16 +48,17 @@
 Gacha/
 ├── Scripts/Core/      Project.Gacha.Core (팀 코드 참조 없음)
 │   PetTypes · GachaPetData · GachaDatabase · IGachaStore · IRandomSource · GachaDrawer · GachaService
+│   PetRelease (IPetRoster · PetReleaseService: 숲으로 돌려보내기)
 ├── Scripts/Runtime/   Project.Gacha
 │   Integration/SaveServiceGachaStore.cs  ← 팀 세이브 타입을 쓰는 유일한 런타임 파일
-│   UI/  GachaScreen · GachaResultPopup · GachaNoticePopup · PetCardView · GachaUi
+│   UI/  GachaScreen · GachaResultPopup · GachaNoticePopup · PetCardView · PetReleasePopup · PetSlotView · GachaUi
 ├── Editor/            씬 빌더 · 데이터 생성 · 로비 버튼 설치 · 개발 메뉴 · 그림 임포트 설정
 ├── Art/Pets/          펫 그림 (노멀 10 · 희귀 10, 신화 5종은 아직 없음 → 등급 색 + 첫 글자)
 ├── Data/              GachaDatabase.asset, Pets/pet_*.asset (메뉴로 생성)
 └── Tests/EditMode/    확률 · 진행 · 세이브 연동 테스트
 ```
 
-손댄 팀 파일: `Intro/Scripts/UI/LobbyScreen.cs` (가챠 씬 이동 한 줄), `Intro/Scripts/Data/Save/SaveData.cs` (시작 펫).
+손댄 팀 파일: `Intro/Scripts/UI/LobbyScreen.cs` (가챠 씬 이동 한 줄), `Intro/Scripts/Data/Save/SaveData.cs` (시작 펫, 펫 칸 9칸).
 로비 프리팹과 Build Settings는 위 메뉴를 실행할 때 바뀝니다.
 
 ## 나중에 붙일 곳
