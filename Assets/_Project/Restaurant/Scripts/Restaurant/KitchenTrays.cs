@@ -33,6 +33,9 @@ namespace Farm.Restaurant
         /// <summary>트레이 내용이 바뀔 때마다 (UI 갱신용).</summary>
         public event Action Changed;
 
+        /// <summary>펫이 빈 트레이를 자동으로 채웠을 때 (트레이 번호). 펫 '재료 채우기' 경험치용.</summary>
+        public event Action<int> PetRefilled;
+
         public KitchenTrays(IWarehouse warehouse, IEnumerable<IngredientData> trayIngredients, int capacity)
         {
             this.warehouse = warehouse;
@@ -92,7 +95,7 @@ namespace Farm.Restaurant
         {
             for (int i = 0; i < trays.Count; i++)
             {
-                if (trays[i].HasPet && trays[i].Amount == 0) Refill(i);
+                if (trays[i].HasPet && trays[i].Amount == 0 && Refill(i) > 0) PetRefilled?.Invoke(i);
             }
         }
 

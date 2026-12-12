@@ -17,16 +17,21 @@ namespace Farm.UI
     /// <summary>
     /// 0. 영업 전 · 주방 펫 배치 (스케치 v7).
     /// 펫 카드를 탭해서 고르고 → 오른쪽 칸을 탭하면 배치. 배치된 칸을 다시 탭하면 해제.
-    /// 펫 데이터는 펫 담당 시스템이 생기기 전까지 임시 목록을 쓴다.
+    /// 펫 목록: 게임 세이브가 있으면 실행 중에 SetPets로 보유 펫(가챠 펫)을 넣는다 (Farm.Integration.GamePetRoster).
+    /// 세이브가 없으면(레스토랑 씬만 바로 플레이) 씬에 저장된 임시 목록을 쓴다.
+    /// 카드가 8장이라 펫이 더 많으면 페이지를 넘긴다.
     /// </summary>
     public class PrepScreenView : MonoBehaviour
     {
         [Serializable]
         public class PetInfo
         {
+            public string instanceId; // 게임 세이브 펫 고유 번호 (임시 목록은 비어 있음)
             public string displayName;
             public Element element;
             public int affinityLevel;
+            public int level;         // 펫 레벨 (0이면 교감 레벨을 보여 준다)
+            public Sprite icon;       // 펫 그림 (없으면 속성 그림)
             public bool atFarm; // 농장 배치 중 = 회색, 선택 불가
             public bool locked; // 아직 없는 펫 = "?"
         }
@@ -62,11 +67,20 @@ namespace Farm.UI
         [SerializeField] private Button startButton;
 
         public event Action StartPressed;
+        /// <summary>펫을 칸에 넣거나 뺄 때 (주방 배치 저장용).</summary>
+        public event Action PlacementChanged;
 
         private int selectedPet = -1;
         private readonly int[] slotPet = { -1, -1, -1, -1, -1, -1, -1, -1 }; // 칸별 배치된 펫 인덱스, -1 = 비어 있음
         private readonly int[] slotOrder = new int[8];
         private int placeCounter;
+        private int page;
+        private Button prevPageButton;
+        private Button nextPageButton;
+        private TMP_Text pageText;
+
+        private int PageSize => Mathf.Max(1, cards.Count);
+        private int PageCount => Mathf.Max(1, (pets.Count + PageSize - 1) / PageSize);
 
         // ---------- 에디터 빌드 ----------
 
@@ -157,8 +171,9 @@ namespace Farm.UI
             for (int i = 0; i < cards.Count; i++)
             {
                 int captured = i;
-                cards[i].button.onClick.AddListener(() => SelectPet(captured));
+                cards[i].button.onClick.AddListener(() => SelectPet(page * PageSize + captured));
             }
+            BuildPageButtons();
             for (int i = 0; i < slots.Count; i++)
             {
                 int captured = i;
@@ -175,15 +190,42 @@ namespace Farm.UI
         }
 
         /// <summary>해당 종류의 index번째 칸(잠긴 칸 포함)에 있는 펫 이름. 없으면 null.</summary>
-        public string PetAt(KitchenSlotKind kind, int index = 0)
+        public string PetAt(KitchenSlotKind kind, int index = 0) => PetInfoAt(kind, index)?.displayName;
+
+        /// <summary>해당 종류의 index번째 칸(잠긴 칸 포함)에 있는 펫. 없으면 null.</summary>
+        public PetInfo PetInfoAt(KitchenSlotKind kind, int index = 0)
         {
             int n = 0;
             for (int i = 0; i < slots.Count; i++)
             {
                 if (slots[i].kind != kind) continue;
-                if (n++ == index) return slotPet[i] >= 0 ? pets[slotPet[i]].displayName : null;
+                if (n++ == index) return slotPet[i] >= 0 ? pets[slotPet[i]] : null;
             }
             return null;
+        }
+
+        /// <summary>주방에 배치된 펫의 고유 번호 (게임 세이브 펫만).</summary>
+        public List<string> PlacedInstanceIds()
+        {
+            var list = new List<string>();
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slotPet[i] >= 0 && !string.IsNullOrEmpty(pets[slotPet[i]].instanceId)) list.Add(pets[slotPet[i]].instanceId);
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// 실행 중에 펫 목록을 바꾼다 (게임 세이브의 보유 펫). 배치는 비우므로, 저장된 배치는 이 다음에 ApplyPlacements로 넣는다.
+        /// </summary>
+        public void SetPets(List<PetInfo> petList)
+        {
+            pets = new List<PetInfo>(petList ?? new List<PetInfo>());
+            for (int i = 0; i < slotPet.Length; i++) slotPet[i] = -1;
+            placeCounter = 0;
+            selectedPet = -1;
+            page = 0;
+            Refresh();
         }
 
         /// <summary>저장용: 지금 배치 (칸 번호 + 펫 이름).</summary>
@@ -192,7 +234,8 @@ namespace Farm.UI
             var list = new List<Farm.Save.PetPlacement>();
             for (int i = 0; i < slots.Count; i++)
             {
-                if (slotPet[i] >= 0) list.Add(new Farm.Save.PetPlacement(i, pets[slotPet[i]].displayName));
+                if (slotPet[i] >= 0)
+                    list.Add(new Farm.Save.PetPlacement(i, pets[slotPet[i]].displayName) { petInstanceId = pets[slotPet[i]].instanceId ?? "" });
             }
             return list;
         }
@@ -207,7 +250,10 @@ namespace Farm.UI
                 foreach (var p in placements)
                 {
                     if (p == null || p.slotIndex < 0 || p.slotIndex >= slots.Count || slots[p.slotIndex].locked) continue;
-                    int pet = pets.FindIndex(x => x.displayName == p.petName);
+                    // 고유 번호로 찾고, 예전 저장(이름만 있음)이면 이름으로 찾는다
+                    int pet = !string.IsNullOrEmpty(p.petInstanceId)
+                        ? pets.FindIndex(x => x.instanceId == p.petInstanceId)
+                        : pets.FindIndex(x => x.displayName == p.petName);
                     if (pet < 0 || pets[pet].locked || pets[pet].atFarm || SlotOf(pet) >= 0) continue;
                     slotPet[p.slotIndex] = pet;
                     slotOrder[p.slotIndex] = ++placeCounter;
@@ -247,8 +293,10 @@ namespace Farm.UI
             if (selectedPet < 0)
             {
                 // 선택 없이 탭 = 배치 해제
+                bool had = slotPet[slot] >= 0;
                 slotPet[slot] = -1;
                 Refresh();
+                if (had) PlacementChanged?.Invoke();
                 return;
             }
 
@@ -262,23 +310,30 @@ namespace Farm.UI
             selectedPet = -1;
             hintText.text = "왼쪽 목록에서 배치할 펫을 선택하세요";
             Refresh();
+            PlacementChanged?.Invoke();
         }
+
+        private static Sprite ArtOf(PetInfo pet) => pet.icon != null ? pet.icon : PetArt.Get(pet.element);
 
         private void Refresh()
         {
-            for (int i = 0; i < cards.Count; i++)
+            page = Mathf.Clamp(page, 0, PageCount - 1);
+            RefreshPageButtons();
+            for (int c = 0; c < cards.Count; c++)
             {
-                var card = cards[i];
+                var card = cards[c];
+                int i = page * PageSize + c; // 이 카드가 보여 주는 펫 번호
                 bool has = i < pets.Count;
                 var pet = has ? pets[i] : null;
                 bool unknown = !has || pet.locked;
 
-                var art = unknown ? null : PetArt.Get(pet.element);
+                var art = unknown ? null : ArtOf(pet);
                 UiFactory.SetIcon(card.initial.transform.parent, "PetIcon", art, Vector2.zero, 130);
                 card.initial.text = unknown ? "?" : (art != null ? string.Empty : UiFactory.FirstLetter(pet.displayName));
                 // 그림이 있으면 원형 바탕을 지우고 그림만 보여준다 (잠긴 칸은 원형 그대로)
                 ShowCircle(card.initial.transform.parent.GetComponent<Image>(), art == null, UiTheme.Cream);
-                card.level.text = unknown ? "잠김" : $"교감 Lv.{pet.affinityLevel}";
+                card.level.text = !has ? "빈 칸" : pet.locked ? "잠김"
+                    : pet.level > 0 ? $"Lv.{pet.level}" : $"교감 Lv.{pet.affinityLevel}";
                 card.elementDot.gameObject.SetActive(!unknown);
                 if (!unknown) card.elementDot.color = UiTheme.ElementColor(pet.element);
                 card.farmTag.SetActive(has && pet.atFarm);
@@ -305,12 +360,46 @@ namespace Farm.UI
                     continue;
                 }
                 bool filled = slotPet[i] >= 0;
-                var slotArt = filled ? PetArt.Get(pets[slotPet[i]].element) : null;
+                var slotArt = filled ? ArtOf(pets[slotPet[i]]) : null;
                 UiFactory.SetIcon(s.circle.transform, "PetIcon", slotArt, Vector2.zero, s.circle.rectTransform.rect.width * 0.9f);
                 s.label.text = filled ? (slotArt != null ? string.Empty : UiFactory.FirstLetter(pets[slotPet[i]].displayName)) : "+";
                 ShowCircle(s.circle, slotArt == null, filled ? UiTheme.Cream : UiTheme.Panel);
                 s.heart.gameObject.SetActive(filled);
             }
+        }
+
+        // ---------- 페이지 (카드 8장보다 펫이 많을 때) ----------
+
+        private void BuildPageButtons()
+        {
+            // 예전 씬에도 붙도록 실행 중에 만든다. 런타임에는 UiFactory.Font가 비어 있으므로 화면 글자의 폰트를 빌려 쓴다.
+            var sample = GetComponentInChildren<TMP_Text>(true);
+            var font = sample != null ? sample.font : null;
+            prevPageButton = UiFactory.CreateButton(transform, "PrevPageButton", "<", new Vector2(-370, -150), new Vector2(56, 60),
+                UiTheme.Panel, UiTheme.Text, 26, true, true);
+            pageText = UiFactory.Label(transform, "PageText", "1 / 1", 22, new Vector2(-300, -150), new Vector2(80, 40), UiTheme.Text);
+            nextPageButton = UiFactory.CreateButton(transform, "NextPageButton", ">", new Vector2(-230, -150), new Vector2(56, 60),
+                UiTheme.Panel, UiTheme.Text, 26, true, true);
+            if (font != null)
+            {
+                pageText.font = font;
+                prevPageButton.GetComponentInChildren<TMP_Text>().font = font;
+                nextPageButton.GetComponentInChildren<TMP_Text>().font = font;
+            }
+            prevPageButton.onClick.AddListener(() => { page--; Refresh(); });
+            nextPageButton.onClick.AddListener(() => { page++; Refresh(); });
+        }
+
+        private void RefreshPageButtons()
+        {
+            if (prevPageButton == null) return;
+            bool show = PageCount > 1;
+            prevPageButton.gameObject.SetActive(show);
+            nextPageButton.gameObject.SetActive(show);
+            pageText.gameObject.SetActive(show);
+            prevPageButton.interactable = page > 0;
+            nextPageButton.interactable = page < PageCount - 1;
+            pageText.text = $"{page + 1} / {PageCount}";
         }
 
         /// <summary>원형 바탕(과 테두리)을 보이거나 숨긴다. 숨겨도 탭은 그대로 받는다.</summary>
