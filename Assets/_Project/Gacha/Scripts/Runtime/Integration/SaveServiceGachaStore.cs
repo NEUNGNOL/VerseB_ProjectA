@@ -14,13 +14,14 @@ namespace Gacha.Integration
     /// - 티켓: SaveData.inventory.items 의 itemId "ticket_gacha"
     /// - 보유 펫: SaveData.pets (PetState 1개 = 펫 1마리, instanceId로 같은 펫 여러 마리 구분)
     /// - 펫 관리 칸 수: SaveData.player.slots.petSlots
+    /// - 숲으로 돌려보내기: SaveData.pets 에서 1마리 제거 (IPetRoster)
     ///
     /// SaveService에는 아이템 빼기·펫 추가 함수가 없어서 여기서 직접 바꾼다:
     /// 값 변경 → SaveService.Save() → 실패하면 바꾸기 전으로 되돌림 (레스토랑 SaveServiceInventoryStore와 같은 방식).
     /// 알려진 한계: SaveService의 변경 알림(Notify)이 private이라 부를 수 없다.
     /// 가챠는 별도 씬이라 로비는 돌아올 때 새로 읽으므로 문제없다.
     /// </summary>
-    public class SaveServiceGachaStore : IGachaStore
+    public class SaveServiceGachaStore : IGachaStore, IPetRoster
     {
         private readonly SaveService save;
         private readonly Func<string> newInstanceId;
@@ -41,9 +42,8 @@ namespace Gacha.Integration
             {
                 if (!IsAvailable) return 0;
                 var data = save.Data;
-                int slots = data.player != null && data.player.slots != null ? data.player.slots.petSlots : 0;
                 int owned = data.pets != null ? data.pets.Count : 0;
-                return Math.Max(0, slots - owned);
+                return Math.Max(0, PetSlots - owned);
             }
         }
 
@@ -101,6 +101,44 @@ namespace Gacha.Integration
 
             if (created) items.Remove(ticket);
             else ticket.count = before;
+            return false;
+        }
+
+        public int PetSlots
+        {
+            get
+            {
+                if (!IsAvailable) return 0;
+                var data = save.Data;
+                return data.player != null && data.player.slots != null ? data.player.slots.petSlots : 0;
+            }
+        }
+
+        public IReadOnlyList<OwnedPet> OwnedPets
+        {
+            get
+            {
+                var list = new List<OwnedPet>();
+                if (!IsAvailable || save.Data.pets == null) return list;
+                foreach (var p in save.Data.pets)
+                    if (p != null) list.Add(new OwnedPet(p.instanceId, p.petId, p.level, p.assignment));
+                return list;
+            }
+        }
+
+        /// <summary>숲으로 돌려보내기: 펫 1마리를 빼고 저장한다. 저장에 실패하면 같은 자리에 되돌린다.</summary>
+        public bool TryRemovePet(string instanceId)
+        {
+            if (!IsAvailable || string.IsNullOrEmpty(instanceId) || save.Data.pets == null) return false;
+            var pets = save.Data.pets;
+            int index = pets.FindIndex(p => p != null && p.instanceId == instanceId);
+            if (index < 0) return false;
+
+            var removed = pets[index];
+            pets.RemoveAt(index);
+            if (save.Save()) return true;
+
+            pets.Insert(Math.Min(index, pets.Count), removed);
             return false;
         }
 
