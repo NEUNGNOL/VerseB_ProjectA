@@ -7,7 +7,7 @@ namespace Gacha.UI
 {
     /// <summary>
     /// 안내 팝업 (티켓 부족 · 펫 관리 칸 부족 · 저장 실패 등).
-    /// 확인 버튼 하나, 필요하면 보조 버튼(예: '광고 보기')을 하나 더 보여 준다.
+    /// 확인 버튼 하나, 필요하면 보조 버튼(예: '광고 보기', '돌려보내기')을 하나 더 보여 준다.
     /// </summary>
     public class GachaNoticePopup : MonoBehaviour
     {
@@ -50,12 +50,17 @@ namespace Gacha.UI
 
         public bool IsOpen => gameObject.activeSelf;
 
-        /// <summary>안내를 띄운다. extraLabel이 비어 있으면 확인 버튼만.</summary>
-        public void Show(string title, string message, string extraLabel = null, Action extra = null)
+        /// <summary>
+        /// 안내를 띄운다. extraLabel이 비어 있으면 확인 버튼만.
+        /// okLabel로 확인 버튼 글자를 바꿀 수 있다 (예: 묻는 창에서는 '취소').
+        /// </summary>
+        public void Show(string title, string message, string extraLabel = null, Action extra = null,
+            string okLabel = "확인")
         {
             titleText.text = title;
             messageText.text = message;
             extraAction = extra;
+            GachaUi.SetButtonText(okButton, string.IsNullOrEmpty(okLabel) ? "확인" : okLabel);
 
             bool hasExtra = !string.IsNullOrEmpty(extraLabel);
             extraButton.gameObject.SetActive(hasExtra);
