@@ -52,6 +52,22 @@ namespace Farm.Tests
         }
 
         [Test]
+        public void 펫이_자동으로_채우면_알림이_온다_펫_경험치용()
+        {
+            trays.SetPet(0, true);
+            trays.RefillAll();
+            int refilled = 0, index = -1;
+            trays.PetRefilled += i => { refilled++; index = i; };
+
+            trays.TryConsume(Pick(Amt(d.Potato, 5)));
+            Assert.AreEqual(1, refilled);
+            Assert.AreEqual(0, index);
+
+            trays.TryConsume(Pick(Amt(d.Potato, 2))); // 창고가 비어 채울 것이 없음 → 알림 없음
+            Assert.AreEqual(1, refilled);
+        }
+
+        [Test]
         public void 창고까지_비면_펫도_못채운다()
         {
             trays.SetPet(1, true);

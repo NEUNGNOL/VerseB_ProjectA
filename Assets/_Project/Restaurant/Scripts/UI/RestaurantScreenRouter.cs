@@ -48,6 +48,11 @@ namespace Farm.UI
         [SerializeField] private CookScreenView cookScreen;
         [SerializeField] private SettlementScreenView settlementScreen;
 
+        [Header("펫 (가챠 펫 연결)")]
+        [Tooltip("가챠 펫 DB (Assets/_Project/Gacha/Data/GachaDatabase.asset). 게임 세이브가 있으면 보유 펫을 영업 준비 화면에 보여 준다. " +
+                 "비어 있거나 세이브가 없으면 영업 준비 화면의 임시 펫 목록을 쓴다. 메뉴: Tools > Farm > 레스토랑에 가챠 펫 DB 연결")]
+        [SerializeField] private ScriptableObject petDatabase;
+
         [Header("저장 (비워 두면 저장 안 함)")]
         [SerializeField] private SaveSystem saveSystem;
 
@@ -73,6 +78,7 @@ namespace Farm.UI
         private bool isGameFame;
         private List<HeardDish> yesterdayDishes = new List<HeardDish>(); // 어제 소문 (레스토랑 세이브)
         private bool dayCommitted;                   // 오늘 정산을 인지도·소문에 반영했는지
+        private GamePetRoster roster;                // 게임 세이브 펫 (없으면 임시 펫 목록)
 
         private void Start()
         {
@@ -100,6 +106,7 @@ namespace Farm.UI
             settlementScreen.NextDayPressed += OnNextDay;
             settlementScreen.LobbyPressed += OnLobby;
             SetupPauseMenu();
+            OpenPetRoster();
 
             // 씬에 스케줄을 연결하지 않았으면 기본 스케줄(테스트 데이터 생성이 만드는 Resources 에셋)을 쓴다.
             if (daySchedule == null) daySchedule = Resources.Load<DayScheduleData>(DefaultSchedulePath);
@@ -110,6 +117,7 @@ namespace Farm.UI
 
             if (saveSystem == null)
             {
+                SyncKitchenPets();
                 ApplyTestStartDay();
                 header.SetGold(gold);
                 ShowPrep();
@@ -119,6 +127,7 @@ namespace Farm.UI
             saveSystem.Load(data =>
             {
                 ApplySave(data);
+                SyncKitchenPets(); // 저장된 배치를 게임 세이브에 맞춘다 (돌려보낸 펫 · 농장으로 간 펫은 빠짐)
                 ApplyTestStartDay();
                 header.SetGold(gold);
                 ShowPrep();
@@ -161,6 +170,7 @@ namespace Farm.UI
             if (dayCommitted || session == null) return;
             dayCommitted = true;
             var records = (pendingSummary ?? session.GetSummary()).Records;
+            roster?.CommitWorkExp();
 
             var result = fame.RecordDay(records);
             if (!result.Saved) Debug.LogWarning($"[Restaurant] 마을 인지도를 저장하지 못했어요: {GameRecipeFame.LastError}");
@@ -170,6 +180,32 @@ namespace Farm.UI
             foreach (var r in result.NewlyKnown) Debug.Log($"[Restaurant] '{r.DisplayName}' 이름이 마을에 퍼졌어요! 내일부터 이름형 주문이 나와요.");
 
             yesterdayDishes = RumorBoard.FromRecords(records);
+        }
+
+        // ---------- 펫 (가챠 펫 연결) ----------
+
+        private void OpenPetRoster()
+        {
+            if (!GamePetRoster.TryOpen(petDatabase, out roster))
+            {
+                Debug.Log(petDatabase == null
+                    ? "[Restaurant] 가챠 펫 DB가 연결되지 않아 임시 펫 목록을 써요 (Tools > Farm > 레스토랑에 가챠 펫 DB 연결)"
+                    : "[Restaurant] 게임 세이브가 없어 임시 펫 목록을 써요");
+                return;
+            }
+            prepScreen.SetPets(roster.BuildPetInfos());
+            prepScreen.PlacementChanged += SyncKitchenPets;
+        }
+
+        /// <summary>주방에 배치된 펫을 게임 세이브 assignment("kitchen")에 저장한다 → 펫 관리 화면 '일하는 중'.</summary>
+        private void SyncKitchenPets()
+        {
+            if (roster != null) roster.SyncKitchen(prepScreen.PlacedInstanceIds());
+        }
+
+        private void OnPetRefilled(int trayIndex)
+        {
+            roster?.RecordRefill(prepScreen.PetInfoAt(KitchenSlotKind.Tray, trayIndex)?.instanceId);
         }
 
         // ---------- 일시정지 ----------
@@ -314,6 +350,7 @@ namespace Farm.UI
                 trays.SetPet(i, prepScreen.PetAt(KitchenSlotKind.Tray, i) != null);
             }
             trays.RefillAll();
+            trays.PetRefilled += OnPetRefilled; // 영업 중 펫이 다시 채운 것만 '재료 채우기'로 센다
 
             pendingSummary = null;
             dayCommitted = false;
@@ -394,6 +431,7 @@ namespace Farm.UI
             }
 
             gold += record.Price + record.Tip;
+            roster?.RecordCooking(prepScreen.PetInfoAt(KitchenSlotKind.Pan)?.instanceId);
             header.SetGold(gold);
             string headline = $"{ReactionText.GradeName(record.Grade)}!  +{record.Price + record.Tip}G";
             string line = ReactionText.Get(record.Grade, customer.Species);
