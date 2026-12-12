@@ -34,7 +34,12 @@ namespace Gacha.EditorTools
                 Debug.LogWarning($"[GachaSceneBuilder] {FontPath} 이(가) 없어 TMP 기본 폰트를 씁니다.");
                 GachaUi.Font = TMP_Settings.defaultFontAsset;
             }
-            GachaUi.RoundSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+            // 둥근 사각형 · 빛 · 배경 그라데이션은 코드로 만든 그림 (Art/UI)
+            GachaUi.RoundSprite = GachaUiArtGenerator.Round;
+            if (GachaUi.RoundSprite == null)
+                GachaUi.RoundSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+            GachaUi.GlowSprite = GachaUiArtGenerator.Glow;
+            GachaUi.GradientSprite = GachaUiArtGenerator.Gradient;
 
             try
             {
@@ -44,6 +49,8 @@ namespace Gacha.EditorTools
             {
                 GachaUi.Font = null;
                 GachaUi.RoundSprite = null;
+                GachaUi.GlowSprite = null;
+                GachaUi.GradientSprite = null;
             }
             AddToBuildSettings();
         }
