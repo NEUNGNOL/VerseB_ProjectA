@@ -8887,17 +8887,24 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 53ea7fc22b2f4934ea936a319b40e859, type: 2}
   - {fileID: 11400000, guid: 39ad70fb1fa239b4bb96e77bf4e57635, type: 2}
   - {fileID: 11400000, guid: 41a105916175d3c4983918f104b0c140, type: 2}
+  daySchedule: {fileID: 0}
   customers:
   - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
   - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
   - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
   - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
   - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
+  feelingUnlockRecipeCount: 3
+  nameKnownSales: 3
+  useFixedSeed: 0
+  fixedSeed: 1234
+  testStartDay: 0
   startingStock:
   - ingredient: {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
     count: 12
   - ingredient: {fileID: 11400000, guid: a9828c67043197d458c0b0d17d613d97, type: 2}
     count: 8
+  useGameWarehouse: 1
   rewardRules:
     tipRate: 0.2
     failRate: 0.1
@@ -8911,6 +8918,7 @@ MonoBehaviour:
   orderScreen: {fileID: 1990897563}
   cookScreen: {fileID: 973890198}
   settlementScreen: {fileID: 1886146128}
+  petDatabase: {fileID: 11400000, guid: 9029772e692cbd3459e22a0f35ca3baf, type: 2}
   saveSystem: {fileID: 1278918102}
   plateShowTime: 1.8
   servedShowTime: 0.8
@@ -9523,44 +9531,68 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pets:
-  - displayName: "\uD654\uB871"
+  - instanceId: 
+    displayName: "\uD654\uB871"
     element: 1
     affinityLevel: 1
+    level: 0
+    icon: {fileID: 0}
     atFarm: 0
     locked: 0
-  - displayName: "\uD3EC\uD3EC"
+  - instanceId: 
+    displayName: "\uD3EC\uD3EC"
     element: 4
     affinityLevel: 1
+    level: 0
+    icon: {fileID: 0}
     atFarm: 0
     locked: 0
-  - displayName: "\uBAA8\uCC0C"
+  - instanceId: 
+    displayName: "\uBAA8\uCC0C"
     element: 3
     affinityLevel: 1
+    level: 0
+    icon: {fileID: 0}
     atFarm: 1
     locked: 0
-  - displayName: ???
+  - instanceId: 
+    displayName: ???
     element: 0
     affinityLevel: 0
+    level: 0
+    icon: {fileID: 0}
     atFarm: 0
     locked: 1
-  - displayName: ???
+  - instanceId: 
+    displayName: ???
     element: 0
     affinityLevel: 0
+    level: 0
+    icon: {fileID: 0}
     atFarm: 0
     locked: 1
-  - displayName: ???
+  - instanceId: 
+    displayName: ???
     element: 0
     affinityLevel: 0
+    level: 0
+    icon: {fileID: 0}
     atFarm: 0
     locked: 1
-  - displayName: ???
+  - instanceId: 
+    displayName: ???
     element: 0
     affinityLevel: 0
+    level: 0
+    icon: {fileID: 0}
     atFarm: 0
     locked: 1
-  - displayName: ???
+  - instanceId: 
+    displayName: ???
     element: 0
     affinityLevel: 0
+    level: 0
+    icon: {fileID: 0}
     atFarm: 0
     locked: 1
   cards:
@@ -20542,6 +20574,8 @@ MonoBehaviour:
   listText: {fileID: 1480514251}
   totalText: {fileID: 1660742189}
   nextDayButton: {fileID: 25740591}
+  lobbyButton: {fileID: 0}
+  lobbySceneName: Entry
 --- !u!224 &1886146129
 RectTransform:
   m_ObjectHideFlags: 0
