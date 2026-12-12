@@ -44,18 +44,25 @@ namespace Gacha.UI
             database = db;
             var root = (RectTransform)transform;
 
+            // 배경: 크림 → 살구 그라데이션 (그림이 없으면 크림 단색)
             var bg = gameObject.AddComponent<Image>();
-            bg.color = GachaUi.Background;
+            bg.sprite = GachaUi.GradientSprite;
+            bg.color = GachaUi.GradientSprite != null ? Color.white : GachaUi.Background;
 
             // 중앙 배너 (그림이 생기면 bannerImage.sprite만 바꾸면 된다)
-            bannerImage = GachaUi.Box(root, "Banner", new Vector2(-120, 0), new Vector2(1240, 700),
-                new Color32(0xFF, 0xE1, 0xC7, 0xFF));
-            GachaUi.Label(bannerImage.transform, "BannerTitle", "펫 뽑기", 96, new Vector2(0, 90),
-                new Vector2(1100, 140), GachaUi.Ink);
-            GachaUi.Label(bannerImage.transform, "BannerSub", "숲의 친구 25종이 기다리고 있어요", 40, new Vector2(0, -10),
-                new Vector2(1100, 70), GachaUi.SubInk);
-            GachaUi.Label(bannerImage.transform, "Rates", "노멀 80% · 희귀 17% · 신화 3%", 32, new Vector2(0, -260),
+            GachaUi.Glow(root, "BannerGlow", new Vector2(-120, 20), new Vector2(1500, 900),
+                GachaUi.WithAlpha(GachaUi.Accent, 0.35f));
+            var bannerEdge = GachaUi.Box(root, "BannerEdge", new Vector2(-120, 0), new Vector2(1240, 700), GachaUi.PanelEdge);
+            GachaUi.AddShadow(bannerEdge, 10f);
+            bannerImage = GachaUi.Box(bannerEdge.transform, "Banner", Vector2.zero, new Vector2(1224, 684), GachaUi.Banner);
+            GachaUi.Label(bannerImage.transform, "BannerTitle", "펫 뽑기", 88, new Vector2(0, 230),
+                new Vector2(1100, 120), GachaUi.Ink);
+            GachaUi.Label(bannerImage.transform, "BannerSub", "숲의 친구 25종이 기다리고 있어요", 36, new Vector2(0, 150),
                 new Vector2(1100, 60), GachaUi.SubInk);
+            BuildBannerPets(bannerImage.transform, db);
+            var rates = GachaUi.Box(bannerImage.transform, "RatesPill", new Vector2(0, -270), new Vector2(560, 64), GachaUi.Panel);
+            GachaUi.Label(rates.transform, "Rates", "노멀 80% · 희귀 17% · 신화 3%", 28, Vector2.zero,
+                new Vector2(560, 64), GachaUi.SubInk);
 
             // 좌측 상단: 뒤로 가기
             backButton = GachaUi.Button(root, "BackButton", "<", 56, Vector2.zero, new Vector2(110, 110),
@@ -64,6 +71,7 @@ namespace Gacha.UI
 
             // 우측 상단: 티켓 보유량, 그 왼쪽에 상자(광고) 버튼
             var ticketPill = GachaUi.Box(root, "TicketPill", Vector2.zero, new Vector2(300, 90), GachaUi.Panel);
+            GachaUi.AddShadow(ticketPill);
             GachaUi.Anchor((RectTransform)ticketPill.transform, new Vector2(1, 1), new Vector2(-40, -50));
             GachaUi.Box(ticketPill.transform, "TicketIcon", new Vector2(-105, 0), new Vector2(60, 44), GachaUi.Accent);
             ticketText = GachaUi.Label(ticketPill.transform, "TicketText", "0", 40, new Vector2(30, 0),
@@ -83,7 +91,7 @@ namespace Gacha.UI
 
             // 토스트 ('준비 중' 안내)
             var toastBg = GachaUi.Box(root, "Toast", new Vector2(0, -420), new Vector2(760, 80),
-                new Color(0f, 0f, 0f, 0.7f));
+                GachaUi.WithAlpha(GachaUi.Ink, 0.85f));
             toastBg.raycastTarget = false;
             toastRoot = toastBg.gameObject;
             toastText = GachaUi.Label(toastBg.transform, "ToastText", "", 34, Vector2.zero, new Vector2(740, 80),
@@ -93,6 +101,28 @@ namespace Gacha.UI
             resultPopup = GachaResultPopup.Build(root);
             noticePopup = GachaNoticePopup.Build(root);
             toastRoot.transform.SetAsLastSibling();
+        }
+
+        /// <summary>배너 가운데에 그림이 있는 펫을 등급 높은 순으로 5마리까지 늘어놓는다 (뒤에 등급 빛).</summary>
+        private static void BuildBannerPets(Transform banner, GachaDatabase db)
+        {
+            if (db == null) return;
+            var picks = new System.Collections.Generic.List<GachaPetData>();
+            foreach (var grade in new[] { PetGrade.Mythic, PetGrade.Rare, PetGrade.Normal })
+                foreach (var p in db.PetsOf(grade))
+                    if (p.Icon != null && picks.Count < 5) picks.Add(p);
+
+            const float step = 210f;
+            for (int i = 0; i < picks.Count; i++)
+            {
+                var pos = new Vector2((i - (picks.Count - 1) * 0.5f) * step, -40);
+                GachaUi.Glow(banner, $"PetGlow{i + 1}", pos, new Vector2(300, 300),
+                    GachaUi.WithAlpha(GachaUi.GradeColor(picks[i].Grade), 0.8f));
+                var art = GachaUi.Box(banner, $"Pet{i + 1}", pos, new Vector2(200, 200), Color.white, false);
+                art.sprite = picks[i].Icon;
+                art.preserveAspect = true;
+                art.raycastTarget = false;
+            }
         }
 
         private void Awake()
