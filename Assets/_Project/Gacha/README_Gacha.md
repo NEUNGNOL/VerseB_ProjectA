@@ -5,6 +5,7 @@
 
 ## 처음 한 번 할 일 (Unity 메뉴)
 
+0. 펫 그림 20장(`pet_*.png`)을 `Assets/_Project/Gacha/Art/Pets/`에 넣습니다. (저장소가 PNG를 Git LFS로 관리해서 PR에는 그림을 넣지 못했습니다. 프로젝트 파일 `art/pets/cropped/`에 있습니다.) 그림이 없어도 동작하고, 카드에 등급 색 + 첫 글자가 나옵니다.
 1. **Tools > Gacha > 가챠 씬 만들기 (데이터 포함)**
    펫 25종 데이터(`Data/Pets`)와 `Data/GachaDatabase.asset`을 만들고, `Scenes/Gacha.unity`를 만들어 Build Settings에 추가합니다.
 2. **Tools > Gacha > 로비에 가챠 버튼 넣기**
