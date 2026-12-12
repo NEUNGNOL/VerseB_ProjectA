@@ -99,6 +99,7 @@ namespace Farm.UI
             cookScreen.RetryPressed += OnRetry;
             settlementScreen.NextDayPressed += OnNextDay;
             settlementScreen.LobbyPressed += OnLobby;
+            SetupPauseMenu();
 
             // 씬에 스케줄을 연결하지 않았으면 기본 스케줄(테스트 데이터 생성이 만드는 Resources 에셋)을 쓴다.
             if (daySchedule == null) daySchedule = Resources.Load<DayScheduleData>(DefaultSchedulePath);
@@ -169,6 +170,69 @@ namespace Farm.UI
             foreach (var r in result.NewlyKnown) Debug.Log($"[Restaurant] '{r.DisplayName}' 이름이 마을에 퍼졌어요! 내일부터 이름형 주문이 나와요.");
 
             yesterdayDishes = RumorBoard.FromRecords(records);
+        }
+
+        // ---------- 일시정지 ----------
+
+        private PauseMenuView pauseMenu;
+
+        /// <summary>상단 II 버튼 → 일시정지 메뉴 (계속하기 / 로비로 가기).</summary>
+        private void SetupPauseMenu()
+        {
+            if (header == null || header.PauseButton == null) return;
+            var canvas = header.GetComponentInParent<Canvas>();
+            if (canvas == null) return;
+            pauseMenu = PauseMenuView.Ensure(canvas.rootCanvas.transform);
+            pauseMenu.ResumePressed += pauseMenu.Close;
+            pauseMenu.LobbyPressed += OnPauseLobby;
+            header.PauseButton.onClick.AddListener(OnPausePressed);
+        }
+
+        private void OnPausePressed()
+        {
+            if (leaving || pauseMenu == null || pauseMenu.IsOpen) return;
+            string message;
+            switch (current)
+            {
+                case UiScreen.Prep:
+                    message = "배치한 펫은 저장되고 로비로 돌아가요.";
+                    break;
+                case UiScreen.Settlement:
+                    message = "오늘 정산을 저장하고 로비로 돌아가요.";
+                    break;
+                default:
+                    message = "로비로 가면 남은 손님은 받지 않고\n지금까지 판 요리로 오늘을 정산해요.";
+                    break;
+            }
+            pauseMenu.Open(message);
+        }
+
+        /// <summary>
+        /// 일시정지 메뉴의 [로비로 가기].
+        /// 영업 준비: 배치만 저장하고 로비로 (날짜는 그대로).
+        /// 영업 중: 남은 손님을 받지 않고 지금까지 판 요리로 정산한 뒤, 정산 화면의 [로비로]와 똑같이 저장하고 로비로.
+        /// </summary>
+        private void OnPauseLobby()
+        {
+            if (leaving) return;
+            pauseMenu.SetInteractable(false);
+
+            if (current == UiScreen.Prep)
+            {
+                leaving = true;
+                if (saveSystem == null) { settlementScreen.GoToLobby(); return; }
+                saveSystem.Save(CaptureSave(), _ => settlementScreen.GoToLobby());
+                return;
+            }
+
+            if (current != UiScreen.Settlement && session != null)
+            {
+                if (serveRoutine != null) StopCoroutine(serveRoutine);
+                serveRoutine = null;
+                session.EndDay(); // DayEnded → pendingSummary
+                ReturnTraysToWarehouse();
+            }
+            OnLobby();
         }
 
         private void ApplyTestStartDay()
