@@ -1,0 +1,168 @@
+using System.Collections.Generic;
+using Gacha.Core;
+using Gacha.Integration;
+using NUnit.Framework;
+using ProjectA.Data.Save;
+using ProjectA.Save;
+
+namespace Gacha.Tests
+{
+    /// <summary>게임 세이브 연동: 진짜 SaveService + 문자열만 들고 있는 가짜 세이브 파일.</summary>
+    public class SaveServiceGachaStoreTests
+    {
+        private class FakeSaveStore : ISaveStore
+        {
+            public string raw;
+            public bool failWrite;
+
+            public bool HasData() => raw != null;
+
+            public bool TryRead(out string r, out string error)
+            {
+                r = raw;
+                error = null;
+                return raw != null;
+            }
+
+            public bool TryWrite(string r, out string error)
+            {
+                error = failWrite ? "쓰기 실패 (테스트)" : null;
+                if (!failWrite) raw = r;
+                return !failWrite;
+            }
+
+            public bool TryBackup(string r, out string error)
+            {
+                error = null;
+                return true;
+            }
+
+            public void Delete() => raw = null;
+        }
+
+        /// <summary>티켓 tickets장, 펫 칸 slots칸, 펫 없음(시작 펫 제거)인 세이브를 파일에 쓰고 불러온다.</summary>
+        private static SaveService LoadedSave(FakeSaveStore file, int tickets, int slots)
+        {
+            var data = SaveData.CreateNew();
+            data.pets.Clear();
+            data.player.slots.petSlots = slots;
+            if (tickets > 0) data.inventory.items.Add(new ItemStack { itemId = GachaIds.TicketItemId, count = tickets });
+            data.inventory.items.Add(new ItemStack { itemId = "seed_potato", count = 4 });
+            file.raw = SaveSerializer.Serialize(data);
+            var save = new SaveService(file);
+            Assert.AreEqual(SaveLoadStatus.Loaded, save.Load());
+            return save;
+        }
+
+        [Test]
+        public void 커밋하면_티켓이_빠지고_펫이_파일에_남는다()
+        {
+            var file = new FakeSaveStore();
+            var store = new SaveServiceGachaStore(LoadedSave(file, 12, 20));
+            Assert.AreEqual(12, store.TicketCount);
+            Assert.AreEqual(20, store.FreePetSlots);
+
+            Assert.IsTrue(store.TryCommit(10, new List<string> { "pet_a", "pet_b", "pet_a" }));
+            Assert.AreEqual(2, store.TicketCount);
+            Assert.AreEqual(17, store.FreePetSlots);
+
+            var reloaded = new SaveService(file);
+            reloaded.Load();
+            Assert.AreEqual(2, reloaded.GetItemCount(GachaIds.TicketItemId));
+            Assert.AreEqual(4, reloaded.GetItemCount("seed_potato")); // 다른 아이템은 그대로
+            Assert.AreEqual(3, reloaded.Data.pets.Count);
+            Assert.AreEqual("pet_a", reloaded.Data.pets[0].petId);
+            Assert.AreEqual(1, reloaded.Data.pets[0].level);
+            Assert.AreEqual("", reloaded.Data.pets[0].assignment);
+        }
+
+        [Test]
+        public void 같은_펫_여러마리는_instanceId가_다르다()
+        {
+            var save = LoadedSave(new FakeSaveStore(), 2, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryCommit(2, new List<string> { "pet_a", "pet_a" }));
+            Assert.AreNotEqual(save.Data.pets[0].instanceId, save.Data.pets[1].instanceId);
+            Assert.IsFalse(string.IsNullOrEmpty(save.Data.pets[0].instanceId));
+        }
+
+        [Test]
+        public void 티켓을_다_쓰면_인벤토리_칸이_지워진다()
+        {
+            var save = LoadedSave(new FakeSaveStore(), 1, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryCommit(1, new List<string> { "pet_a" }));
+            Assert.IsNull(save.Data.inventory.items.Find(s => s.itemId == GachaIds.TicketItemId));
+        }
+
+        [Test]
+        public void 쓰기에_실패하면_티켓과_펫을_되돌린다()
+        {
+            var file = new FakeSaveStore();
+            var save = LoadedSave(file, 1, 9);
+            var store = new SaveServiceGachaStore(save);
+            file.failWrite = true;
+
+            Assert.IsFalse(store.TryCommit(1, new List<string> { "pet_a" }));
+            Assert.AreEqual(1, store.TicketCount); // 0이 돼서 지워졌던 칸도 돌아온다
+            Assert.AreEqual(0, save.Data.pets.Count);
+            Assert.AreEqual(9, store.FreePetSlots);
+        }
+
+        [Test]
+        public void 티켓이나_칸이_모자라면_아무것도_안_바꾼다()
+        {
+            var save = LoadedSave(new FakeSaveStore(), 3, 2);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsFalse(store.TryCommit(10, new List<string> { "pet_a" }));
+            Assert.IsFalse(store.TryCommit(3, new List<string> { "pet_a", "pet_b", "pet_c" }));
+            Assert.AreEqual(3, store.TicketCount);
+            Assert.AreEqual(0, save.Data.pets.Count);
+        }
+
+        [Test]
+        public void 티켓_지급과_실패시_되돌림()
+        {
+            var file = new FakeSaveStore();
+            var save = LoadedSave(file, 0, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryAddTickets(3));
+            Assert.AreEqual(3, store.TicketCount);
+
+            file.failWrite = true;
+            Assert.IsFalse(store.TryAddTickets(3));
+            Assert.AreEqual(3, store.TicketCount);
+        }
+
+        [Test]
+        public void 손상된_세이브는_쓸_수_없다()
+        {
+            var file = new FakeSaveStore { raw = "{깨진 데이터" };
+            var save = new SaveService(file);
+            Assert.AreEqual(SaveLoadStatus.Corrupted, save.Load());
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsFalse(store.IsAvailable);
+            Assert.AreEqual(0, store.TicketCount);
+            Assert.IsFalse(store.TryCommit(0, new List<string>()));
+        }
+
+        [Test]
+        public void 새_게임에는_시작_펫_3마리가_있다()
+        {
+            var data = SaveData.CreateNew();
+            Assert.AreEqual(3, data.pets.Count);
+            CollectionAssert.AreEqual(SaveData.StarterPetIds, data.pets.ConvertAll(p => p.petId));
+        }
+
+        [Test]
+        public void 시작_펫_넣기는_펫이_없을_때만()
+        {
+            var save = LoadedSave(new FakeSaveStore(), 0, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryGrantStarterPets());
+            Assert.AreEqual(3, save.Data.pets.Count);
+            Assert.IsFalse(store.TryGrantStarterPets());
+            Assert.AreEqual(3, save.Data.pets.Count);
+        }
+    }
+}
