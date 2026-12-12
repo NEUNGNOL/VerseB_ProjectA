@@ -43,6 +43,8 @@ namespace ProjectA.UI
         [SerializeField] private string farmSceneName = "Farm";
         [Tooltip("레스토랑 버튼으로 여는 씬 이름 (Build Settings에 등록되어 있어야 함)")]
         [SerializeField] private string restaurantSceneName = "RestaurantMain";
+        [Tooltip("가챠 버튼으로 여는 씬 이름 (Build Settings에 등록되어 있어야 함)")]
+        [SerializeField] private string gachaSceneName = "Gacha";
 
         public override ScreenId Id => ScreenId.Lobby;
 
@@ -102,5 +104,6 @@ namespace ProjectA.UI
         public void OnClickSeedShop() => Ctx.Router.Show(ScreenId.SeedShop);
         public void OnClickFarm() => SceneManager.LoadScene(farmSceneName);
         public void OnClickRestaurant() => SceneManager.LoadScene(restaurantSceneName);
+        public void OnClickGacha() => SceneManager.LoadScene(gachaSceneName);
     }
 }
