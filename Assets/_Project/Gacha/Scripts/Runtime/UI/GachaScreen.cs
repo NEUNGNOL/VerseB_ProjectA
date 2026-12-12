@@ -11,7 +11,7 @@ namespace Gacha.UI
     /// <summary>
     /// 가챠 메인 화면 (노션 '시스템 디자인 - 가챠' 2. UI 레퍼런스):
     /// 좌상단 뒤로 가기, 우상단 상자(광고) 버튼 + 티켓 보유량, 중앙 배너, 우하단 1회 · 10회 뽑기.
-    /// 티켓 아래 '내 펫' 버튼은 펫 관리 칸을 보여 주고 숲으로 돌려보내기를 한다 (펫 관리 화면이 생기기 전 임시 입구).
+    /// 티켓 아래 '내 펫' 버튼과 카드의 상세보기는 펫 관리 씬(PetManage)으로 간다.
     /// </summary>
     public class GachaScreen : MonoBehaviour
     {
@@ -32,7 +32,6 @@ namespace Gacha.UI
         [SerializeField] private Button multiButton;
         [SerializeField] private GachaResultPopup resultPopup;
         [SerializeField] private GachaNoticePopup noticePopup;
-        [SerializeField] private PetReleasePopup petPopup;
         [SerializeField] private GameObject toastRoot;
         [SerializeField] private TMP_Text toastText;
 
@@ -107,7 +106,6 @@ namespace Gacha.UI
             toastRoot.SetActive(false);
 
             resultPopup = GachaResultPopup.Build(root);
-            petPopup = PetReleasePopup.Build(root);
             noticePopup = GachaNoticePopup.Build(root);
             toastRoot.transform.SetAsLastSibling();
         }
@@ -166,7 +164,7 @@ namespace Gacha.UI
 
         private void OnClickDraw(int count)
         {
-            if (busy || service == null || resultPopup.IsOpen || noticePopup.IsOpen || PetPopupOpen) return;
+            if (busy || service == null || resultPopup.IsOpen || noticePopup.IsOpen) return;
 
             switch (service.Check(count))
             {
@@ -182,7 +180,7 @@ namespace Gacha.UI
                     noticePopup.Show("펫 관리 칸이 부족해요",
                         $"{count}회 뽑기에는 빈 칸 {count}칸이 필요해요.\n지금 빈 칸 {store.FreePetSlots}칸\n" +
                         "필요 없는 펫을 숲으로 돌려보내면 칸이 비어요.",
-                        "펫 돌려보내기", () =>
+                        "펫 관리로", () =>
                         {
                             noticePopup.Close();
                             OnClickMyPets();
@@ -214,26 +212,22 @@ namespace Gacha.UI
             });
         }
 
-        // 펫 관리 화면이 아직 없다 (노션 펫 관리 문서). 생기면 여기서 이동한다.
-        private void OnClickDetail(GachaPetData pet) => ShowToast("펫 관리는 준비 중이에요");
+        // 상세보기: 펫 관리 화면에서 방금 얻은 그 펫을 골라 둔다 (노션 가챠 1. 시스템 플로우)
+        private void OnClickDetail(GachaPetData pet)
+        {
+            if (pet == null) return;
+            PetScreenRoute.Open(SceneManager.GetActiveScene().name, pet.Id);
+        }
 
         // 광고 SDK 연결 전. 연결하면 시청 완료 콜백에서 store.TryAddTickets(database.AdTicketReward)를 부른다
         // (하루 database.AdDailyLimit번까지).
         private void OnClickAd() => ShowToast("광고 보기는 준비 중이에요");
 
-        private bool PetPopupOpen => petPopup != null && petPopup.IsOpen;
-
-        // 내 펫: 칸 목록 + 숲으로 돌려보내기
+        // 내 펫: 펫 관리 화면 (칸 목록 · 레벨업 · 숲으로 돌려보내기)
         private void OnClickMyPets()
         {
-            if (busy || store == null || petPopup == null || resultPopup.IsOpen) return;
-            petPopup.Open(store, database, noticePopup,
-                petName =>
-                {
-                    RefreshTickets();
-                    ShowToast($"{petName}{PetText.Josa(petName, "이", "가")} 숲으로 돌아갔어요");
-                },
-                RefreshTickets);
+            if (busy || resultPopup.IsOpen) return;
+            PetScreenRoute.Open(SceneManager.GetActiveScene().name);
         }
 
         private void OnClickBack()
