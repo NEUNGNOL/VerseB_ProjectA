@@ -70,6 +70,8 @@ namespace ProjectA.Data.Save
             residents ??= new List<ResidentState>();
             if (currentDay < 1) currentDay = 1;
             if (player.masteryLevel < 1) player.masteryLevel = 1;
+            // 처음 열려 있는 펫 칸은 9칸 (노션 '시스템 디자인 - 펫 관리'). 8칸이던 예전 세이브도 9칸으로 맞춘다.
+            if (player.slots.petSlots < PlayerSlots.DefaultPetSlots) player.slots.petSlots = PlayerSlots.DefaultPetSlots;
         }
     }
 
@@ -92,7 +94,10 @@ namespace ProjectA.Data.Save
     public class PlayerSlots
     {
         public int farmPlotSlots = 4;
-        public int petSlots = 8;
+        /// <summary>처음 열려 있는 펫 관리 칸 수 (노션 '시스템 디자인 - 펫 관리': 9개 세트 한 페이지).</summary>
+        public const int DefaultPetSlots = 9;
+
+        public int petSlots = DefaultPetSlots;
         public int kitchenStationSlots = 2;
         public int recipeSlots = 12;
         public int inventorySlots = 30;
