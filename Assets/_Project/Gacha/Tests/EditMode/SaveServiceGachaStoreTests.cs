@@ -225,6 +225,50 @@ namespace Gacha.Tests
         }
 
         [Test]
+        public void 레벨과_경험치가_파일에_남고_실패하면_되돌린다()
+        {
+            var file = new FakeSaveStore();
+            var save = LoadedSave(file, 1, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryCommit(1, new List<string> { "pet_a" }));
+            string id = store.OwnedPets[0].InstanceId;
+
+            Assert.IsTrue(store.TrySetGrowth(id, 3, 45));
+            var reloaded = new SaveService(file);
+            reloaded.Load();
+            Assert.AreEqual(3, reloaded.Data.pets[0].level);
+            Assert.AreEqual(45, reloaded.Data.pets[0].exp);
+
+            file.failWrite = true;
+            Assert.IsFalse(store.TrySetGrowth(id, 4, 0));
+            Assert.AreEqual(3, store.OwnedPets[0].Level);
+            Assert.AreEqual(45, store.OwnedPets[0].Exp);
+        }
+
+        [Test]
+        public void 칸_해금은_골드를_쓰고_실패하면_되돌린다()
+        {
+            var file = new FakeSaveStore();
+            var save = LoadedSave(file, 0, 9);
+            save.Data.player.gold = 2500;
+            var store = new SaveServiceGachaStore(save);
+
+            Assert.IsTrue(store.TryUnlockSlot(1000));
+            Assert.AreEqual(10, store.PetSlots);
+            Assert.AreEqual(1500, store.Gold);
+
+            file.failWrite = true;
+            Assert.IsFalse(store.TryUnlockSlot(1000));
+            Assert.AreEqual(10, store.PetSlots);
+            Assert.AreEqual(1500, store.Gold);
+
+            file.failWrite = false;
+            save.Data.player.gold = 500;
+            Assert.IsFalse(store.TryUnlockSlot(1000));
+            Assert.AreEqual(10, store.PetSlots);
+        }
+
+        [Test]
         public void 시작_펫_넣기는_펫이_없을_때만()
         {
             var save = LoadedSave(new FakeSaveStore(), 0, 9);

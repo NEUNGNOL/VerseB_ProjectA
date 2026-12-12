@@ -15,13 +15,14 @@ namespace Gacha.Integration
     /// - 보유 펫: SaveData.pets (PetState 1개 = 펫 1마리, instanceId로 같은 펫 여러 마리 구분)
     /// - 펫 관리 칸 수: SaveData.player.slots.petSlots
     /// - 숲으로 돌려보내기: SaveData.pets 에서 1마리 제거 (IPetRoster)
+    /// - 펫 관리: PetState.level · exp, SaveData.player.gold(코인), 칸 해금 (IPetManageStore)
     ///
     /// SaveService에는 아이템 빼기·펫 추가 함수가 없어서 여기서 직접 바꾼다:
     /// 값 변경 → SaveService.Save() → 실패하면 바꾸기 전으로 되돌림 (레스토랑 SaveServiceInventoryStore와 같은 방식).
     /// 알려진 한계: SaveService의 변경 알림(Notify)이 private이라 부를 수 없다.
     /// 가챠는 별도 씬이라 로비는 돌아올 때 새로 읽으므로 문제없다.
     /// </summary>
-    public class SaveServiceGachaStore : IGachaStore, IPetRoster
+    public class SaveServiceGachaStore : IGachaStore, IPetManageStore
     {
         private readonly SaveService save;
         private readonly Func<string> newInstanceId;
@@ -121,7 +122,7 @@ namespace Gacha.Integration
                 var list = new List<OwnedPet>();
                 if (!IsAvailable || save.Data.pets == null) return list;
                 foreach (var p in save.Data.pets)
-                    if (p != null) list.Add(new OwnedPet(p.instanceId, p.petId, p.level, p.assignment));
+                    if (p != null) list.Add(new OwnedPet(p.instanceId, p.petId, p.level, p.assignment, p.exp));
                 return list;
             }
         }
@@ -140,6 +141,59 @@ namespace Gacha.Integration
 
             pets.Insert(Math.Min(index, pets.Count), removed);
             return false;
+        }
+
+        public int Gold => IsAvailable && save.Data.player != null ? save.Data.player.gold : 0;
+
+        public bool TrySetGrowth(string instanceId, int level, int exp)
+        {
+            if (!IsAvailable || string.IsNullOrEmpty(instanceId) || save.Data.pets == null) return false;
+            var pet = save.Data.pets.Find(p => p != null && p.instanceId == instanceId);
+            if (pet == null) return false;
+
+            int levelBefore = pet.level, expBefore = pet.exp;
+            pet.level = Math.Max(1, level);
+            pet.exp = Math.Max(0, exp);
+            if (save.Save()) return true;
+
+            pet.level = levelBefore;
+            pet.exp = expBefore;
+            return false;
+        }
+
+        public bool TryUnlockSlot(int cost)
+        {
+            if (!IsAvailable || cost < 0) return false;
+            var data = save.Data;
+            if (data.player == null || data.player.slots == null || data.player.gold < cost) return false;
+
+            data.player.gold -= cost;
+            data.player.slots.petSlots += 1;
+            if (save.Save()) return true;
+
+            data.player.gold += cost;
+            data.player.slots.petSlots -= 1;
+            return false;
+        }
+
+        /// <summary>개발용: 모든 펫에 경험치를 더한다 (에디터 메뉴). 최대 레벨 펫은 건너뛴다.</summary>
+        public bool TryAddExpToAll(int amount)
+        {
+            if (!IsAvailable || amount <= 0 || save.Data.pets == null) return false;
+            var before = new List<int>();
+            foreach (var p in save.Data.pets) before.Add(p != null ? p.exp : 0);
+            foreach (var p in save.Data.pets)
+                if (p != null && p.level < PetLevelTable.MaxLevel) p.exp += amount;
+            if (save.Save()) return true;
+            for (int i = 0; i < save.Data.pets.Count; i++)
+                if (save.Data.pets[i] != null) save.Data.pets[i].exp = before[i];
+            return false;
+        }
+
+        /// <summary>개발용: 골드를 더한다 (에디터 메뉴).</summary>
+        public bool TryAddGold(int amount)
+        {
+            return IsAvailable && amount > 0 && save.AddGold(amount);
         }
 
         /// <summary>개발용: 보유 펫을 모두 지운다 (에디터 메뉴 "펫 비우기").</summary>
