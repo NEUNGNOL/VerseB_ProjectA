@@ -82,5 +82,14 @@ namespace Gacha.Core
                 default: return "-";
             }
         }
+
+        /// <summary>받침이 있으면 withBatchim(을·은·이), 없으면 without(를·는·가). 예: Josa("몽실", "을", "를") = "을".</summary>
+        public static string Josa(string word, string withBatchim, string without)
+        {
+            if (string.IsNullOrEmpty(word)) return without;
+            char last = word[word.Length - 1];
+            if (last < 0xAC00 || last > 0xD7A3) return without;
+            return (last - 0xAC00) % 28 != 0 ? withBatchim : without;
+        }
     }
 }

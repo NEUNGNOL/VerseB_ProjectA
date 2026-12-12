@@ -177,6 +177,54 @@ namespace Gacha.Tests
         }
 
         [Test]
+        public void 펫을_돌려보내면_파일에서도_빠지고_칸이_빈다()
+        {
+            var file = new FakeSaveStore();
+            var save = LoadedSave(file, 2, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryCommit(2, new List<string> { "pet_a", "pet_b" }));
+            string first = store.OwnedPets[0].InstanceId;
+            Assert.AreEqual(7, store.FreePetSlots);
+
+            Assert.IsTrue(store.TryRemovePet(first));
+            Assert.AreEqual(8, store.FreePetSlots);
+            Assert.AreEqual("pet_b", store.OwnedPets[0].PetId);
+
+            var reloaded = new SaveService(file);
+            reloaded.Load();
+            Assert.AreEqual(1, reloaded.Data.pets.Count);
+            Assert.AreEqual("pet_b", reloaded.Data.pets[0].petId);
+        }
+
+        [Test]
+        public void 돌려보내기_저장에_실패하면_같은_자리로_되돌린다()
+        {
+            var file = new FakeSaveStore();
+            var save = LoadedSave(file, 3, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryCommit(3, new List<string> { "pet_a", "pet_b", "pet_c" }));
+            string middle = store.OwnedPets[1].InstanceId;
+
+            file.failWrite = true;
+            Assert.IsFalse(store.TryRemovePet(middle));
+            Assert.AreEqual(3, save.Data.pets.Count);
+            Assert.AreEqual(middle, save.Data.pets[1].instanceId);
+            Assert.IsFalse(store.TryRemovePet("없는_id"));
+        }
+
+        [Test]
+        public void 보유_펫은_배치_정보와_함께_읽힌다()
+        {
+            var save = LoadedSave(new FakeSaveStore(), 1, 9);
+            var store = new SaveServiceGachaStore(save);
+            Assert.IsTrue(store.TryCommit(1, new List<string> { "pet_a" }));
+            save.Data.pets[0].assignment = "kitchen";
+            Assert.AreEqual(9, store.PetSlots);
+            Assert.IsTrue(store.OwnedPets[0].IsWorking);
+            Assert.AreEqual(ReleaseFail.Working, new PetReleaseService(store).Release(store.OwnedPets[0].InstanceId));
+        }
+
+        [Test]
         public void 시작_펫_넣기는_펫이_없을_때만()
         {
             var save = LoadedSave(new FakeSaveStore(), 0, 9);
