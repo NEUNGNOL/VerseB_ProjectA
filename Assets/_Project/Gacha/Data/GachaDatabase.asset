@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3173b40ad46a8d49abde7b4b13028d6, type: 3}
+  m_Name: GachaDatabase
+  m_EditorClassIdentifier: 
+  pets:
+  - {fileID: 11400000, guid: e00ba03c6a2cb604c89f97f2d8dfb83d, type: 2}
+  - {fileID: 11400000, guid: 05bbb095ca5fdb649b494c86c95887de, type: 2}
+  - {fileID: 11400000, guid: 90dc1a4495451be41be31ddb4094dfcd, type: 2}
+  - {fileID: 11400000, guid: deee598f6ef40ed48adec2ac0f74389f, type: 2}
+  - {fileID: 11400000, guid: 3a0ef3d324c081840b55ad1433e36164, type: 2}
+  - {fileID: 11400000, guid: 99d040759d22eaf4abe985da11bb1ea8, type: 2}
+  - {fileID: 11400000, guid: 99278576834bfcf4d967bf658e1aa1f7, type: 2}
+  - {fileID: 11400000, guid: 50b13a1e83db3b74bb6378d29d11053d, type: 2}
+  - {fileID: 11400000, guid: 5d8e75d29a6787a4c87bb2f24d422204, type: 2}
+  - {fileID: 11400000, guid: 7e58ec8baffa03b45a4fd425d018563d, type: 2}
+  - {fileID: 11400000, guid: bad17776b055b194bbf19629398f30f5, type: 2}
+  - {fileID: 11400000, guid: c63ced0f9d0f3124fbbb29276d5dec0f, type: 2}
+  - {fileID: 11400000, guid: 3e8d04a41dac12f4e884aaa2ed9fd7a5, type: 2}
+  - {fileID: 11400000, guid: 5c5c5ab465f937741bc45bc6858d8d1d, type: 2}
+  - {fileID: 11400000, guid: 8727f7b4c58fe654aa707315b000a367, type: 2}
+  - {fileID: 11400000, guid: 6ed50a867e41950418e897698c7ad0d4, type: 2}
+  - {fileID: 11400000, guid: d0de8777407936740bddbea7ae051907, type: 2}
+  - {fileID: 11400000, guid: 42e42fe513a09a14ea0ba87ce222ad6f, type: 2}
+  - {fileID: 11400000, guid: aa38a10724431814d90c68943fc60498, type: 2}
+  - {fileID: 11400000, guid: 09239393fe5a16149a0ffa72c8e1fab1, type: 2}
+  - {fileID: 11400000, guid: 4201f674a5fae6b4ea7472a017d7b2f4, type: 2}
+  - {fileID: 11400000, guid: 1b826e76d3a9f8241a7fad36003d15f2, type: 2}
+  - {fileID: 11400000, guid: a637bfdab6b974149a1be1876a3e3597, type: 2}
+  - {fileID: 11400000, guid: 2298727f8e047434f8980220076f0f75, type: 2}
+  - {fileID: 11400000, guid: 97a1dc25feac8734db87902ac73efc8b, type: 2}
+  normalRate: 8000
+  rareRate: 1700
+  mythicRate: 300
+  normalAccuracy: 60
+  rareAccuracy: 70
+  mythicAccuracy: 85
+  adTicketReward: 3
+  adDailyLimit: 10
