@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Farm.unity
     guid: 8eec0b317995b8d4dbfbc2c30cfc3325
+  - enabled: 1
+    path: Assets/_Project/Scenes/Gacha.unity
+    guid: 96c121834a4d1174d961c7be058ec678
   m_configObjects: {}
