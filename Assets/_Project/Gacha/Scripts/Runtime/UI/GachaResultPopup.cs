@@ -31,14 +31,20 @@ namespace Gacha.UI
             var dim = root.gameObject.AddComponent<Image>();
             dim.color = GachaUi.Dim; // 뒤를 막는다. 바깥을 눌러도 닫히지 않게 해서 결과를 실수로 놓치지 않도록.
 
-            var panelImg = GachaUi.Box(root, "Panel", Vector2.zero, new Vector2(1400, 860), GachaUi.Background);
-            popup.panel = (RectTransform)panelImg.transform;
-            GachaUi.Label(panelImg.transform, "Title", "— 획득 —", 52, new Vector2(0, 370), new Vector2(600, 80),
-                GachaUi.Ink);
-            popup.closeButton = GachaUi.Button(panelImg.transform, "CloseButton", "X", 40, new Vector2(640, 370),
-                new Vector2(80, 80), GachaUi.Panel, GachaUi.Ink);
+            // 연한 살구 테두리 + 크림 판
+            var edge = GachaUi.Box(root, "PanelEdge", Vector2.zero, new Vector2(1400, 860), GachaUi.PanelEdge);
+            GachaUi.AddShadow(edge, 10f);
+            var panelImg = GachaUi.Box(edge.transform, "Panel", Vector2.zero, new Vector2(1384, 844), GachaUi.Background);
+            popup.panel = (RectTransform)edge.transform;
 
-            var cardArea = GachaUi.Rect(panelImg.transform, "Cards", new Vector2(0, -40), new Vector2(1300, 720));
+            // 제목 리본
+            var ribbon = GachaUi.Box(panelImg.transform, "TitleRibbon", new Vector2(0, 372), new Vector2(300, 84), GachaUi.Accent);
+            GachaUi.AddShadow(ribbon);
+            GachaUi.Label(ribbon.transform, "Title", "획득", 46, Vector2.zero, new Vector2(300, 84), Color.white);
+            popup.closeButton = GachaUi.Button(panelImg.transform, "CloseButton", "X", 38, new Vector2(624, 356),
+                new Vector2(84, 84), GachaUi.Panel, GachaUi.Ink);
+
+            var cardArea = GachaUi.Rect(panelImg.transform, "Cards", new Vector2(0, -30), new Vector2(1300, 720));
             for (int i = 0; i < GachaService.MultiCount; i++)
             {
                 var card = PetCardView.Build(cardArea, $"PetCard{i + 1}");

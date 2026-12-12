@@ -26,7 +26,9 @@ namespace Gacha.UI
             var dim = root.gameObject.AddComponent<Image>();
             dim.color = GachaUi.Dim;
 
-            var panel = GachaUi.Box(root, "Panel", Vector2.zero, new Vector2(760, 440), GachaUi.Panel);
+            var edge = GachaUi.Box(root, "PanelEdge", Vector2.zero, new Vector2(760, 440), GachaUi.PanelEdge);
+            GachaUi.AddShadow(edge, 10f);
+            var panel = GachaUi.Box(edge.transform, "Panel", Vector2.zero, new Vector2(744, 424), GachaUi.Background);
             popup.titleText = GachaUi.Label(panel.transform, "Title", "안내", 44, new Vector2(0, 150),
                 new Vector2(680, 70), GachaUi.Ink);
             popup.messageText = GachaUi.Label(panel.transform, "Message", "", 32, new Vector2(0, 30),
@@ -35,7 +37,6 @@ namespace Gacha.UI
                 new Vector2(240, 80), GachaUi.Accent, Color.white);
             popup.extraButton = GachaUi.Button(panel.transform, "ExtraButton", "광고 보기", 32, new Vector2(140, -150),
                 new Vector2(240, 80), GachaUi.Panel, GachaUi.AccentDark);
-            popup.extraButton.gameObject.AddComponent<Outline>().effectColor = GachaUi.Accent;
 
             root.gameObject.SetActive(false);
             return popup;
