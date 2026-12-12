@@ -21,4 +21,4 @@ MonoBehaviour:
   goodAt: 03000000
   likes: 10
   dislikes: 5
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: bce24c23660836644a4d6a93cb529e8f, type: 3}
