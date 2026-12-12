@@ -1807,6 +1807,7 @@ MonoBehaviour:
   farmSceneName: Farm
   restaurantSceneName: RestaurantMain
   gachaSceneName: Gacha
+  petManageSceneName: PetManage
 --- !u!1 &4884610754392797236
 GameObject:
   m_ObjectHideFlags: 0
@@ -5587,48 +5588,26 @@ PrefabInstance:
     - target: {fileID: 8176661400284576180, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 8143887903367789935}
+      objectReference: {fileID: 1798346463201683991}
     - target: {fileID: 8176661400284576180, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8176661400284576180, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Notify
+      value: OnClickPetManage
       objectReference: {fileID: 0}
     - target: {fileID: 8176661400284576180, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ProjectA.UI.ComingSoonButton, Assembly-CSharp
+      value: ProjectA.UI.LobbyScreen, ProjectA
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3570103912766443810, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8143887903367789935}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
 --- !u!224 &3413159888341419137 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5803764877942510155, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
   m_PrefabInstance: {fileID: 9211804889310893770}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &5646785138986059752 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3570103912766443810, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
-  m_PrefabInstance: {fileID: 9211804889310893770}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8143887903367789935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5646785138986059752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dc9aaf97e8ff0e4d8f3b913e82984b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  featureName: "\uD3AB \uAD00\uB9AC"
-  toast: {fileID: 0}
