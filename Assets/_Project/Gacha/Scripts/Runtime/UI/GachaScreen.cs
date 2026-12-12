@@ -11,6 +11,7 @@ namespace Gacha.UI
     /// <summary>
     /// 가챠 메인 화면 (노션 '시스템 디자인 - 가챠' 2. UI 레퍼런스):
     /// 좌상단 뒤로 가기, 우상단 상자(광고) 버튼 + 티켓 보유량, 중앙 배너, 우하단 1회 · 10회 뽑기.
+    /// 티켓 아래 '내 펫' 버튼은 펫 관리 칸을 보여 주고 숲으로 돌려보내기를 한다 (펫 관리 화면이 생기기 전 임시 입구).
     /// </summary>
     public class GachaScreen : MonoBehaviour
     {
@@ -25,11 +26,13 @@ namespace Gacha.UI
         [SerializeField] private Button backButton;
         [SerializeField] private Button adButton;
         [SerializeField] private TMP_Text ticketText;
+        [SerializeField] private Button myPetsButton;
         [SerializeField] private Image bannerImage;
         [SerializeField] private Button singleButton;
         [SerializeField] private Button multiButton;
         [SerializeField] private GachaResultPopup resultPopup;
         [SerializeField] private GachaNoticePopup noticePopup;
+        [SerializeField] private PetReleasePopup petPopup;
         [SerializeField] private GameObject toastRoot;
         [SerializeField] private TMP_Text toastText;
 
@@ -77,6 +80,11 @@ namespace Gacha.UI
             ticketText = GachaUi.Label(ticketPill.transform, "TicketText", "0", 40, new Vector2(30, 0),
                 new Vector2(200, 80), GachaUi.Ink, TextAlignmentOptions.Right);
 
+            // 티켓 아래: 내 펫 (칸 수 표시 + 숲으로 돌려보내기)
+            myPetsButton = GachaUi.Button(root, "MyPetsButton", "내 펫 0 / 0", 32, Vector2.zero, new Vector2(300, 80),
+                GachaUi.Panel, GachaUi.Ink);
+            GachaUi.Anchor((RectTransform)myPetsButton.transform, new Vector2(1, 1), new Vector2(-40, -165));
+
             adButton = GachaUi.Button(root, "AdButton", "광고", 30, Vector2.zero, new Vector2(110, 90),
                 GachaUi.Panel, GachaUi.AccentDark);
             GachaUi.Anchor((RectTransform)adButton.transform, new Vector2(1, 1), new Vector2(-370, -50));
@@ -99,6 +107,7 @@ namespace Gacha.UI
             toastRoot.SetActive(false);
 
             resultPopup = GachaResultPopup.Build(root);
+            petPopup = PetReleasePopup.Build(root);
             noticePopup = GachaNoticePopup.Build(root);
             toastRoot.transform.SetAsLastSibling();
         }
@@ -129,6 +138,7 @@ namespace Gacha.UI
         {
             GachaUi.OnClick(backButton, OnClickBack);
             GachaUi.OnClick(adButton, OnClickAd);
+            GachaUi.OnClick(myPetsButton, OnClickMyPets);
             GachaUi.OnClick(singleButton, () => OnClickDraw(GachaService.SingleCount));
             GachaUi.OnClick(multiButton, () => OnClickDraw(GachaService.MultiCount));
         }
@@ -156,7 +166,7 @@ namespace Gacha.UI
 
         private void OnClickDraw(int count)
         {
-            if (busy || service == null || resultPopup.IsOpen || noticePopup.IsOpen) return;
+            if (busy || service == null || resultPopup.IsOpen || noticePopup.IsOpen || PetPopupOpen) return;
 
             switch (service.Check(count))
             {
@@ -170,7 +180,13 @@ namespace Gacha.UI
                     return;
                 case DrawFail.NotEnoughSlots:
                     noticePopup.Show("펫 관리 칸이 부족해요",
-                        $"{count}회 뽑기에는 빈 칸 {count}칸이 필요해요.\n지금 빈 칸 {store.FreePetSlots}칸");
+                        $"{count}회 뽑기에는 빈 칸 {count}칸이 필요해요.\n지금 빈 칸 {store.FreePetSlots}칸\n" +
+                        "필요 없는 펫을 숲으로 돌려보내면 칸이 비어요.",
+                        "펫 돌려보내기", () =>
+                        {
+                            noticePopup.Close();
+                            OnClickMyPets();
+                        });
                     return;
                 default:
                     noticePopup.Show("안내", "지금은 뽑을 수 없어요.");
@@ -205,6 +221,21 @@ namespace Gacha.UI
         // (하루 database.AdDailyLimit번까지).
         private void OnClickAd() => ShowToast("광고 보기는 준비 중이에요");
 
+        private bool PetPopupOpen => petPopup != null && petPopup.IsOpen;
+
+        // 내 펫: 칸 목록 + 숲으로 돌려보내기
+        private void OnClickMyPets()
+        {
+            if (busy || store == null || petPopup == null || resultPopup.IsOpen) return;
+            petPopup.Open(store, database, noticePopup,
+                petName =>
+                {
+                    RefreshTickets();
+                    ShowToast($"{petName}{PetText.Josa(petName, "이", "가")} 숲으로 돌아갔어요");
+                },
+                RefreshTickets);
+        }
+
         private void OnClickBack()
         {
             if (busy) return;
@@ -215,6 +246,9 @@ namespace Gacha.UI
         private void RefreshTickets()
         {
             if (ticketText != null) ticketText.text = store != null ? store.TicketCount.ToString("N0") : "-";
+            if (myPetsButton != null)
+                GachaUi.SetButtonText(myPetsButton,
+                    store != null ? $"내 펫 {store.OwnedPets.Count} / {store.PetSlots}" : "내 펫 -");
         }
 
         private void SetDrawButtons(bool interactable)
