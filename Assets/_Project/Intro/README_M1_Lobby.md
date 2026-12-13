@@ -82,6 +82,20 @@ UI는 `ICharacterCollectionProvider`만 사용하므로 공급자만 바꾸면 �
 
 로비 캐릭터 선택과 저장은 베이스 클래스가 처리한다.
 
+## 타이틀(로그인) 화면
+
+`Prefabs/UI/Screens/TitleScreen.prefab`
+
+```
+TitleScreen
+├ BackgroundLayer / Background / Image   전체 화면 일러스트 (맨 아래)
+└ HUDLayer / SafeArea                    제목, 버튼, 안내 글자
+```
+
+- 일러스트는 `Image`의 Source Image에 넣는다. 넣으면 안내 글자는 자동으로 사라진다.
+- 16:9(1920×1080 이상)를 권장한다. 화면 비율이 다르면 비율을 유지한 채 화면을 꽉 채우고, 넘치는 가장자리는 잘린다. 중요한 그림은 가운데에 둔다.
+- 왼쪽에는 제목과 버튼이 올라오므로 주인공은 가운데~오른쪽에 두는 것이 좋다.
+
 ## 테스트
 
 Test Runner → EditMode → `ProjectA.Intro.Tests.EditMode` (8개)
