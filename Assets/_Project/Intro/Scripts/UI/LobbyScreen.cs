@@ -1,4 +1,5 @@
 using ProjectA.Data.Save;
+using ProjectA.Lobby;
 using TMPro;
 using UnityEngine;
 
@@ -18,7 +19,10 @@ namespace ProjectA.UI
         [SerializeField] private TMP_Text goldText;
 
         [Header("캐릭터")]
-        [SerializeField] private ImagePlaceholder fullBody;
+        [Tooltip("획득 캐릭터 공급자. 지식팩토리 연동 시 이 칸의 컴포넌트만 바꾼다")]
+        [SerializeField] private CharacterCollectionProvider characterProvider;
+        [SerializeField] private LobbyCharacterController characterController;
+        [SerializeField] private CharacterSelectionPopup characterSelection;
         [SerializeField] private TMP_Text speechNameText;
         [SerializeField] private TMP_Text speechText;
 
@@ -32,22 +36,27 @@ namespace ProjectA.UI
         [Header("문구")]
         [TextArea(1, 3)] [SerializeField] private string speechLine = "새 레시피를 배워 보고 싶어.";
         [SerializeField] private string businessStatus = "영업 준비 중";
-        [Tooltip("전신 이미지가 없을 때 라벨. {0}=남자/여자")]
-        [SerializeField] private string fullBodyPlaceholderFormat = "{0} 캐릭터\n전신 이미지";
-        [SerializeField] private string maleLabel = "남자";
-        [SerializeField] private string femaleLabel = "여자";
 
         public override ScreenId Id => ScreenId.Lobby;
+
+        protected override void OnInitialize()
+        {
+            characterProvider.Initialize(Ctx.Save);
+            characterController.Initialize(characterProvider, Ctx.Master);
+            characterSelection.Initialize(characterProvider, Ctx.Master, Ctx.Toast);
+        }
 
         public override void OnShow()
         {
             Ctx.Save.DataChanged += Refresh;
             Refresh(Ctx.Save.Data);
+            characterController.Refresh();
         }
 
         public override void OnHide()
         {
             Ctx.Save.DataChanged -= Refresh;
+            characterSelection.CloseImmediate();
         }
 
         private void OnDestroy()
@@ -68,9 +77,7 @@ namespace ProjectA.UI
             goldText.text = p.gold.ToString("N0");
 
             var app = Ctx.Appearance;
-            string genderLabel = p.gender == Gender.Female ? femaleLabel : maleLabel;
             portrait.SetSprite(app != null ? app.GetPortrait(p.gender) : null);
-            fullBody.SetSprite(app != null ? app.GetFullBody(p.gender) : null, string.Format(fullBodyPlaceholderFormat, genderLabel));
 
             speechNameText.text = p.nickname;
             speechText.text = speechLine;
@@ -90,6 +97,7 @@ namespace ProjectA.UI
             todayCustomersText.text = "0"; // Runtime(영업) 구현 전
         }
 
+        public void OnClickChangeCharacter() => characterSelection.Open();
         public void OnClickProfile() => Ctx.ProfileEdit.Open();
         public void OnClickSettings() => Ctx.Settings.Open(true);
     }

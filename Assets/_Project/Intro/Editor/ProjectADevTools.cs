@@ -129,7 +129,7 @@ namespace ProjectA.EditorTools
             "CutBadge", "SkipButton", "NarrationPanel",
             "CreatePanel",
             "ProfileButton", "GoldPill", "TopRightButtons", "SpeechBubble", "RestaurantButton", "FarmButton",
-            "StoreNewsPanel", "BottomRightButtons", "CharacterArea",
+            "StoreNewsPanel", "BottomRightButtons", "CharacterChangeButton",
         };
 
         public static string AuditLayout()
