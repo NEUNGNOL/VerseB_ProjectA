@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ProjectA.Data.Master
@@ -25,6 +26,11 @@ namespace ProjectA.Data.Master
         [SerializeField] private float lobbyOffsetX;
         [SerializeField] private float lobbyOffsetY;
 
+        [Header("로비 대사")]
+        [Tooltip("위에서부터 차례로 나오고, 끝나면 처음으로 돌아간다. + / - 로 추가·삭제, 왼쪽 손잡이를 끌어 순서 변경")]
+        [TextArea(2, 3)] [SerializeField] private List<string> lobbyLines = new List<string>();
+
+        public IReadOnlyList<string> LobbyLines => lobbyLines;
         public Sprite CardSprite => cardSprite;
         public Sprite CardBackgroundSprite => cardBackgroundSprite;
         public Sprite LobbySprite => lobbySprite;

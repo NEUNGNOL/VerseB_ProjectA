@@ -21,3 +21,7 @@ MonoBehaviour:
   lobbyScale: 1
   lobbyOffsetX: 0
   lobbyOffsetY: 0
+  lobbyLines:
+  - "\uC624\uB298\uB3C4 \uC798 \uBD80\uD0C1\uD574."
+  - "\uC7A0\uAE50 \uC26C\uC5C8\uB2E4 \uD560\uAE4C?"
+  - "\uC774 \uC7AC\uB8CC\uB85C \uBB58 \uB9CC\uB4E4\uBA74 \uC88B\uC744\uAE4C?"

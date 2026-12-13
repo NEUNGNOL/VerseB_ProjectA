@@ -54,6 +54,17 @@ LobbyScreen
 
 코드는 컨테이너와 팝업의 RectTransform을 바꾸지 않으므로 Inspector에서 정한 값이 실행 후에도 유지된다.
 
+## 캐릭터 대사 수정
+
+1. Project 창에서 `Data/Master/Character/char_*.asset`을 클릭한다(캐릭터마다 하나).
+2. Inspector의 **Lobby Lines**에서 글자를 고친다. `+`/`-`로 추가·삭제하고, 왼쪽 손잡이를 끌어 순서를 바꾼다.
+3. Ctrl+S로 저장한다.
+
+- 대사창이나 캐릭터를 누를 때마다 위에서부터 차례로 나오고, 끝나면 처음으로 돌아간다. 캐릭터를 바꾸면 그 캐릭터의 첫 대사부터 나온다.
+- 두 줄(약 40자) 이내를 권장한다. 길면 글자가 자동으로 작아진다.
+- 대사가 하나도 없는 캐릭터는 기본 대사(`LobbyScreen` 프리팹의 Speech Line)를 보여 준다.
+- Play 중에 고쳐도 다음 클릭부터 바로 보인다.
+
 ## 캐릭터 추가
 
 1. `Data/Master/Character`에서 Create → ProjectA → Master → Character. ID는 겹치지 않게 정한다.
