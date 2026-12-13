@@ -2637,10 +2637,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6664746683593586025}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61ebec02ae31efc489c882bc708d896e, type: 3}
+  m_Script: {fileID: 11500000, guid: 2109ac0a59156514e93a496a7bc96305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  collection: {fileID: 11400000, guid: 353ca5862bd9f2f4b81b1ac57892525a, type: 2}
+  baseCollection: {fileID: 11400000, guid: 353ca5862bd9f2f4b81b1ac57892525a, type: 2}
 --- !u!114 &5921609112775118495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3776,11 +3776,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8176661400284576180, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Notify
+      value: Open
       objectReference: {fileID: 0}
     - target: {fileID: 8176661400284576180, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ProjectA.UI.ComingSoonButton, Assembly-CSharp
+      value: ProjectA.Knowledge.KnowledgeFactoryEntryButton, ProjectA.KnowledgeFactory
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3804,11 +3804,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3189406207037803360}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dc9aaf97e8ff0e4d8f3b913e82984b6, type: 3}
+  m_Script: {fileID: 11500000, guid: b9326835178f195468f039016a6474f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  featureName: "\uC9C0\uC2DD \uD329\uD1A0\uB9AC"
-  toast: {fileID: 0}
+  sceneName: KnowledgeFactoryScene
 --- !u!224 &5567469433621956617 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5803764877942510155, guid: 18833e0269b06b144b504e5a698ce183, type: 3}
