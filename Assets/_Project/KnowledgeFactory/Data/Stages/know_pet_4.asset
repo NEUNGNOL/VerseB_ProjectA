@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0525be5a38dd973458d45371955c2298, type: 3}
+  m_Name: know_pet_4
+  m_EditorClassIdentifier: 
+  id: know_pet_4
+  displayName: "\uD2C8\uC0C8 \uC0C1\uC2DD"
+  description: "\uC54C\uC544\uB450\uBA74 \uC88B\uC740 \uC774\uC57C\uAE30"
+  raceId: race_pet
+  stageNumber: 4
+  detailDescription: "\uD3AB\uC740 \uAE30\uBD84\uC774 \uC88B\uC73C\uBA74 \uAF2C\uB9AC\uB098
+    \uADC0\uB97C \uC0B4\uC9DD \uD754\uB4E4\uC5B4\uC694.\n(\uC784\uC2DC \uB0B4\uC6A9)"
+  unlockCoinCost: 4000
+  featureUnlocks: []
+  rewards:
+  - rewardType: 1
+    rewardId: illust_pet_4
+    quantity: 1
+  - rewardType: 2
+    rewardId: ticket_gacha
+    quantity: 1
+  stageIcon: {fileID: 0}
+  slotBackgroundSprite: {fileID: 0}
+  illustrationId: illust_pet_4
+  illustrationSprite: {fileID: 21300000, guid: c318796513328774eac47253112a5406, type: 3}

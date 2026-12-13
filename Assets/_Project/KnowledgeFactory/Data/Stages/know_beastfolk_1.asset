@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0525be5a38dd973458d45371955c2298, type: 3}
+  m_Name: know_beastfolk_1
+  m_EditorClassIdentifier: 
+  id: know_beastfolk_1
+  displayName: "\uC885\uC871 \uC815\uBCF4"
+  description: "\uC218\uC778\uC758 \uAE30\uBCF8 \uC815\uBCF4\uC640 \uD2B9\uC9D5"
+  raceId: race_beastfolk
+  stageNumber: 1
+  detailDescription: "\uBAB8\uC744 \uC6C0\uC9C1\uC774\uB294 \uC77C\uC744 \uC88B\uC544\uD558\uB294
+    \uD65C\uAE30\uCC2C \uC885\uC871\uC774\uC5D0\uC694. \uB4E0\uB4E0\uD558\uACE0 \uC539\uB294
+    \uB9DB\uC774 \uC788\uB294 \uC74C\uC2DD\uC744 \uC990\uACA8\uC694.\n(\uC784\uC2DC
+    \uB0B4\uC6A9)"
+  unlockCoinCost: 1000
+  featureUnlocks:
+  - featureType: 0
+    targetId: race_beastfolk
+  rewards: []
+  stageIcon: {fileID: 0}
+  slotBackgroundSprite: {fileID: 0}
+  illustrationId: 
+  illustrationSprite: {fileID: 0}
