@@ -38,6 +38,11 @@
 - 고친 뒤에는 메뉴 **ProjectA > Knowledge > 데이터 검사**로 빠진 값을 확인한다.
 - 테스트용 메뉴: `개발: 코인 +20,000`, `개발: 지식 진행도 초기화`.
 
+## 개발자 모드 (임시)
+
+지식 팩토리 화면 왼쪽 아래의 버튼으로 코인 지급, 무료 해금, 해금 초기화를 할 수 있다. 에디터와 Development Build에서만 나온다.
+필요 없어지면 `Scripts/DevMode` 폴더와 `DevMode.meta`, 이 문단만 지우면 된다. 다른 곳에서 참조하지 않는다.
+
 ## 저장
 
 - 진행도는 `SaveData.knowledge` (`unlocked`, `rewardClaimed`), 보상은 `SaveData.inventory.items`, 캐릭터는 `SaveData.ownedCharacterIds`.
