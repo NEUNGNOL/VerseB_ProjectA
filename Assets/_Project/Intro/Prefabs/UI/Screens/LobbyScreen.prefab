@@ -1823,6 +1823,9 @@ MonoBehaviour:
   todayCustomersText: {fileID: 3174247504665651766}
   speechLine: "\uC0C8 \uB808\uC2DC\uD53C\uB97C \uBC30\uC6CC \uBCF4\uACE0 \uC2F6\uC5B4."
   businessStatus: "\uC601\uC5C5 \uC900\uBE44 \uC911"
+  fullBodyPlaceholderFormat: "{0} \uCE90\uB9AD\uD130\n\uC804\uC2E0 \uC774\uBBF8\uC9C0"
+  maleLabel: "\uB0A8\uC790"
+  femaleLabel: "\uC5EC\uC790"
 --- !u!1 &4884610754392797236
 GameObject:
   m_ObjectHideFlags: 0
