@@ -108,6 +108,8 @@ namespace ProjectA.Data.Save
         public string knowledgeId;
         public bool unlocked;
         public int progress;
+        /// <summary>지식 팩토리 단계 보상을 받았는지.</summary>
+        public bool rewardClaimed;
     }
 
     [Serializable]
