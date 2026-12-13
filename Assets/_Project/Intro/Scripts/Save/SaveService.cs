@@ -161,6 +161,17 @@ namespace ProjectA.Save
             return false;
         }
 
+        /// <summary>로비 캐릭터 ID만 바꾼다. 보유 여부 확인은 캐릭터 공급자가 한다.</summary>
+        public bool SetLobbyCharacter(string characterId)
+        {
+            if (Data == null || string.IsNullOrEmpty(characterId)) return false;
+            string before = Data.lobbyCharacterId;
+            Data.lobbyCharacterId = characterId;
+            if (Commit()) return true;
+            Data.lobbyCharacterId = before;
+            return false;
+        }
+
         public bool AddGold(int amount)
         {
             if (Data == null || amount == 0) return false;
