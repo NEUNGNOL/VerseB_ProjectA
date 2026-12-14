@@ -36,11 +36,27 @@ namespace ProjectA.Data.Save
         /// <summary>로비에 세운 캐릭터 ID. 비어 있으면 기본 캐릭터.</summary>
         public string lobbyCharacterId = "";
 
+        /// <summary>
+        /// 새 게임 때 펫 관리 칸에 넣어 주는 시작 펫 (노션 '컨텐츠 리스트 - 펫': 화롱 · 포포 · 모찌).
+        /// ID는 가챠 펫 데이터(Assets/_Project/Gacha/Data/Pets)의 ID와 같다.
+        /// </summary>
+        public static readonly string[] StarterPetIds = { "pet_hwarong", "pet_popo", "pet_mochi" };
+
+        /// <summary>시작 펫을 pets 목록에 추가한다.</summary>
+        public static void AddStarterPets(SaveData data)
+        {
+            if (data == null) return;
+            data.pets ??= new List<PetState>();
+            foreach (var petId in StarterPetIds)
+                data.pets.Add(new PetState { instanceId = Guid.NewGuid().ToString("N"), petId = petId });
+        }
+
         public static SaveData CreateNew()
         {
             var data = new SaveData { createdUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };
             for (int i = 0; i < data.player.slots.farmPlotSlots; i++)
                 data.farmPlots.Add(new FarmPlotState { plotIndex = i });
+            AddStarterPets(data);
             return data;
         }
 
@@ -61,6 +77,8 @@ namespace ProjectA.Data.Save
             lobbyCharacterId ??= "";
             if (currentDay < 1) currentDay = 1;
             if (player.masteryLevel < 1) player.masteryLevel = 1;
+            // 처음 열려 있는 펫 칸은 9칸 (노션 '시스템 디자인 - 펫 관리'). 8칸이던 예전 세이브도 9칸으로 맞춘다.
+            if (player.slots.petSlots < PlayerSlots.DefaultPetSlots) player.slots.petSlots = PlayerSlots.DefaultPetSlots;
         }
     }
 
@@ -83,7 +101,10 @@ namespace ProjectA.Data.Save
     public class PlayerSlots
     {
         public int farmPlotSlots = 4;
-        public int petSlots = 8;
+        /// <summary>처음 열려 있는 펫 관리 칸 수 (노션 '시스템 디자인 - 펫 관리': 9개 세트 한 페이지).</summary>
+        public const int DefaultPetSlots = 9;
+
+        public int petSlots = DefaultPetSlots;
         public int kitchenStationSlots = 2;
         public int recipeSlots = 12;
         public int inventorySlots = 30;
