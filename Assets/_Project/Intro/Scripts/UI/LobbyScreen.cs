@@ -3,6 +3,7 @@ using ProjectA.Data.Save;
 using ProjectA.Lobby;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ProjectA.UI
 {
@@ -40,6 +41,10 @@ namespace ProjectA.UI
         [SerializeField] private string businessStatus = "영업 준비 중";
 
         private int lineIndex;
+
+        [Header("이동")]
+        [Tooltip("농장 버튼으로 여는 씬 이름 (Build Settings에 등록되어 있어야 함)")]
+        [SerializeField] private string farmSceneName = "Farm";
 
         public override ScreenId Id => ScreenId.Lobby;
 
@@ -127,5 +132,7 @@ namespace ProjectA.UI
         public void OnClickChangeCharacter() => characterSelection.Open();
         public void OnClickProfile() => Ctx.ProfileEdit.Open();
         public void OnClickSettings() => Ctx.Settings.Open(true);
+        public void OnClickSeedShop() => Ctx.Router.Show(ScreenId.SeedShop);
+        public void OnClickFarm() => SceneManager.LoadScene(farmSceneName);
     }
 }
