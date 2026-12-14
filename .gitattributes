@@ -177,3 +177,4 @@ Assets/_Project/Art/** -filter -diff -merge -text
 Assets/_Project/Intro/** -filter -diff -merge -text
 Assets/_Project/Farm/** -filter -diff -merge -text
 Assets/StreamingAssets/** -filter -diff -merge -text
+Assets/_Project/KnowledgeFactory/** -filter -diff -merge -text
