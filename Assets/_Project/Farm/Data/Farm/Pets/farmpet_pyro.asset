@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0663fd757d6a6b24c9675469b1b29152, type: 3}
+  m_Name: farmpet_pyro
+  m_EditorClassIdentifier: 
+  petId: pet_pyro
+  displayName: "\uD30C\uC774\uB85C"
+  element: 1
+  species: "\uBD88\uAF43 \uB3C4\uB9C8\uBC40"
+  rarity: 1
+  farmingSkill: 2
+  specialtySeedIds:
+  - seed_pepper
+  - seed_tomato
+  preferredWork: 4
+  dislikedWork: 3
+  farmSprite: {fileID: 21300000, guid: dc90d222a4026404098837bb7df93145, type: 3}
+  portrait: {fileID: 0}
+  petData: {fileID: 0}

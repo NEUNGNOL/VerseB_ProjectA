@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 243739ca2569f2f45bea5e23bd34455b, type: 3}
+  m_Name: FarmPage_01
+  m_EditorClassIdentifier: 
+  pageId: farm_page_01
+  displayName: "\uAE30\uBCF8 \uB18D\uC7A5"
+  displayOrder: 1
+  terrainSprite: {fileID: 0}
+  decorationsPrefab: {fileID: 2656938025777565774, guid: 1a6ffc5354d5490409729513c817ec2c, type: 3}
+  fields:
+  - fieldId: field_01
+    displayName: "\uBC2D 1"
+    cell: {x: 1, y: 1}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 1
+    unlockCost: 0
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_02
+    displayName: "\uBC2D 2"
+    cell: {x: 1, y: 5}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 1
+    unlockCost: 0
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_03
+    displayName: "\uBC2D 3"
+    cell: {x: 1, y: 9}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 1
+    unlockCost: 0
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_04
+    displayName: "\uBC2D 4"
+    cell: {x: 5, y: 1}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 0
+    unlockCost: 200
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_05
+    displayName: "\uBC2D 5"
+    cell: {x: 5, y: 5}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 0
+    unlockCost: 200
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_06
+    displayName: "\uBC2D 6"
+    cell: {x: 5, y: 9}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 0
+    unlockCost: 200
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_07
+    displayName: "\uBC2D 7"
+    cell: {x: 9, y: 1}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 0
+    unlockCost: 400
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_08
+    displayName: "\uBC2D 8"
+    cell: {x: 9, y: 5}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 0
+    unlockCost: 400
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
+  - fieldId: field_09
+    displayName: "\uBC2D 9"
+    cell: {x: 9, y: 9}
+    size: {x: 3, y: 3}
+    initiallyUnlocked: 0
+    unlockCost: 400
+    unlockCondition:
+      rule: 0
+      value: 0
+      requiredFieldId: 
