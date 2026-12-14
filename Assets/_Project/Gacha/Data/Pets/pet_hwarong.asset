@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 098c230e334caf6408e208858e7dcd33, type: 3}
+  m_Name: pet_hwarong
+  m_EditorClassIdentifier: 
+  id: pet_hwarong
+  displayName: "\uD654\uB871"
+  description: "\uAF2C\uB9AC\uC5D0 \uC791\uC740 \uBD88\uC774 \uBD99\uC740 \uB3C4\uB871\uB1FD"
+  grade: 0
+  elements: 01000000
+  goodAt: 09000000
+  likes: 4
+  dislikes: 5
+  icon: {fileID: 21300000, guid: 4ad8e720e6d367946ad739e2d9c5b186, type: 3}
