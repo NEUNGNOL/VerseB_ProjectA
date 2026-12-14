@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0525be5a38dd973458d45371955c2298, type: 3}
+  m_Name: know_pet_5
+  m_EditorClassIdentifier: 
+  id: know_pet_5
+  displayName: "\uCE5C\uD574\uC9C0\uB294 \uBC95"
+  description: "\uD3AB\uACFC \uAC00\uAE4C\uC6CC\uC9C0\uB294 \uBC29\uBC95"
+  raceId: race_pet
+  stageNumber: 5
+  detailDescription: "\uAC19\uC740 \uC790\uB9AC\uC5D0\uC11C \uB9E4\uC77C \uC778\uC0AC\uD574
+    \uC8FC\uBA74 \uB9C8\uC74C\uC744 \uC5F4\uC5B4\uC694.\n\uC774\uC81C \uD3AB \uCE90\uB9AD\uD130\uB97C
+    \uB85C\uBE44\uC5D0 \uC138\uC6B8 \uC218 \uC788\uC5B4\uC694.\n(\uC784\uC2DC \uB0B4\uC6A9)"
+  unlockCoinCost: 5000
+  featureUnlocks:
+  - featureType: 2
+    targetId: race_pet
+  rewards:
+  - rewardType: 2
+    rewardId: ticket_gacha
+    quantity: 1
+  stageIcon: {fileID: 0}
+  slotBackgroundSprite: {fileID: 0}
+  illustrationId: 
+  illustrationSprite: {fileID: 0}

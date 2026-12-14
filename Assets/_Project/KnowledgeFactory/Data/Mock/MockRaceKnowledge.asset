@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72315c15c79a91f41a8691a32e39f8b7, type: 3}
+  m_Name: MockRaceKnowledge
+  m_EditorClassIdentifier: 
+  entries:
+  - raceId: race_human
+    unlockedStages: 3
+    dislikedIngredientIds:
+    - ing_radish
+  - raceId: race_pet
+    unlockedStages: 1
+    dislikedIngredientIds:
+    - ing_onion
+  - raceId: race_elf
+    unlockedStages: 0
+    dislikedIngredientIds:
+    - ing_pepper
+  - raceId: race_beastfolk
+    unlockedStages: 0
+    dislikedIngredientIds:
+    - ing_eggplant
+  - raceId: race_demon
+    unlockedStages: 0
+    dislikedIngredientIds:
+    - ing_strawberry
