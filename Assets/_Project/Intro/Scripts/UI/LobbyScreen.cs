@@ -1,4 +1,6 @@
+using ProjectA.Data.Master;
 using ProjectA.Data.Save;
+using ProjectA.Lobby;
 using TMPro;
 using UnityEngine;
 
@@ -18,7 +20,10 @@ namespace ProjectA.UI
         [SerializeField] private TMP_Text goldText;
 
         [Header("캐릭터")]
-        [SerializeField] private ImagePlaceholder fullBody;
+        [Tooltip("획득 캐릭터 공급자. 지식팩토리 연동 시 이 칸의 컴포넌트만 바꾼다")]
+        [SerializeField] private CharacterCollectionProvider characterProvider;
+        [SerializeField] private LobbyCharacterController characterController;
+        [SerializeField] private CharacterSelectionPopup characterSelection;
         [SerializeField] private TMP_Text speechNameText;
         [SerializeField] private TMP_Text speechText;
 
@@ -30,24 +35,34 @@ namespace ProjectA.UI
         [SerializeField] private TMP_Text todayCustomersText;
 
         [Header("문구")]
+        [Tooltip("캐릭터에 대사가 하나도 없을 때 나오는 대사. 캐릭터별 대사는 CharacterData 에셋의 Lobby Lines")]
         [TextArea(1, 3)] [SerializeField] private string speechLine = "새 레시피를 배워 보고 싶어.";
         [SerializeField] private string businessStatus = "영업 준비 중";
-        [Tooltip("전신 이미지가 없을 때 라벨. {0}=남자/여자")]
-        [SerializeField] private string fullBodyPlaceholderFormat = "{0} 캐릭터\n전신 이미지";
-        [SerializeField] private string maleLabel = "남자";
-        [SerializeField] private string femaleLabel = "여자";
+
+        private int lineIndex;
 
         public override ScreenId Id => ScreenId.Lobby;
+
+        protected override void OnInitialize()
+        {
+            characterProvider.Initialize(Ctx.Save);
+            characterController.Initialize(characterProvider, Ctx.Master);
+            characterSelection.Initialize(characterProvider, Ctx.Master, Ctx.Toast);
+            characterProvider.LobbyCharacterChanged += _ => ShowFirstLine();
+            characterProvider.CollectionChanged += ShowFirstLine;
+        }
 
         public override void OnShow()
         {
             Ctx.Save.DataChanged += Refresh;
             Refresh(Ctx.Save.Data);
+            characterController.Refresh();
         }
 
         public override void OnHide()
         {
             Ctx.Save.DataChanged -= Refresh;
+            characterSelection.CloseImmediate();
         }
 
         private void OnDestroy()
@@ -68,12 +83,10 @@ namespace ProjectA.UI
             goldText.text = p.gold.ToString("N0");
 
             var app = Ctx.Appearance;
-            string genderLabel = p.gender == Gender.Female ? femaleLabel : maleLabel;
             portrait.SetSprite(app != null ? app.GetPortrait(p.gender) : null);
-            fullBody.SetSprite(app != null ? app.GetFullBody(p.gender) : null, string.Format(fullBodyPlaceholderFormat, genderLabel));
 
             speechNameText.text = p.nickname;
-            speechText.text = speechLine;
+            ShowLine();
 
             int harvestable = 0, growing = 0, working = 0;
             foreach (var plot in data.farmPlots)
@@ -90,6 +103,28 @@ namespace ProjectA.UI
             todayCustomersText.text = "0"; // Runtime(영업) 구현 전
         }
 
+        private void ShowFirstLine()
+        {
+            lineIndex = 0;
+            ShowLine();
+        }
+
+        private void ShowLine()
+        {
+            var character = Ctx.Master.Get<CharacterData>(characterProvider.LobbyCharacterId);
+            bool hasLines = character != null && character.LobbyLines.Count > 0;
+            lineIndex = hasLines ? lineIndex % character.LobbyLines.Count : 0; // 끝까지 가면 처음으로
+            speechText.text = hasLines ? character.LobbyLines[lineIndex] : speechLine;
+        }
+
+        /// <summary>대사창이나 캐릭터를 누르면 다음 대사로 넘어간다.</summary>
+        public void OnClickNextLine()
+        {
+            lineIndex++;
+            ShowLine();
+        }
+
+        public void OnClickChangeCharacter() => characterSelection.Open();
         public void OnClickProfile() => Ctx.ProfileEdit.Open();
         public void OnClickSettings() => Ctx.Settings.Open(true);
     }

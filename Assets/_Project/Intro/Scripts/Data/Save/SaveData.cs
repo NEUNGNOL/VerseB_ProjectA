@@ -31,6 +31,11 @@ namespace ProjectA.Data.Save
         public List<FarmPlotState> farmPlots = new List<FarmPlotState>();
         public List<ResidentState> residents = new List<ResidentState>();
 
+        /// <summary>획득한 캐릭터 ID 목록(CharacterData ID). 지식팩토리가 채운다. 가데이터는 여기에 쓰지 않는다.</summary>
+        public List<string> ownedCharacterIds = new List<string>();
+        /// <summary>로비에 세운 캐릭터 ID. 비어 있으면 기본 캐릭터.</summary>
+        public string lobbyCharacterId = "";
+
         public static SaveData CreateNew()
         {
             var data = new SaveData { createdUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };
@@ -52,6 +57,8 @@ namespace ProjectA.Data.Save
             recipeFame ??= new List<RecipeFame>();
             farmPlots ??= new List<FarmPlotState>();
             residents ??= new List<ResidentState>();
+            ownedCharacterIds ??= new List<string>();
+            lobbyCharacterId ??= "";
             if (currentDay < 1) currentDay = 1;
             if (player.masteryLevel < 1) player.masteryLevel = 1;
         }
