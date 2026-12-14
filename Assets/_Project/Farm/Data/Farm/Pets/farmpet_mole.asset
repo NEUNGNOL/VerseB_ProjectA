@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0663fd757d6a6b24c9675469b1b29152, type: 3}
+  m_Name: farmpet_mole
+  m_EditorClassIdentifier: 
+  petId: pet_mole
+  displayName: "\uC0C8\uC2F9 \uB450\uB354\uC9C0"
+  element: 3
+  species: "\uB450\uB354\uC9C0"
+  rarity: 1
+  farmingSkill: 5
+  specialtySeedIds:
+  - seed_radish
+  - seed_onion
+  preferredWork: 1
+  dislikedWork: 3
+  farmSprite: {fileID: 21300000, guid: c1a554cea6cfd18418bcf29939fca943, type: 3}
+  portrait: {fileID: 0}
+  petData: {fileID: 11400000, guid: a7ce455d5637a6641a75ebbe53ed85ae, type: 2}

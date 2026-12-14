@@ -18,6 +18,7 @@ namespace ProjectA.Data.Master
         [SerializeField] private List<IngredientData> ingredients = new List<IngredientData>();
         [SerializeField] private List<PetData> pets = new List<PetData>();
         [SerializeField] private List<StationData> stations = new List<StationData>();
+        [SerializeField] private List<CharacterData> characters = new List<CharacterData>();
 
         private Dictionary<string, MasterDataEntry> lookup;
 
@@ -29,6 +30,7 @@ namespace ProjectA.Data.Master
         public IReadOnlyList<IngredientData> Ingredients => ingredients;
         public IReadOnlyList<PetData> Pets => pets;
         public IReadOnlyList<StationData> Stations => stations;
+        public IReadOnlyList<CharacterData> Characters => characters;
 
         /// <summary>ID로 마스터 데이터를 찾는다. 타입이 다르거나 없으면 null.</summary>
         public T Get<T>(string id) where T : MasterDataEntry
@@ -69,6 +71,7 @@ namespace ProjectA.Data.Master
             foreach (var x in ingredients) yield return x;
             foreach (var x in pets) yield return x;
             foreach (var x in stations) yield return x;
+            foreach (var x in characters) yield return x;
         }
 
         private void OnEnable() => lookup = null;
