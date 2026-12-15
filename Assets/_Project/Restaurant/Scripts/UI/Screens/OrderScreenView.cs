@@ -174,8 +174,10 @@ namespace Farm.UI
                 if (orderArt.red != null) SetCroppedTag(tagRaw, orderArt.red, orderArt.redCrop);
                 else SetTag(tagImage, FxArt.Circle, orderArt.redColor); // 빨간 것 그림이 아직 없어 빨간 동그라미로
             }
-            else if ((tags & DishTag.Soup) != 0) SetCroppedTag(tagRaw, orderArt.soup, orderArt.soupCrop);
-            else SetCroppedTag(tagRaw, orderArt.heart, orderArt.heartCrop);
+            // 국물: 기호 그림은 아트팀 작업 전이라 예전처럼 글자로 ([국물])
+            else if ((tags & DishTag.Soup) != 0) SetSymbolTag(tagText, "[국물]", bubbleText.font, TextColor, 40);
+            // 하트: 예전 ♥ 글자 (레스토랑 폰트에 ♥가 있다)
+            else SetSymbolTag(tagText, "\u2665", bubbleText.font, HeartColor);
 
             if (!tagImage.gameObject.activeSelf && !tagRaw.gameObject.activeSelf && !tagText.gameObject.activeSelf) return false; // 기호 그림이 비어 있으면 글자로
 
@@ -224,10 +226,14 @@ namespace Farm.UI
         }
 
         /// <summary>글자 기호(♨ 등)를 기호 폰트로 쓴다. 기호나 폰트가 없으면 false.</summary>
-        private static bool SetSymbolTag(TMP_Text text, string symbol, TMP_FontAsset font, Color color)
+        private static readonly Color TextColor = new Color32(0x37, 0x46, 0x58, 0xFF);
+        private static readonly Color HeartColor = new Color32(0xE8, 0x4A, 0x5F, 0xFF);
+
+        private static bool SetSymbolTag(TMP_Text text, string symbol, TMP_FontAsset font, Color color, float size = 84f)
         {
             if (string.IsNullOrEmpty(symbol) || font == null) return false;
             text.font = font;
+            text.fontSize = size;
             text.text = symbol;
             text.color = color;
             text.gameObject.SetActive(true);
