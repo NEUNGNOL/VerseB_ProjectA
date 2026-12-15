@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Farm.UI
 {
     /// <summary>
-    /// 상단 바: 일차·시각 칸, 만족도 칸, 코인 칸(+ 버튼), 메뉴 버튼.
+    /// 상단 바: 일차·시각 칸, 만족도 칸, 코인 칸, 메뉴 버튼. (코인 + 버튼은 지금 숨김)
     /// 씬에는 예전 갈색 바(Build)가 저장돼 있고, 실행하면 RestaurantHudArt 그림으로 디자인 배치를 만든다 (씬을 다시 만들 필요 없음).
     /// 그림 에셋이 없으면 예전 갈색 바 그대로 쓴다.
     /// 메뉴 버튼은 예전 일시정지(II) 버튼을 그대로 꾸민 것이라 PauseButton 연결이 그대로 이어진다.
@@ -19,7 +19,7 @@ namespace Farm.UI
 
         public Button PauseButton => pauseButton;
 
-        /// <summary>코인 칸의 + 버튼. 동작은 아직 정해지지 않았다.</summary>
+        /// <summary>코인 칸의 + 버튼. 동작이 정해지지 않아 지금은 숨겨 둔다 (RestaurantHudArt.showCoinPlus).</summary>
         public event Action CoinPlusPressed;
 
         // 디자인 기준 화면(1536x864) → 캔버스 기준(1920x1080)
@@ -116,8 +116,17 @@ namespace Farm.UI
                 Place(icon.rectTransform, 1066 - 31, 58 - 31, 62, 62, true);
                 icon.preserveAspect = true;
             }
-            if (art.coinPlusButton != null) AddLayer(root, "CoinPlus", art.coinPlusButton, 1040, 30, 330, 56, true);
             coinText = AddText(root, "Coin", font, 25, TextMain, 1212 - 100, 57, 200, true, TextAlignmentOptions.Center, true);
+            if (art.showCoinPlus) AddCoinPlus(root, art);
+
+            // 06 메뉴: 본체 (1442, 28) 60x60 → 예전 Pause 버튼을 이 자리·모양으로 바꾼다
+            if (pauseButton != null) StyleMenuButton(art, (RectTransform)pauseButton.transform);
+        }
+
+        /// <summary>코인 칸의 + 버튼 (지금은 숨김: RestaurantHudArt.showCoinPlus를 켜면 나온다).</summary>
+        private void AddCoinPlus(RectTransform root, RestaurantHudArt art)
+        {
+            if (art.coinPlusButton != null) AddLayer(root, "CoinPlus", art.coinPlusButton, 1040, 30, 330, 56, true);
 
             var plus = new GameObject("CoinPlusButton", typeof(RectTransform), typeof(Image), typeof(Button));
             var plusRt = (RectTransform)plus.transform;
@@ -125,9 +134,6 @@ namespace Farm.UI
             Place(plusRt, 1328 - 22, 58 - 22, 44, 44, true); // 누르기 쉽게 반지름 16보다 조금 넓게
             plus.GetComponent<Image>().color = Color.clear; // 보이는 건 CoinPlus 그림, 이건 누르는 영역
             plus.GetComponent<Button>().onClick.AddListener(() => CoinPlusPressed?.Invoke());
-
-            // 06 메뉴: 본체 (1442, 28) 60x60 → 예전 Pause 버튼을 이 자리·모양으로 바꾼다
-            if (pauseButton != null) StyleMenuButton(art, (RectTransform)pauseButton.transform);
         }
 
         private static void StyleMenuButton(RestaurantHudArt art, RectTransform button)
