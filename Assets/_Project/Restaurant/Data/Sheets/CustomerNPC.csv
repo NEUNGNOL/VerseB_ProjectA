@@ -1,0 +1,7 @@
+﻿npcId,name,species,orderType,likes,dislikes,wantedIngredient,wantedTags,orderLine,dislikedRecipes
+# 손님 id,이름,Human·Pet (사람·펫),Ingredient·Picture·Feeling·Rumor·Name (재료형·그림형·느낌형·소문형·이름형). 랜덤 주문 때는 참고용,좋아하는 재료 id (;로 구분),싫어하는 재료 id (;로 구분),원하는 재료 id (재료형·그림형),"원하는 특징 (느낌형·그림형, ;로 구분)","주문 대사. {ingredient}는 재료 이름, {customer}는 소문 낸 손님",받으면 싫어하는 요리 id (;로 구분)
+tom,톰,Human,Ingredient,potato;tomato,,potato,,{ingredient} 하나 넣은 걸로 부탁하네!,
+roy,로이,Human,Rumor,tomato;potato,,,,{customer} 님이 먹었다는 그 {ingredient} 어쩌고요!,
+magda,마그다,Human,Feeling,tomato;potato,,,Warm;Red,"속이 뜨끈해지는 빨간 거, 그런 것도 되나?",
+mungchi,뭉치,Pet,Picture,potato,tomato,potato,,,
+toto,토토,Pet,Picture,tomato,,tomato,Warm,,baked_potato;hash_brown

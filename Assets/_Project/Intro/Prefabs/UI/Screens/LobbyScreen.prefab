@@ -4832,18 +4832,18 @@ PrefabInstance:
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 4932341622251775352}
+      objectReference: {fileID: 1798346463201683991}
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Notify
+      value: OnClickRestaurant
       objectReference: {fileID: 0}
     - target: {fileID: 2987767872689552380, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ProjectA.UI.ComingSoonButton, Assembly-CSharp
+      value: ProjectA.UI.LobbyScreen, ProjectA
       objectReference: {fileID: 0}
     - target: {fileID: 4046195670937517760, guid: d13112007e5d2e8429309f2c7ed6acd6, type: 3}
       propertyPath: m_Pivot.x
