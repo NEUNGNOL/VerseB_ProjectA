@@ -106,6 +106,7 @@ namespace Farm.UI
             settlementScreen.NextDayPressed += OnNextDay;
             settlementScreen.LobbyPressed += OnLobby;
             SetupPauseMenu();
+            SetupAudio();
             OpenPetRoster();
 
             // 씬에 스케줄을 연결하지 않았으면 기본 스케줄(테스트 데이터 생성이 만드는 Resources 에셋)을 쓴다.
@@ -220,6 +221,7 @@ namespace Farm.UI
             if (canvas == null) return;
             pauseMenu = PauseMenuView.Ensure(canvas.rootCanvas.transform);
             pauseMenu.ResumePressed += pauseMenu.Close;
+            pauseMenu.ResumePressed += () => audioPlayer?.SetPaused(false);
             pauseMenu.LobbyPressed += OnPauseLobby;
             header.PauseButton.onClick.AddListener(OnPausePressed);
         }
@@ -241,6 +243,7 @@ namespace Farm.UI
                     break;
             }
             pauseMenu.Open(message);
+            audioPlayer?.SetPaused(true);
         }
 
         /// <summary>
@@ -491,6 +494,23 @@ namespace Farm.UI
         }
 
         private void OnDestroy() => ReturnTraysToWarehouse();
+
+        // ----- 소리 -----
+
+        private RestaurantAudio audioPlayer;
+
+        /// <summary>배경음 시작 + 칼질·볶기 소리 연결. 씬에 AudioSource를 따로 두지 않는다.</summary>
+        private void SetupAudio()
+        {
+            audioPlayer = RestaurantAudio.Create(transform);
+            if (audioPlayer == null) return;
+            cookScreen.BoardTapped += audioPlayer.PlayChop;
+        }
+
+        private void Update()
+        {
+            if (audioPlayer != null) audioPlayer.SetStirring(cookScreen.IsStirring);
+        }
 
         private void OnApplicationQuit() => ReturnTraysToWarehouse();
 
