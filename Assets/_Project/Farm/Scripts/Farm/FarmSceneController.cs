@@ -46,7 +46,7 @@ namespace ProjectA.Farm
         [Header("테스트 (에디터·개발 빌드에서만)")]
         [Tooltip("켜면 처음 들어올 때 테스트용 펫을 지급한다 (펫 획득 기능이 생기면 끄세요)")]
         [SerializeField] private bool grantTestPets = true;
-        [SerializeField] private List<string> testPetIds = new List<string> { "pet_pyro", "pet_drop", "pet_breeze", "pet_mole" };
+        [SerializeField] private List<string> testPetIds = new List<string> { "pet_hwarong", "pet_mongsil", "pet_popo", "pet_mole" };
 
         [Header("Web")]
         [SerializeField] private int targetFrameRate = 60;
