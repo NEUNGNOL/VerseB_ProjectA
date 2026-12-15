@@ -28,8 +28,10 @@ namespace ProjectA.Knowledge
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             var controller = FindObjectOfType<KnowledgeFactoryController>();
-            if (controller != null)
-                new GameObject("DevMode (임시)").AddComponent<KnowledgeFactoryDevMode>().factory = controller;
+            if (controller == null || controller.gameObject.scene != scene) return;
+            var go = new GameObject("DevMode (임시)");
+            SceneManager.MoveGameObjectToScene(go, scene); // 레스토랑 위에 띄웠을 때도 지식 팩토리와 함께 사라지게
+            go.AddComponent<KnowledgeFactoryDevMode>().factory = controller;
         }
 
         public void AddCoins() => Done(GameSession.GetOrCreateSave().AddGold(Coins), $"코인 +{Coins:N0}");
