@@ -27,6 +27,9 @@ namespace ProjectA.Farm
         {
             var g = GetComponentInParent<Grid>();
             if (g != null) return g;
+            // 농장 페이지 안의 장식·펫은 그 페이지의 Grid를 쓴다 (페이지가 여러 개라 씬 전체에서 찾으면 안 됨)
+            var page = GetComponentInParent<FarmPageView>();
+            if (page != null && page.Grid != null) return page.Grid;
             return FindObjectOfType<Grid>();
         }
 

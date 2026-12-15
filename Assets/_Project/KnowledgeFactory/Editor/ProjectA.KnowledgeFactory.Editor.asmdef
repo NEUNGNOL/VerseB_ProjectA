@@ -1,0 +1,7 @@
+{
+  "name": "ProjectA.KnowledgeFactory.Editor",
+  "rootNamespace": "ProjectA.Knowledge.EditorTools",
+  "references": ["ProjectA", "ProjectA.Farm", "ProjectA.KnowledgeFactory"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

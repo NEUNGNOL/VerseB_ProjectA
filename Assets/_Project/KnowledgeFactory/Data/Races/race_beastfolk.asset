@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e19e9dddefec3d4b97d31cc9c3ce70c, type: 3}
+  m_Name: race_beastfolk
+  m_EditorClassIdentifier: 
+  id: race_beastfolk
+  displayName: "\uC218\uC778"
+  description: "\uBAB8\uC744 \uC6C0\uC9C1\uC774\uB294 \uC77C\uC744 \uC88B\uC544\uD558\uB294
+    \uD65C\uAE30\uCC2C \uC885\uC871\uC774\uC5D0\uC694. \uB4E0\uB4E0\uD558\uACE0 \uC539\uB294
+    \uB9DB\uC774 \uC788\uB294 \uC74C\uC2DD\uC744 \uC990\uACA8\uC694."
+  raceIcon: {fileID: 21300000, guid: 9e91d7fafc3a6af4f9837bafe61adbe3, type: 3}
+  tabBackgroundSprite: {fileID: 0}
+  selectedTabSprite: {fileID: 0}
+  stages:
+  - {fileID: 11400000, guid: eb346a6b9b11b5d46a09446d4e6ce0ab, type: 2}
+  - {fileID: 11400000, guid: 0e8352da6dd311047be741b896f24765, type: 2}
+  - {fileID: 11400000, guid: 5728e70c36f24e94d93491c864b8b460, type: 2}
+  - {fileID: 11400000, guid: ff32a76b8fb32ec4d8879cdac680c35b, type: 2}
+  - {fileID: 11400000, guid: 3a1a41d0f9dc5c34fa0bbb673887bbad, type: 2}
+  preferredIngredientIds:
+  - ing_corn
+  dislikedIngredientIds:
+  - ing_eggplant
+  lobbyCharacterIds:
+  - char_kf_04

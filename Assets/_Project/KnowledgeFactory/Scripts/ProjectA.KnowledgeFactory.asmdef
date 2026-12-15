@@ -1,0 +1,6 @@
+{
+  "name": "ProjectA.KnowledgeFactory",
+  "rootNamespace": "ProjectA.Knowledge",
+  "references": ["ProjectA", "ProjectA.Farm", "Unity.TextMeshPro", "UnityEngine.UI"],
+  "autoReferenced": true
+}
