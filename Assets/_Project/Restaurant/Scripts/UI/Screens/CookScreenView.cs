@@ -248,10 +248,32 @@ namespace Farm.UI
 
         // ---------- 런타임 ----------
 
+        /// <summary>
+        /// 상단 바가 디자인 그림(일차·만족도·코인 칸)이면 예전 바(70)보다 아래까지 내려온다.
+        /// 그만큼 탭 바와 조리 화면을 내려서 겹치지 않게 한다 (씬을 다시 만들 필요 없음).
+        /// </summary>
+        private void MoveBelowHeaderArt()
+        {
+            float shift = HeaderBarView.ArtBottom - HeaderBarView.ClassicHeight;
+            if (shift <= 0f || RestaurantHudArt.Load() == null) return;
+
+            // 탭 바(손님 노트 버튼 포함)와 손님 노트 팝업은 그대로 내린다
+            foreach (var name in new[] { "TabBar", "NotePopup" })
+            {
+                if (transform.Find(name) is RectTransform rt) rt.anchoredPosition -= new Vector2(0, shift);
+            }
+            // 조리 단계 화면은 위쪽만 줄인다 (아래 끝은 그대로)
+            foreach (var station in stations)
+            {
+                if (station != null && station.transform is RectTransform st) st.offsetMax -= new Vector2(0, shift);
+            }
+        }
+
         private void Awake()
         {
             UiFactory.HideByName(transform, "TrayNote", "BowlNote", "HowTo", "GaugeNote", "PanNote",
                 "TimingNote", "DonenessNote", "ServeNote");
+            MoveBelowHeaderArt();
             trayTemplate.gameObject.SetActive(false);
             noteButton.onClick.AddListener(() => notePopup.SetActive(!notePopup.activeSelf));
             for (int i = 0; i < bowlSlots.Length; i++)
