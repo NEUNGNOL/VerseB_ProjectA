@@ -23,6 +23,8 @@ namespace Farm.UI
         [SerializeField] private TMP_Text recallText;
 
         public event Action OkPressed;
+        /// <summary>"네?" 되묻기. 버튼은 RestaurantOrderArt.showAskButton을 켰을 때만 생긴다 (동작 미정).</summary>
+        public event Action AskPressed;
 
         private static readonly Vector2 CustomerFeet = new Vector2(-480, -505); // 화면 아래 끝 (카운터가 하반신을 가린다)
 
@@ -76,6 +78,7 @@ namespace Farm.UI
         {
             UiFactory.HideByName(transform, "BadgeNote", "RecallNote", "RecallCard");
             RestaurantBackdrop.Ensure(transform); // 식당 실내 배경 (씬을 다시 만들 필요 없음)
+            ApplyDesignArt();
             okButton.onClick.AddListener(() =>
             {
                 okButton.interactable = false;
@@ -88,6 +91,7 @@ namespace Farm.UI
         {
             gameObject.SetActive(true);
             nameText.text = order.Customer.DisplayName;
+            UpdateCounterFront(order.Customer);
             SetBubbleVisible(false);
             customer.PlayEnter(order.Customer, () =>
             {
@@ -99,6 +103,11 @@ namespace Farm.UI
                 SetBubbleVisible(true);
                 okButton.gameObject.SetActive(true);
                 okButton.interactable = true;
+                if (askButton != null)
+                {
+                    askButton.gameObject.SetActive(true);
+                    askButton.interactable = true;
+                }
             });
         }
 
@@ -108,12 +117,14 @@ namespace Farm.UI
             gameObject.SetActive(true);
             nameText.text = who.DisplayName;
             customer.StandAt(who);
+            UpdateCounterFront(who);
             typeText.text = headline;
             bubbleText.text = line;
             SetBubbleIcon(null);
             HidePictureOrder();
             SetBubbleVisible(true);
             okButton.gameObject.SetActive(false);
+            if (askButton != null) askButton.gameObject.SetActive(false);
             customer.PlayReaction(grade, () =>
             {
                 SetBubbleVisible(false);
@@ -269,10 +280,181 @@ namespace Farm.UI
             raw.gameObject.SetActive(true);
         }
 
+        // ---------- 주문 화면 디자인 (메인 시스템/레스토랑_주문씬_UI) ----------
+        // 디자인은 1536x864, 왼쪽 위 기준 px. 캔버스는 1920x1080(1.25배)이고 이 화면은 위 70px(헤더)을 뺀
+        // 1920x1010이라 화면 가운데가 캔버스 가운데보다 35 아래에 있다.
+
+        private const float DesignScale = 1.25f;
+        private const float ScreenOffsetY = 35f;
+        private const string DesignBgName = "DesignBackground";
+        private const string CounterFrontName = "CounterFront";
+
+        private Button askButton;
+        private RawImage counterFront;
+
+        /// <summary>디자인 좌표(왼쪽 위 기준 px) → 이 화면 안의 좌표(가운데 기준).</summary>
+        private static Vector2 D(float x, float y) =>
+            new Vector2((x - 768f) * DesignScale, (432f - y) * DesignScale + ScreenOffsetY);
+
+        private static Vector2 S(float w, float h) => new Vector2(w * DesignScale, h * DesignScale);
+
+        /// <summary>
+        /// 팀 UI 아트로 주문 화면을 디자인(11_목업)처럼 바꾼다. 씬은 그대로 두고 실행할 때 덮어쓴다.
+        /// 그림이 비어 있는 항목은 예전 모습 그대로 둔다.
+        /// </summary>
+        private void ApplyDesignArt()
+        {
+            if (!orderArtLoaded) { orderArt = RestaurantOrderArt.Load(); orderArtLoaded = true; }
+            var art = orderArt;
+            if (art == null) return;
+
+            ApplyBackground(art);
+            ApplyBubble(art);
+            ApplyButtons(art);
+            customer.SetBadgeArt(art.badgeHuman, art.badgePet);
+        }
+
+        /// <summary>
+        /// 배경: 카운터·코인 병·유리병이 그려진 팀 배경 한 장. 코드로 그린 벽·카운터·이름표는 숨긴다.
+        /// 사람 손님이 카운터 뒤에 선 것처럼 보이도록 배경의 카운터 부분(counterTopY 아래)을 손님 앞에 한 번 더 깐다.
+        /// </summary>
+        private void ApplyBackground(RestaurantOrderArt art)
+        {
+            if (art.background == null) return;
+
+            var backdrop = RestaurantBackdrop.Ensure(transform);
+            foreach (Transform child in backdrop)
+            {
+                bool keep = art.showMenuBoard && child.name == "MenuBoard";
+                child.gameObject.SetActive(keep);
+            }
+            var bg = FxArt.Img(backdrop, DesignBgName, new Vector2(0, ScreenOffsetY), new Vector2(1920, 1080), Color.white, art.background);
+            bg.preserveAspect = false;
+            bg.transform.SetAsFirstSibling();
+
+            UiFactory.HideByName(transform, "Wall", "Counter", "CounterTop", "NameTag");
+
+            // 카운터 앞면: 배경 그림의 counterTopY 아래만 잘라 손님 바로 위에 그린다
+            float top = Mathf.Clamp(art.counterTopY, 0f, 863f);
+            float h = 864f - top;
+            counterFront = UiFactory.Rect(transform, CounterFrontName, D(768f, top + h * 0.5f), S(1536f, h))
+                .gameObject.AddComponent<RawImage>();
+            counterFront.raycastTarget = false;
+            var sprite = art.background;
+            var tex = sprite.texture;
+            var area = sprite.textureRect;
+            counterFront.texture = tex;
+            counterFront.uvRect = new Rect(area.x / tex.width, area.y / tex.height,
+                area.width / tex.width, area.height * (h / 864f) / tex.height);
+            var customerRoot = customer.transform;
+            counterFront.transform.SetSiblingIndex(customerRoot.GetSiblingIndex() + 1);
+        }
+
+        /// <summary>
+        /// 펫 손님(그림 있음)은 카운터 위에 올라와 있으므로 앞면을 덮지 않는다 (디자인 그리는 순서 3번 생략).
+        /// 도형으로 그리는 손님은 예전처럼 카운터 뒤에 선다.
+        /// </summary>
+        private void UpdateCounterFront(CustomerData who)
+        {
+            if (counterFront == null || who == null) return;
+            bool petOnCounter = who.Species == Species.Pet && who.Portrait != null;
+            counterFront.gameObject.SetActive(!petOnCounter);
+        }
+
+        /// <summary>
+        /// 말풍선: 본체 660x150 (디자인 610,138), 그림은 사방 80px 여백(꼬리 포함)이라 820x310.
+        /// 그림과 본체의 가운데가 같아서 말풍선 상자에 그림을 그대로 씌운다. 코드로 그린 꼬리는 숨긴다.
+        /// </summary>
+        private void ApplyBubble(RestaurantOrderArt art)
+        {
+            if (art.bubble == null) return;
+
+            var box = (RectTransform)bubbleText.transform.parent;
+            var img = box.GetComponent<Image>();
+            var outline = box.GetComponent<Outline>();
+            if (outline != null) outline.enabled = false;
+            img.sprite = art.bubble;
+            img.type = Image.Type.Simple;
+            img.color = Color.white;
+            box.anchoredPosition = D(940f, 213f);
+            box.sizeDelta = S(820f, 310f);
+
+            UiFactory.HideByName(bubble.transform, "BubbleTail", "TailPatch");
+
+            // 글 주문: 본체 안 가운데 (디자인 Black 30)
+            bubbleText.fontSize = 36f;
+            bubbleText.enableAutoSizing = true;
+            bubbleText.fontSizeMin = 24f;
+            bubbleText.fontSizeMax = 38f;
+            bubbleText.fontStyle = FontStyles.Bold;
+            bubbleText.color = TextColor;
+
+            // 반응 때 쓰는 제목 줄은 말풍선 왼쪽 위 바깥에
+            var type = typeText.rectTransform;
+            type.anchoredPosition = new Vector2(D(610f, 0f).x + 250f + 10f, D(0f, 138f).y + 30f);
+            type.sizeDelta = new Vector2(500f, 34f);
+        }
+
+        /// <summary>
+        /// 대답 버튼 232x72: 수락 "알겠어요!"(금색, 디자인 690,318), 되묻기 "네?"(유리, 958,318).
+        /// 되묻기는 showAskButton을 켰을 때만 만든다. 혼자일 때 수락 버튼은 말풍선 가운데 아래로.
+        /// </summary>
+        private void ApplyButtons(RestaurantOrderArt art)
+        {
+            bool ask = art.showAskButton && art.askButton != null;
+
+            if (art.acceptButton != null)
+            {
+                var pos = ask ? D(806f, 354f) : new Vector2(D(940f, 0f).x, D(0f, 354f).y);
+                StyleAnswerButton(okButton, art.acceptButton, "알겠어요!", pos, Color.white, true);
+            }
+
+            if (ask)
+            {
+                askButton = UiFactory.CreateButton(transform, "AskButton", "네?", D(1074f, 354f), S(232f, 72f),
+                    Color.white, TextColor, 33f);
+                askButton.transform.SetSiblingIndex(okButton.transform.GetSiblingIndex() + 1);
+                StyleAnswerButton(askButton, art.askButton, "네?", D(1074f, 354f), TextColor, false);
+                askButton.onClick.AddListener(() => AskPressed?.Invoke());
+                askButton.gameObject.SetActive(false);
+            }
+        }
+
+        private void StyleAnswerButton(Button button, Sprite sprite, string label, Vector2 pos, Color textColor, bool gold)
+        {
+            var img = (Image)button.targetGraphic;
+            var outline = img.GetComponent<Outline>();
+            if (outline != null) outline.enabled = false;
+            img.sprite = sprite;
+            img.type = Image.Type.Simple;
+            img.color = Color.white;
+            var rt = img.rectTransform;
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = S(284f, 124f); // 본체 232x72 + 사방 26px 여백
+
+            var text = button.GetComponentInChildren<TMP_Text>(true);
+            if (text == null) return;
+            if (bubbleText != null) text.font = bubbleText.font;
+            text.text = label;
+            text.color = textColor;
+            text.fontSize = 33f;
+            text.fontStyle = FontStyles.Bold;
+            text.enableWordWrapping = false;
+            text.rectTransform.anchoredPosition = Vector2.zero;
+            text.rectTransform.sizeDelta = S(232f, 72f);
+            if (gold)
+            {
+                // 금색 버튼 글자: 흰색 + 갈색(#805018) 외곽선
+                text.outlineColor = new Color32(0x80, 0x50, 0x18, 0xFF);
+                text.outlineWidth = 0.18f;
+            }
+        }
+
         private void SetBubbleVisible(bool visible)
         {
             bubble.SetActive(visible);
             if (!visible) okButton.gameObject.SetActive(false);
+            if (!visible && askButton != null) askButton.gameObject.SetActive(false);
         }
     }
 
