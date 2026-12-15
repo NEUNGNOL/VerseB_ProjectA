@@ -21,8 +21,16 @@ namespace Farm.UI
         public RectInt heartCrop;
 
         [Header("따뜻한 것")]
+        [Tooltip("글자 기호(사우나 기호 ♨). 비어 있지 않고 symbolFont가 있으면 그림 대신 이 기호를 쓴다")]
+        public string warmSymbol = "\u2668";
+        public Color warmSymbolColor = new Color(0.91f, 0.36f, 0.20f, 1f);
+        [Tooltip("warmSymbol이 비었거나 기호 폰트가 없을 때 쓰는 그림")]
         public Sprite warm;
         public RectInt warmCrop;
+
+        [Header("기호 폰트")]
+        [Tooltip("♨ 같은 기호가 들어 있는 TMP 폰트. 레스토랑 기본 폰트(KOMACON SDF)는 한글 2,350자만 구워져 있어 ♨가 없다")]
+        public TMPro.TMP_FontAsset symbolFont;
 
         [Header("빨간 것 (그림이 없으면 빨간 동그라미)")]
         public Sprite red;
