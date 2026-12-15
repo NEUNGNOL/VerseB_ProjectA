@@ -41,6 +41,29 @@ namespace Farm.UI
         public Sprite soup;
         public RectInt soupCrop;
 
+        // ---------- 주문 화면 디자인 (메인 시스템/레스토랑_주문씬_UI) ----------
+        // 비어 있는 칸은 예전 모습 그대로 둔다.
+
+        [Header("배경 (01_배경 포커스: 카운터·코인 병·소품이 그려진 그림)")]
+        public Sprite background;
+        [Tooltip("배경 그림에서 카운터가 시작되는 높이 (디자인 1536x864 기준 px). 이 아래를 손님 앞에 다시 덮는다.")]
+        public float counterTopY = 657f;
+        [Tooltip("코드로 그린 메뉴판을 배경 위에 계속 보여 줄지")]
+        public bool showMenuBoard;
+
+        [Header("말풍선 (07_말풍선)")]
+        public Sprite bubble;
+
+        [Header("대답 버튼 (08_대답_버튼)")]
+        public Sprite acceptButton;
+        public Sprite askButton;
+        [Tooltip("\"네?\" 되묻기 버튼. 동작이 정해지면 켠다 (OrderScreenView.AskPressed).")]
+        public bool showAskButton;
+
+        [Header("손님 머리 위 이름표 (09_종족_배지)")]
+        public Sprite badgeHuman;
+        public Sprite badgePet;
+
         public static RestaurantOrderArt Load() => Resources.Load<RestaurantOrderArt>(ResourcePath);
     }
 }
