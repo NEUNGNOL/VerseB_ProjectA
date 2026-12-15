@@ -94,6 +94,11 @@ namespace Farm.UI
         public event Action PrepFinished;
         public event Action FireFinished;
         public event Action RetryPressed;
+        /// <summary>손질 단계에서 도마를 탭할 때마다 (칼질 소리용).</summary>
+        public event Action BoardTapped;
+
+        /// <summary>불 단계에서 팬이 흔들리는 중인지 (볶기 소리용). 다 익거나 팬을 꺼내면 false.</summary>
+        public bool IsStirring => Step == CookStep.Fire && fireRunning && doneness < 1f;
 
         public CookStep Step { get; private set; }
 
@@ -533,6 +538,7 @@ namespace Farm.UI
         {
             if (Step != CookStep.Prep || prepProgress >= 1f) return;
             prepProgress = Mathf.Min(1f, prepProgress + prepPerTap);
+            BoardTapped?.Invoke();
             SetScaleX(prepGauge, prepProgress);
             if (prepProgress >= 1f) StartCoroutine(AfterDelay(() => PrepFinished?.Invoke()));
         }
@@ -573,7 +579,7 @@ namespace Farm.UI
                 panHomeSaved = true;
             }
 
-            bool stirring = Step == CookStep.Fire && fireRunning && doneness < 1f;
+            bool stirring = IsStirring;
             stirAmount = Mathf.MoveTowards(stirAmount, stirring ? 1f : 0f, Time.deltaTime * 2f);
             if (stirAmount <= 0f)
             {
