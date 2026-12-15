@@ -1,0 +1,14 @@
+{
+    "name": "Project.Runtime",
+    "rootNamespace": "Farm",
+    "references": ["UnityEngine.UI", "Unity.TextMeshPro", "ProjectA", "Project.Gacha.Core", "Project.Gacha"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

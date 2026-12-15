@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/KnowledgeFactory/Scenes/KnowledgeFactoryScene.unity
     guid: b6d8558834801da4bb34c726761d323c
+  - enabled: 1
+    path: Assets/_Project/Scenes/RestaurantMain.unity
+    guid: ddfffb2bf62c61348b2dec1337d4a9e1
   m_configObjects: {}

@@ -1,0 +1,4 @@
+﻿ingredientId,name,element,inventoryItemId
+"# 재료 id (영문·숫자, 바꾸지 마세요)",이름,속성: Fire·Water·Earth·Wind·Light (불·물·대지·바람·빛),창고 아이템 id. 비우면 ing_+id
+potato,감자,Earth,
+tomato,토마토,Fire,

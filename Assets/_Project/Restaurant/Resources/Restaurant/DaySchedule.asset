@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a4f0362fe824e7991578f8491fc3032, type: 3}
+  m_Name: DaySchedule
+  m_EditorClassIdentifier: 
+  days:
+  - day: 1
+    businessSec: 0
+    customerCount: 3
+    npcOrder:
+    - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
+    - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
+    - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
+    - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
+    - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
+    orderTypePool: 0000000001000000
+  - day: 2
+    businessSec: 0
+    customerCount: 4
+    npcOrder:
+    - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
+    - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
+    - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
+    - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
+    - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
+    orderTypePool: 000000000100000003000000
+  - day: 3
+    businessSec: 0
+    customerCount: 4
+    npcOrder:
+    - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
+    - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
+    - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
+    - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
+    - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
+    orderTypePool: 00000000010000000300000004000000
