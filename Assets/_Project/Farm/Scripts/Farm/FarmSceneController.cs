@@ -47,8 +47,6 @@ namespace ProjectA.Farm
         [Tooltip("켜면 처음 들어올 때 테스트용 펫을 지급한다 (펫 획득 기능이 생기면 끄세요)")]
         [SerializeField] private bool grantTestPets = true;
         [SerializeField] private List<string> testPetIds = new List<string> { "pet_pyro", "pet_drop", "pet_breeze", "pet_mole" };
-        [Tooltip("테스트 펫을 처음 지급할 때 함께 줄 코인 (밭 해금·씨앗 구매 테스트용, 0 = 안 줌)")]
-        [Min(0)] [SerializeField] private int testGold = 10000;
 
         [Header("Web")]
         [SerializeField] private int targetFrameRate = 60;
@@ -143,7 +141,6 @@ namespace ProjectA.Farm
             Context.Commit(() =>
             {
                 foreach (var id in missing) Context.GrantPet(id);
-                Context.Main.player.gold += testGold;
                 return true;
             });
         }
