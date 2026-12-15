@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cf51826227291941bcdcd15571ae2ca, type: 3}
+  m_Name: CustomerNoteSettings
+  m_EditorClassIdentifier: 
+  knowledgeDatabase: {fileID: 11400000, guid: b27733b2d1ab5a149a001cc00a3f0ae6, type: 2}
+  masterDatabase: {fileID: 11400000, guid: 52c305553e969bc45b1af88eca97c0d3, type: 2}
+  speciesLinks:
+  - species: 0
+    raceId: race_human
+  - species: 1
+    raceId: race_pet
+  customerLinks: []
+  raceInfoFeature: 0
+  preferredFeature: 3
+  dislikedFeature: 1
+  guestFormat: "{race} \xB7 {name}"
+  preferredLine: "{ingredient}{\uC744/\uB97C} \uC88B\uC544\uD574\uC694"
+  dislikedLine: "{ingredient}{\uC744/\uB97C} \uC2EB\uC5B4\uD574\uC694"
+  lockedRaceText: ???
+  lockedPreferredText: "\uC544\uC9C1 \uBAB0\uB77C\uC694"
+  lockedDislikedText: "\uC544\uC9C1 \uBAB0\uB77C\uC694"
+  emptyPreferredText: "\uC5C6\uC74C"
+  emptyDislikedText: "\uC5C6\uC74C"
+  seedNameSuffix: " \uC528\uC557"
