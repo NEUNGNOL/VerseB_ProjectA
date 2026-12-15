@@ -1,0 +1,7 @@
+{
+  "name": "ProjectA.CustomerNote.Editor",
+  "rootNamespace": "ProjectA.CustomerNotes.EditorTools",
+  "references": ["ProjectA", "ProjectA.KnowledgeFactory", "ProjectA.CustomerNote", "Project.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

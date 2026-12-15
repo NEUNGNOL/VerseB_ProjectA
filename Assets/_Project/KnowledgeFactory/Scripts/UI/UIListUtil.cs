@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ProjectA.Knowledge
 {
-    internal static class UIListUtil
+    public static class UIListUtil
     {
         /// <summary>
         /// container에 미리 놓아 둔 항목을 먼저 쓰고, 모자라면 프리팹으로 만들고, 남으면 끈다.
