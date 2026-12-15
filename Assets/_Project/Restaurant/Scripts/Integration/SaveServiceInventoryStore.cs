@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Farm.Restaurant;
 using ProjectA.Core;
@@ -8,7 +9,7 @@ namespace Farm.Integration
 {
     /// <summary>
     /// 게임 세이브(ProjectA SaveService)의 inventory.items를 읽고 바꾼다.
-    /// (같은 파일 아래쪽: recipeFame = 마을 인지도)
+    /// (같은 파일 아래쪽: recipeFame = 마을 인지도, GameWallet = 코인)
     /// 레스토랑 코드에서 게임 세이브 타입을 직접 쓰는 곳은 이 파일뿐이다.
     ///
     /// SaveService에는 아이템을 빼는 함수가 없어서 여기서 직접 처리한다:
@@ -181,5 +182,50 @@ namespace Farm.Integration
             warehouse = new InventoryWarehouse(store);
             return true;
         }
+    }
+
+    /// <summary>
+    /// 게임 공용 코인(player.gold). 농장·씨앗 상점·로비와 같은 값을 쓴다.
+    /// 다른 곳(테스트 골드 메뉴 등)에서 코인이 바뀌어도 GoldChanged로 알려 준다.
+    /// 다 쓰면 Dispose로 이벤트 연결을 끊는다.
+    /// </summary>
+    public class GameWallet : IDisposable
+    {
+        private readonly SaveService save;
+
+        /// <summary>코인이 바뀔 때마다 새 값으로 불린다.</summary>
+        public event Action<int> GoldChanged;
+
+        private GameWallet(SaveService save)
+        {
+            this.save = save;
+            save.DataChanged += OnDataChanged;
+        }
+
+        public int Gold => save.Data != null ? save.Data.player.gold : 0;
+
+        /// <summary>코인을 더한다 (음수면 뺀다). 저장까지 성공하면 true.</summary>
+        public bool Add(int amount) => amount == 0 || save.AddGold(amount);
+
+        public string LastError => save.LastError;
+
+        /// <summary>게임 세이브가 불러와져 있으면 그 코인을 연다. 없거나 손상됐으면 false.</summary>
+        public static bool TryOpen(out GameWallet wallet)
+        {
+            wallet = null;
+            var save = GameSession.GetOrCreateSave();
+            if (save.Status == SaveLoadStatus.NotLoaded) save.Load();
+            if (save.Status != SaveLoadStatus.Loaded || save.Data == null || save.IsWriteBlocked) return false;
+            wallet = new GameWallet(save);
+            return true;
+        }
+
+        public void Dispose()
+        {
+            save.DataChanged -= OnDataChanged;
+            GoldChanged = null;
+        }
+
+        private void OnDataChanged(SaveData data) => GoldChanged?.Invoke(Gold);
     }
 }
