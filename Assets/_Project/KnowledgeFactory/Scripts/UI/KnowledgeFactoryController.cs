@@ -66,6 +66,7 @@ namespace ProjectA.Knowledge
             if (service.Status == SaveLoadStatus.NotLoaded) service.Load(); // 이 씬을 바로 실행한 경우
             save = new KnowledgeSaveAdapter(service);
             Features = new FeatureUnlockService(database, save);
+            Features.KnowledgeChanged += KnowledgeFactoryOverlay.NotifyChanged;
             Progress = new KnowledgeProgressService(database, save, Features);
             Rewards = new KnowledgeRewardService(database, save);
 
@@ -86,7 +87,9 @@ namespace ProjectA.Knowledge
             previewPopup.gameObject.SetActive(false);
             rewardPopup.HideImmediate();
             if (!save.IsAvailable) toast.Show(saveFailedMessage);
-            if (database.Races.Count > 0) SelectRace(database.Races[0].Id);
+            // 레스토랑에서 띄웠으면 응대 중인 손님의 종족부터 보여 준다
+            if (database.FindRace(KnowledgeFactoryOverlay.StartRaceId) != null) SelectRace(KnowledgeFactoryOverlay.StartRaceId);
+            else if (database.Races.Count > 0) SelectRace(database.Races[0].Id);
         }
 
         public void SelectRace(string raceId)
@@ -109,11 +112,12 @@ namespace ProjectA.Knowledge
             if (Progress.GetState(stage) == KnowledgeSlotState.Available) OpenUnlockPopup();
         }
 
-        /// <summary>닫기 버튼(Inspector에서 연결). 로비로 돌아간다.</summary>
+        /// <summary>닫기 버튼(Inspector에서 연결). 다른 씬 위에 띄운 상태면 그 씬으로, 아니면 로비로 돌아간다.</summary>
         public void OnClickClose()
         {
             if (leaving) return;
             leaving = true;
+            if (KnowledgeFactoryOverlay.TryClose()) return;
             GameSession.RequestLobbyOnNextEntry();
             SceneManager.LoadScene(lobbySceneName);
         }

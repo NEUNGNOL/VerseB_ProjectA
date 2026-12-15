@@ -1,0 +1,6 @@
+{
+  "name": "ProjectA.CustomerNote",
+  "rootNamespace": "ProjectA.CustomerNotes",
+  "references": ["ProjectA", "ProjectA.Farm", "ProjectA.KnowledgeFactory", "Project.Runtime", "Unity.TextMeshPro", "UnityEngine.UI"],
+  "autoReferenced": true
+}
