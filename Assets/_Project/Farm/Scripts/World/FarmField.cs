@@ -62,6 +62,20 @@ namespace ProjectA.Farm
             }
         }
 
+        /// <summary>Master 데이터(밭 위치·크기)로 밭을 정한다. 바뀐 경우에만 다시 칠한다.</summary>
+        public void Configure(string id, string newName, Vector2Int newOrigin, Vector2Int newSize)
+        {
+            fieldId = id;
+            displayName = newName;
+            newSize = Vector2Int.Max(newSize, Vector2Int.one);
+            bool moved = origin != newOrigin || size != newSize;
+            origin = newOrigin;
+            size = newSize;
+            if (moved || !IsPainted()) Repaint();
+        }
+
+        public TileBase FieldTile => fieldTile;
+
         /// <summary>Origin/Size대로 타일을 다시 칠한다 (에디터 전용으로 쓰는 걸 권장).</summary>
         [ContextMenu("밭 타일 다시 칠하기")]
         public void Repaint()

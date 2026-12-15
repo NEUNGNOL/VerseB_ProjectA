@@ -31,14 +31,10 @@ namespace ProjectA.Data.Save
         public List<FarmPlotState> farmPlots = new List<FarmPlotState>();
         public List<ResidentState> residents = new List<ResidentState>();
 
-        public static SaveData CreateNew()
-        {
-            var data = new SaveData { createdUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };
-            for (int i = 0; i < data.player.slots.farmPlotSlots; i++)
-                data.farmPlots.Add(new FarmPlotState { plotIndex = i });
-            AddStarterPets(data);
-            return data;
-        }
+        /// <summary>획득한 캐릭터 ID 목록(CharacterData ID). 지식팩토리가 채운다. 가데이터는 여기에 쓰지 않는다.</summary>
+        public List<string> ownedCharacterIds = new List<string>();
+        /// <summary>로비에 세운 캐릭터 ID. 비어 있으면 기본 캐릭터.</summary>
+        public string lobbyCharacterId = "";
 
         /// <summary>
         /// 새 게임 때 펫 관리 칸에 넣어 주는 시작 펫 (노션 '컨텐츠 리스트 - 펫': 화롱 · 포포 · 모찌).
@@ -46,13 +42,22 @@ namespace ProjectA.Data.Save
         /// </summary>
         public static readonly string[] StarterPetIds = { "pet_hwarong", "pet_popo", "pet_mochi" };
 
-        /// <summary>시작 펫을 pets 목록에 추가한다. 이미 있는 펫은 건드리지 않는다.</summary>
+        /// <summary>시작 펫을 pets 목록에 추가한다.</summary>
         public static void AddStarterPets(SaveData data)
         {
             if (data == null) return;
             data.pets ??= new List<PetState>();
             foreach (var petId in StarterPetIds)
                 data.pets.Add(new PetState { instanceId = Guid.NewGuid().ToString("N"), petId = petId });
+        }
+
+        public static SaveData CreateNew()
+        {
+            var data = new SaveData { createdUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };
+            for (int i = 0; i < data.player.slots.farmPlotSlots; i++)
+                data.farmPlots.Add(new FarmPlotState { plotIndex = i });
+            AddStarterPets(data);
+            return data;
         }
 
         /// <summary>역직렬화 후 누락된 참조형 필드를 채운다(구버전/부분 손상 방어).</summary>
@@ -68,6 +73,8 @@ namespace ProjectA.Data.Save
             recipeFame ??= new List<RecipeFame>();
             farmPlots ??= new List<FarmPlotState>();
             residents ??= new List<ResidentState>();
+            ownedCharacterIds ??= new List<string>();
+            lobbyCharacterId ??= "";
             if (currentDay < 1) currentDay = 1;
             if (player.masteryLevel < 1) player.masteryLevel = 1;
             // 처음 열려 있는 펫 칸은 9칸 (노션 '시스템 디자인 - 펫 관리'). 8칸이던 예전 세이브도 9칸으로 맞춘다.
@@ -122,6 +129,8 @@ namespace ProjectA.Data.Save
         public string knowledgeId;
         public bool unlocked;
         public int progress;
+        /// <summary>지식 팩토리 단계 보상을 받았는지.</summary>
+        public bool rewardClaimed;
     }
 
     [Serializable]

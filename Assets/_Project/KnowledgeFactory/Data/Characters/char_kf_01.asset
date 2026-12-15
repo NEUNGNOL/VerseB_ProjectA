@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdea73f73308a384c8a52dad3ef0980b, type: 3}
+  m_Name: char_kf_01
+  m_EditorClassIdentifier: 
+  id: char_kf_01
+  displayName: "\uC784\uC2DC \uC778\uAC04 \uCE90\uB9AD\uD130"
+  description: "\uC9C0\uC2DD \uD329\uD1A0\uB9AC 5\uB2E8\uACC4 \uD574\uAE08 \uCE90\uB9AD\uD130
+    (\uC784\uC2DC)"
+  cardSprite: {fileID: 21300000, guid: 102a6aac15ef50d44aee2c385c731974, type: 3}
+  cardBackgroundSprite: {fileID: 0}
+  lobbySprite: {fileID: 21300000, guid: afc917595d7b2d849b287cf1ccceae5a, type: 3}
+  lobbyScale: 1
+  lobbyOffsetX: 0
+  lobbyOffsetY: 0
+  lobbyLines:
+  - "\uCD08\uB300\uD574 \uC918\uC11C \uACE0\uB9C8\uC6CC!"
