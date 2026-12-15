@@ -93,8 +93,9 @@ namespace Farm.UI
             {
                 typeText.text = string.Empty; // 주문 유형은 데이터에만 둔다 (화면에 표시하지 않음)
                 bubbleText.text = OrderTexts.Bubble(order);
-                // 그림형(펫) 주문은 원하는 재료 그림을 말풍선 왼쪽에 보여준다
-                SetBubbleIcon(order.IsPicture && order.WantedIngredient != null ? order.WantedIngredient.Icon : null);
+                // 그림형(펫) 주문은 글자 대신 [재료 그림] + [기호 그림]으로 보여 준다 (그림이 없으면 글자 그대로)
+                SetBubbleIcon(null);
+                if (!ShowPictureOrder(order)) HidePictureOrder();
                 SetBubbleVisible(true);
                 okButton.gameObject.SetActive(true);
                 okButton.interactable = true;
@@ -110,6 +111,7 @@ namespace Farm.UI
             typeText.text = headline;
             bubbleText.text = line;
             SetBubbleIcon(null);
+            HidePictureOrder();
             SetBubbleVisible(true);
             okButton.gameObject.SetActive(false);
             customer.PlayReaction(grade, () =>
@@ -131,6 +133,134 @@ namespace Farm.UI
             UiFactory.SetIcon(bubbleText.transform.parent, "WantIcon", icon, new Vector2(-310, 0), 160);
             bubbleText.rectTransform.anchoredPosition = icon != null ? new Vector2(90, 0) : Vector2.zero;
             bubbleText.rectTransform.sizeDelta = icon != null ? new Vector2(580, 180) : new Vector2(760, 180);
+        }
+
+        // ---------- 그림형 주문: [재료] + [기호] ----------
+
+        private const string PictureRootName = "PictureOrder";
+        private RestaurantOrderArt orderArt;
+        private bool orderArtLoaded;
+
+        /// <summary>
+        /// 그림형 주문을 그림으로 보여 준다. 디자인(02_주문_펫손님_그림말풍선) 배치:
+        /// 재료 그림 + "+" + 기호 그림을 말풍선 가운데에 놓는다. 그릴 수 없으면 false (글자로 둔다).
+        /// </summary>
+        private bool ShowPictureOrder(Order order)
+        {
+            if (!order.IsPicture || order.WantedIngredient == null || order.WantedIngredient.Icon == null) return false;
+            if (!orderArtLoaded) { orderArt = RestaurantOrderArt.Load(); orderArtLoaded = true; }
+            if (orderArt == null) return false;
+
+            var box = bubbleText.transform.parent;
+            var root = box.Find(PictureRootName) as RectTransform;
+            if (root == null) root = BuildPictureOrder(box);
+
+            // 기호: 노션 그림형 주문 규칙과 같은 우선순위 (따뜻한 것 → 빨간 것 → 국물 → 하트)
+            var tags = order.WantedTags;
+            var tagImage = root.Find("Tag").GetComponent<Image>();
+            var tagRaw = root.Find("TagCrop").GetComponent<RawImage>();
+            var tagText = root.Find("TagSymbol").GetComponent<TMP_Text>();
+            tagImage.gameObject.SetActive(false);
+            tagRaw.gameObject.SetActive(false);
+            tagText.gameObject.SetActive(false);
+            if ((tags & DishTag.Warm) != 0)
+            {
+                // 사우나 기호 ♨ (기호 폰트가 없으면 그림)
+                if (!SetSymbolTag(tagText, orderArt.warmSymbol, orderArt.symbolFont, orderArt.warmSymbolColor))
+                    SetCroppedTag(tagRaw, orderArt.warm, orderArt.warmCrop);
+            }
+            else if ((tags & DishTag.Red) != 0)
+            {
+                if (orderArt.red != null) SetCroppedTag(tagRaw, orderArt.red, orderArt.redCrop);
+                else SetTag(tagImage, FxArt.Circle, orderArt.redColor); // 빨간 것 그림이 아직 없어 빨간 동그라미로
+            }
+            else if ((tags & DishTag.Soup) != 0) SetCroppedTag(tagRaw, orderArt.soup, orderArt.soupCrop);
+            else SetCroppedTag(tagRaw, orderArt.heart, orderArt.heartCrop);
+
+            if (!tagImage.gameObject.activeSelf && !tagRaw.gameObject.activeSelf && !tagText.gameObject.activeSelf) return false; // 기호 그림이 비어 있으면 글자로
+
+            var ingredient = root.Find("Ingredient").GetComponent<Image>();
+            ingredient.sprite = order.WantedIngredient.Icon;
+            root.gameObject.SetActive(true);
+            bubbleText.gameObject.SetActive(false);
+            return true;
+        }
+
+        private void HidePictureOrder()
+        {
+            var root = bubbleText.transform.parent.Find(PictureRootName);
+            if (root != null) root.gameObject.SetActive(false);
+            bubbleText.gameObject.SetActive(true);
+        }
+
+        /// <summary>
+        /// 말풍선 안에 그림 자리를 만든다 (디자인 목업 비율을 말풍선 크기에 맞춤):
+        /// 재료 중심 -95 · 크기 120, "+" 가운데, 기호 중심 +92.
+        /// 기호는 잘라 쓰는 그림(TagCrop, 높이 80)이 기본이고, 빨간 동그라미 대체(Tag)만 64.
+        /// </summary>
+        private RectTransform BuildPictureOrder(Transform box)
+        {
+            var root = UiFactory.Rect(box, PictureRootName, Vector2.zero, new Vector2(760, 180));
+
+            var ingredient = UiFactory.Rect(root, "Ingredient", new Vector2(-95, 0), new Vector2(120, 120)).gameObject.AddComponent<Image>();
+            ingredient.preserveAspect = true;
+            ingredient.raycastTarget = false;
+
+            var plus = UiFactory.Label(root, "Plus", "+", 52, new Vector2(0, 2), new Vector2(60, 70),
+                new Color32(0x37, 0x46, 0x58, 0xFF));
+            plus.font = bubbleText.font;
+            plus.fontStyle = TMPro.FontStyles.Bold;
+
+            var tag = UiFactory.Rect(root, "Tag", new Vector2(92, 0), new Vector2(64, 64)).gameObject.AddComponent<Image>();
+            tag.preserveAspect = true;
+            tag.raycastTarget = false;
+
+            var crop = UiFactory.Rect(root, "TagCrop", new Vector2(92, 0), new Vector2(80, 80)).gameObject.AddComponent<RawImage>();
+            crop.raycastTarget = false;
+
+            var symbol = UiFactory.Label(root, "TagSymbol", string.Empty, 84, new Vector2(92, 4), new Vector2(110, 110), Color.white);
+            symbol.enableWordWrapping = false;
+            return root;
+        }
+
+        /// <summary>글자 기호(♨ 등)를 기호 폰트로 쓴다. 기호나 폰트가 없으면 false.</summary>
+        private static bool SetSymbolTag(TMP_Text text, string symbol, TMP_FontAsset font, Color color)
+        {
+            if (string.IsNullOrEmpty(symbol) || font == null) return false;
+            text.font = font;
+            text.text = symbol;
+            text.color = color;
+            text.gameObject.SetActive(true);
+            return true;
+        }
+
+        private static void SetTag(Image image, Sprite sprite, Color color)
+        {
+            if (sprite == null) return;
+            image.sprite = sprite;
+            image.color = color;
+            image.gameObject.SetActive(true);
+        }
+
+        /// <summary>그림의 일부만 보여 준다 (하트 여러 개가 그려진 그림에서 하나만). crop 폭이 0이면 그림 전체.</summary>
+        private static void SetCroppedTag(RawImage raw, Sprite sprite, RectInt crop)
+        {
+            if (sprite == null || sprite.texture == null) return;
+            var tex = sprite.texture;
+            var area = sprite.textureRect; // 아틀라스에 묶여 있어도 맞도록 스프라이트 자리를 기준으로
+            if (crop.width <= 0 || crop.height <= 0) crop = new RectInt(0, 0, (int)area.width, (int)area.height);
+
+            // crop은 왼쪽 위 기준 → 텍스처 UV는 왼쪽 아래 기준
+            float x = area.x + crop.x;
+            float y = area.y + (area.height - crop.y - crop.height);
+            raw.texture = tex;
+            raw.uvRect = new Rect(x / tex.width, y / tex.height, (float)crop.width / tex.width, (float)crop.height / tex.height);
+
+            // 잘라 낸 부분의 비율을 유지한다 (높이 기준)
+            var rt = raw.rectTransform;
+            float h = rt.sizeDelta.y;
+            rt.sizeDelta = new Vector2(h * crop.width / crop.height, h);
+            raw.gameObject.SetActive(true);
         }
 
         private void SetBubbleVisible(bool visible)
