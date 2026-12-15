@@ -74,7 +74,7 @@ namespace Farm.UI
 
         private void Awake()
         {
-            UiFactory.HideByName(transform, "BadgeNote", "RecallNote");
+            UiFactory.HideByName(transform, "BadgeNote", "RecallNote", "RecallCard");
             RestaurantBackdrop.Ensure(transform); // 식당 실내 배경 (씬을 다시 만들 필요 없음)
             okButton.onClick.AddListener(() =>
             {

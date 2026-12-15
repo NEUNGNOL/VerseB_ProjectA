@@ -67,7 +67,8 @@ namespace Farm.UI
         private UiScreen current;
         public bool IsCooking => current == UiScreen.Cook;
         private int day = 1;
-        private int gold;
+        private int gold;                            // 게임 세이브가 없을 때만 쓰는 레스토랑 코인 (테스트용)
+        private GameWallet wallet;                   // 게임 공용 코인 (player.gold). 있으면 이쪽만 쓴다
         private IWarehouse warehouse;                // 창고: 게임 세이브 창고, 없으면 테스트 재고
         private bool isGameWarehouse;
         private KitchenTrays trays;                  // 주방 재료 트레이 (조리는 여기서 꺼낸다)
@@ -118,13 +119,14 @@ namespace Farm.UI
 
             isGameWarehouse = useGameWarehouse && GameWarehouse.TryOpen(out warehouse);
             isGameFame = GameRecipeFame.TryOpen(out var fameStore);
+            OpenWallet();
             fame = new RecipeFameTracker(isGameFame ? (IRecipeFameStore)fameStore : new InMemoryRecipeFameStore(), nameKnownSales);
 
             if (saveSystem == null)
             {
                 SyncKitchenPets();
                 ApplyTestStartDay();
-                header.SetGold(gold);
+                RefreshGold();
                 ShowPrep();
                 return;
             }
@@ -134,7 +136,7 @@ namespace Farm.UI
                 ApplySave(data);
                 SyncKitchenPets(); // 저장된 배치를 게임 세이브에 맞춘다 (돌려보낸 펫 · 농장으로 간 펫은 빠짐)
                 ApplyTestStartDay();
-                header.SetGold(gold);
+                RefreshGold();
                 ShowPrep();
             });
         }
@@ -445,9 +447,8 @@ namespace Farm.UI
                 yield break;
             }
 
-            gold += record.Price + record.Tip;
+            EarnGold(record.Price + record.Tip);
             roster?.RecordCooking(prepScreen.PetInfoAt(KitchenSlotKind.Pan)?.instanceId);
-            header.SetGold(gold);
             string headline = $"{ReactionText.GradeName(record.Grade)}!  +{record.Price + record.Tip}G";
             string line = ReactionText.Get(record.Grade, customer.Species);
             if (customer.Species == Species.Human) line = $"\"{line}\""; // 펫은 (행동 묘사) 그대로
@@ -506,7 +507,39 @@ namespace Farm.UI
             trays = null;
         }
 
-        private void OnDestroy() => ReturnTraysToWarehouse();
+        private void OnDestroy()
+        {
+            ReturnTraysToWarehouse();
+            wallet?.Dispose();
+            wallet = null;
+        }
+
+        // ----- 코인 -----
+
+        /// <summary>
+        /// 게임 공용 코인을 연다. 농장·씨앗 상점·로비와 같은 player.gold를 쓴다.
+        /// 게임 세이브가 없으면(레스토랑 씬만 바로 실행 등) 레스토랑 세이브의 코인으로 대신한다.
+        /// </summary>
+        private void OpenWallet()
+        {
+            if (!GameWallet.TryOpen(out wallet)) return;
+            wallet.GoldChanged += header.SetGold; // 테스트 골드 메뉴 등 다른 곳에서 바뀌어도 바로 반영
+        }
+
+        private void RefreshGold() => header.SetGold(wallet != null ? wallet.Gold : gold);
+
+        private void EarnGold(int amount)
+        {
+            if (wallet != null)
+            {
+                if (!wallet.Add(amount)) Debug.LogWarning($"[Restaurant] 코인을 저장하지 못했어요: {wallet.LastError}");
+            }
+            else
+            {
+                gold += amount;
+            }
+            RefreshGold();
+        }
 
         // ----- 소리 -----
 
