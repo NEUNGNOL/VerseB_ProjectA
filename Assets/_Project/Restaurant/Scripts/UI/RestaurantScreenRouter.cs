@@ -403,7 +403,8 @@ namespace Farm.UI
         {
             Go(UiScreen.Cook);
             cookStartTime = Time.time;
-            cookScreen.Open(session.CurrentOrder, trays, prepScreen.PetAt(KitchenSlotKind.Pan));
+            var panPet = prepScreen.PetInfoAt(KitchenSlotKind.Pan);
+            cookScreen.Open(session.CurrentOrder, trays, panPet?.displayName, panPet != null && panPet.element == Element.Fire);
         }
 
         private void OnIngredientsConfirmed(List<IngredientAmount> amounts)
