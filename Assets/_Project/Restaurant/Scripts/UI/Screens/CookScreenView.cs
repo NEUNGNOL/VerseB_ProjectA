@@ -113,6 +113,8 @@ namespace Farm.UI
         private float fireTime;
         private float doneness;
         private string panPet;
+        private int assistChance;
+        private float specialtySpeed;
         private bool panPetFire; // 프라이팬 펫이 불 속성일 때만 화르륵(불 1.5배·굽기 가속)
         private FlameEffect flame;
         private Vector2 panHome;
@@ -291,13 +293,16 @@ namespace Farm.UI
 
         /// <summary>조리 화면 진입. 재료는 주방 트레이에서 꺼낸다.</summary>
         /// <param name="panPetIsFire">프라이팬 펫이 불 속성이면 true. 다른 속성 펫은 옆에서 지켜보기만 한다.</param>
-        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName, bool panPetIsFire = false)
+        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName, bool panPetIsFire = false,
+            int cookingAccuracy = 0, int cookingSpeedPercent = 0)
         {
             gameObject.SetActive(true);
             if (trays != null) trays.Changed -= RefreshIngredients;
             trays = kitchenTrays;
             trays.Changed += RefreshIngredients;
             panPet = panPetName;
+            assistChance = panPet == null ? 0 : cookingAccuracy;
+            specialtySpeed = panPet == null ? 1f : 1f + cookingSpeedPercent / 100f;
             panPetFire = panPetName != null && panPetIsFire;
             noteText.text = $"{order.Customer.DisplayName}\n{OrderTexts.Bubble(order)}";
             notePopup.SetActive(false);
@@ -338,21 +343,13 @@ namespace Farm.UI
                     LastQuality = CookingJudge.FullQuality;
                     donenessGauge.localScale = new Vector3(1f, 0f, 1f);
                     firePetText.text = panPetFire ? $"{panPet} 화르륵! 굽기 가속"
-                        : panPet != null ? $"{panPet}{SubjectParticle(panPet)} 지켜보고 있어요"
+                        : panPet != null ? $"{panPet} 조리 보정 {assistChance}%"
                         : "익을 때까지 기다려요";
                     ApplyCookware();
                     break;
             }
         }
 
-        /// <summary>이름 끝 글자에 받침이 있으면 "이", 없으면 "가" (한글이 아니면 "가").</summary>
-        private static string SubjectParticle(string name)
-        {
-            if (string.IsNullOrEmpty(name)) return "가";
-            char last = name[name.Length - 1];
-            if (last < '\uAC00' || last > '\uD7A3') return "가";
-            return (last - 0xAC00) % 28 != 0 ? "이" : "가";
-        }
 
         /// <summary>불 조리 도구 선택: 국물 요리는 웍, 나머지는 프라이팬.</summary>
         public void SetCookware(bool wok) => useWok = wok;
@@ -445,7 +442,7 @@ namespace Farm.UI
             timingMarker.anchoredPosition = new Vector2(x, 0f);
 
             // 익힘: 보통은 fireDuration초, 불 속성 펫이 있으면 petFireSpeed배 빠르게
-            float speed = panPetFire ? petFireSpeed : 1f;
+            float speed = (panPetFire ? petFireSpeed : 1f) * specialtySpeed;
             doneness = Mathf.Clamp01(doneness + Time.deltaTime * speed / Mathf.Max(0.1f, fireDuration));
             donenessGauge.localScale = new Vector3(1f, doneness, 1f);
             if (doneness >= 1f && panPet == null) firePetText.text = "다 익었어요! 팬을 탭하세요";
@@ -456,6 +453,8 @@ namespace Farm.UI
 
         private void BuildTray()
         {
+            var lockedSlot = trayRoot.Find("TrayLocked");
+            if (lockedSlot != null) lockedSlot.gameObject.SetActive(trays.Trays.Count < 3);
             foreach (var item in trayItems) Destroy(item.button.gameObject);
             trayItems.Clear();
 
@@ -476,7 +475,7 @@ namespace Farm.UI
 
             int pets = 0;
             foreach (var t in trays.Trays) if (t.HasPet) pets++;
-            trayPetText.text = pets > 0 ? "펫이 있는 트레이: 비면 창고에서 자동 보충" : "펫 없음: 비면 탭해서 직접 채우기";
+            trayPetText.text = pets > 0 ? "자동 보충 실패 시 빈 트레이를 탭하세요" : "펫 없음: 비면 탭해서 직접 채우기";
         }
 
         /// <summary>트레이 탭: 재료가 있으면 그릇에 담고, 비었으면 창고에서 채운다.</summary>
@@ -551,7 +550,7 @@ namespace Farm.UI
                 if (item.hintText != null)
                 {
                     item.hintText.text = tray.Amount == 0
-                        ? (inWarehouse > 0 ? (tray.HasPet ? "보충 중" : "탭해서 채우기") : "창고 비었음")
+                        ? (inWarehouse > 0 ? "탭해서 채우기" : "창고 비었음")
                         : $"창고 {inWarehouse}";
                 }
                 item.button.interactable = left > 0 || (tray.Amount == 0 && inWarehouse > 0);
@@ -587,7 +586,12 @@ namespace Farm.UI
             if (doneness < 1f) return; // 덜 익었으면 아직 못 꺼낸다
             fireRunning = false;
             LastQuality = MeasureQuality();
-            firePetText.text = LastQuality >= qualityInZone ? "딱 좋은 타이밍!" : LastQuality >= qualityNear ? "조금 아쉬워요" : "타이밍을 놓쳤어요";
+            if (LastQuality < qualityInZone && assistChance > 0 && UnityEngine.Random.Range(0, 100) < assistChance)
+            {
+                LastQuality = LastQuality < qualityNear ? qualityNear : qualityInZone;
+                firePetText.text = $"{panPet} 도움! 완성도 {LastQuality}%";
+            }
+            else firePetText.text = LastQuality >= qualityInZone ? "딱 좋은 타이밍!" : LastQuality >= qualityNear ? "조금 아쉬워요" : "타이밍을 놓쳤어요";
             StartCoroutine(AfterDelay(() => FireFinished?.Invoke()));
         }
 

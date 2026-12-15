@@ -128,7 +128,7 @@ namespace Farm.Restaurant
             if (CurrentOrder == null) return ServeStatus.NoCustomer;
             if (!stock.TryConsume(picked)) return ServeStatus.NotEnoughIngredients;
 
-            var result = CookingJudge.Judge(CurrentOrder, picked, recipes, rules, quality);
+            var result = CookingJudge.Judge(CurrentOrder, picked, recipes, rules, quality, orderContext);
             record = new ServiceRecord(CurrentCustomer, CurrentOrder, result);
             records.Add(record);
             Served?.Invoke(record);

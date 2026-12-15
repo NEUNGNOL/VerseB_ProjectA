@@ -1,0 +1,6 @@
+{
+    "name": "Project.Restaurant.KnowledgeLink",
+    "rootNamespace": "Farm.Integration",
+    "references": ["Project.Runtime", "ProjectA", "ProjectA.CustomerNote", "ProjectA.KnowledgeFactory"],
+    "autoReferenced": true
+}

@@ -22,6 +22,45 @@ namespace Farm.Tests
             return CookingJudge.Judge(order, picked, d.Recipes, rules, quality);
         }
 
+        [Test]
+        public void RestaurantRules_ReadPetTaboosFromCustomerNote()
+        {
+            const string root = "Assets/_Project/Restaurant/Data/Test/";
+            var rulesAsset = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.ScriptableObject>(
+                root + "RestaurantRaceRules.asset") as IRaceTaboo;
+            var onion = UnityEditor.AssetDatabase.LoadAssetAtPath<IngredientData>(root + "Ingredient_onion.asset");
+            Assert.NotNull(rulesAsset);
+            Assert.IsTrue(rulesAsset.IsTaboo(d.Mungchi, onion));
+            Assert.IsFalse(rulesAsset.IsTaboo(d.Tom, onion));
+        }
+
+        [Test]
+        public void RaceTaboo_AvoidsRequestsAndOverridesPerfectDish()
+        {
+            var context = new OrderContext(null, null, 3, taboo: (guest, item) => item == d.Potato);
+            var safe = OrderGenerator.Create(d.Tom, null, d.Recipes, context);
+            Assert.AreNotEqual(d.Potato, safe.WantedIngredient);
+            var order = OrderGenerator.Create(d.Tom, null, d.Recipes);
+            var result = CookingJudge.Judge(order, Pick(Amt(d.Potato, 1)), d.Recipes, rules, context: context);
+            Assert.AreEqual(JudgeGrade.Disliked, result.Grade);
+            Assert.AreEqual(rules.dislikedReward, result.Price);
+        }
+
+        [Test]
+        public void SeasonalMenu_RotatesOnlyStockedSingleIngredients()
+        {
+            var stock = new InMemoryIngredientStock();
+            var assigned = new IngredientData[0];
+            var menu = new[] { d.HashBrown, d.BakedPotato };
+            Assert.IsNull(SeasonalMenu.Choose(menu, stock, 1, assigned));
+            stock.Add(d.Potato, 1);
+            Assert.AreSame(d.BakedPotato, SeasonalMenu.Choose(menu, stock, 1, assigned));
+            stock.Add(d.Potato, 1);
+            Assert.AreSame(d.HashBrown, SeasonalMenu.Choose(menu, stock, 1, assigned));
+            Assert.AreSame(d.BakedPotato, SeasonalMenu.Choose(menu, stock, 2, assigned));
+            Assert.IsNull(SeasonalMenu.Choose(menu, stock, 2, new[] { d.Potato }));
+        }
+
         // --- 레시피 매칭 ---
 
         [Test] public void 감자1개는_감자구이() =>

@@ -44,7 +44,7 @@ namespace Farm.Integration
         public static string LastError => GachaStoreFactory.LastError;
 
         /// <summary>영업 준비 화면에 넣을 펫 목록 (얻은 순서).</summary>
-        public List<PrepScreenView.PetInfo> BuildPetInfos()
+        public List<PrepScreenView.PetInfo> BuildPetInfos(int specialtyAccuracy, int refillBonus, int cookingSpeedBonus)
         {
             var list = new List<PrepScreenView.PetInfo>();
             petIdOf.Clear();
@@ -53,12 +53,24 @@ namespace Farm.Integration
                 var def = database.Get(pet.PetId);
                 if (def == null || string.IsNullOrEmpty(pet.InstanceId)) continue; // DB에서 빠진 펫은 보여 주지 않는다
                 petIdOf[pet.InstanceId] = pet.PetId;
+                int accuracy = database.RestaurantAccuracyOf(def.Grade);
+                int tier = PetWorkProgress.Tier(pet.Level);
+                bool cooks = false, refills = false;
+                foreach (var task in def.GoodAt)
+                {
+                    cooks |= task == PetWork.Cooking;
+                    refills |= task == PetWork.Refilling;
+                }
+                int expert = Mathf.Max(accuracy, specialtyAccuracy);
                 list.Add(new PrepScreenView.PetInfo
                 {
                     instanceId = pet.InstanceId,
                     displayName = def.DisplayName,
                     element = (Element)(int)def.MainElement, // 번호를 같게 맞춰 둠 (PetElement 주석)
                     level = pet.Level,
+                    cookingAccuracy = cooks ? expert : accuracy,
+                    refillAccuracy = refills ? Mathf.Min(100, expert + tier * refillBonus) : accuracy,
+                    cookingSpeedPercent = cooks ? tier * cookingSpeedBonus : 0,
                     icon = def.Icon,
                     atFarm = pet.Assignment == PetPlaces.Farm,
                 });
