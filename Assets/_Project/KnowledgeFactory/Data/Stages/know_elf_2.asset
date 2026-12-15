@@ -21,7 +21,9 @@ MonoBehaviour:
     \uC7AC\uB8CC\uAC00 \uB4E4\uC5B4\uAC04 \uC694\uB9AC\uB97C \uB0B4\uBA74 \uAE30\uBD84\uC774
     \uC88B\uC544\uC838\uC694.\n(\uC784\uC2DC \uB0B4\uC6A9)"
   unlockCoinCost: 2000
-  featureUnlocks: []
+  featureUnlocks:
+  - featureType: 3
+    targetId: race_elf
   rewards:
   - rewardType: 0
     rewardId: seed_cabbage
