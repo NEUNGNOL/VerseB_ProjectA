@@ -26,6 +26,8 @@ namespace Farm.UI
         [Tooltip("농장 HUD와 같은 코인 아이콘")]
         public Sprite coinIcon;
         public Sprite coinPlusButton;
+        [Tooltip("코인 칸의 + 버튼을 보일지. 상점 등 동작이 정해지기 전까지 끈다")]
+        public bool showCoinPlus = false;
 
         [Header("메뉴 버튼 (일시정지 메뉴를 연다)")]
         public Sprite menuPanel;
