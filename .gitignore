@@ -120,3 +120,7 @@ InitTestScene*.unity*
 # OS 관련 파일
 .DS_Store
 Thumbs.db
+
+# Unity가 잘못 만든 임시 프로젝트·업그레이드 로그
+/New Unity Project/
+UpgradeLog.htm
