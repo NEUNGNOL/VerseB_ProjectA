@@ -40,3 +40,12 @@ MonoBehaviour:
     m_Width: 980
     m_Height: 908
   symbolFont: {fileID: 11400000, guid: e269e74900a9b78418e1ff5f18adc268, type: 2}
+  background: {fileID: 21300000, guid: 2aa4f75a3ff2c8f4b959101a3a453c90, type: 3}
+  counterTopY: 657
+  showMenuBoard: 0
+  bubble: {fileID: 21300000, guid: 3a79d1c05ba67d544a7d33706d0a252b, type: 3}
+  acceptButton: {fileID: 21300000, guid: ec6d03297e5d76644bc2b71c590bb5cf, type: 3}
+  askButton: {fileID: 21300000, guid: 15c019a95d9937d4aa49c6f9082cbb19, type: 3}
+  showAskButton: 0
+  badgeHuman: {fileID: 21300000, guid: 1b7ab979763a9614fbbce4bde39528b9, type: 3}
+  badgePet: {fileID: 21300000, guid: b1783206f82211943adb575cee558e99, type: 3}
