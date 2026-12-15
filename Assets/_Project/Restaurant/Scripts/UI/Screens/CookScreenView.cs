@@ -113,6 +113,7 @@ namespace Farm.UI
         private float fireTime;
         private float doneness;
         private string panPet;
+        private bool panPetFire; // 프라이팬 펫이 불 속성일 때만 화르륵(불 1.5배·굽기 가속)
         private FlameEffect flame;
         private Vector2 panHome;
         private bool panHomeSaved;
@@ -289,13 +290,15 @@ namespace Farm.UI
         }
 
         /// <summary>조리 화면 진입. 재료는 주방 트레이에서 꺼낸다.</summary>
-        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName)
+        /// <param name="panPetIsFire">프라이팬 펫이 불 속성이면 true. 다른 속성 펫은 옆에서 지켜보기만 한다.</param>
+        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName, bool panPetIsFire = false)
         {
             gameObject.SetActive(true);
             if (trays != null) trays.Changed -= RefreshIngredients;
             trays = kitchenTrays;
             trays.Changed += RefreshIngredients;
             panPet = panPetName;
+            panPetFire = panPetName != null && panPetIsFire;
             noteText.text = $"{order.Customer.DisplayName}\n{OrderTexts.Bubble(order)}";
             notePopup.SetActive(false);
             BuildTray();
@@ -334,10 +337,21 @@ namespace Farm.UI
                     stirTime = 0f;
                     LastQuality = CookingJudge.FullQuality;
                     donenessGauge.localScale = new Vector3(1f, 0f, 1f);
-                    firePetText.text = panPet != null ? $"{panPet} 화르륵! 굽기 가속" : "익을 때까지 기다려요";
+                    firePetText.text = panPetFire ? $"{panPet} 화르륵! 굽기 가속"
+                        : panPet != null ? $"{panPet}{SubjectParticle(panPet)} 지켜보고 있어요"
+                        : "익을 때까지 기다려요";
                     ApplyCookware();
                     break;
             }
+        }
+
+        /// <summary>이름 끝 글자에 받침이 있으면 "이", 없으면 "가" (한글이 아니면 "가").</summary>
+        private static string SubjectParticle(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "가";
+            char last = name[name.Length - 1];
+            if (last < '\uAC00' || last > '\uD7A3') return "가";
+            return (last - 0xAC00) % 28 != 0 ? "이" : "가";
         }
 
         /// <summary>불 조리 도구 선택: 국물 요리는 웍, 나머지는 프라이팬.</summary>
@@ -391,7 +405,7 @@ namespace Farm.UI
         private void UpdateFlame()
         {
             if (flame == null) return;
-            float intensity = !fireRunning ? 0f : doneness >= 1f ? 0.45f : panPet != null ? 1.5f : 1f;
+            float intensity = !fireRunning ? 0f : doneness >= 1f ? 0.45f : panPetFire ? 1.5f : 1f;
             flame.SetIntensity(intensity);
         }
 
@@ -430,8 +444,8 @@ namespace Farm.UI
             float x = Mathf.PingPong(fireTime * markerSpeed, 1f) * 2f * half - half;
             timingMarker.anchoredPosition = new Vector2(x, 0f);
 
-            // 익힘: 펫이 없으면 fireDuration초, 펫이 있으면 petFireSpeed배 빠르게
-            float speed = panPet != null ? petFireSpeed : 1f;
+            // 익힘: 보통은 fireDuration초, 불 속성 펫이 있으면 petFireSpeed배 빠르게
+            float speed = panPetFire ? petFireSpeed : 1f;
             doneness = Mathf.Clamp01(doneness + Time.deltaTime * speed / Mathf.Max(0.1f, fireDuration));
             donenessGauge.localScale = new Vector3(1f, doneness, 1f);
             if (doneness >= 1f && panPet == null) firePetText.text = "다 익었어요! 팬을 탭하세요";
@@ -610,7 +624,7 @@ namespace Farm.UI
                 return;
             }
 
-            float speed = panPet != null ? 1.6f : 1f;
+            float speed = panPetFire ? 1.6f : 1f; // 불 펫이 도우면 팬을 더 빨리 흔든다
             stirTime += Time.deltaTime * speed;
             float wave = Mathf.Sin(stirTime * stirSpeed * Mathf.PI * 2f);
 
