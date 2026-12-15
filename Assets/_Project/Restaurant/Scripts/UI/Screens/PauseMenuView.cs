@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Farm.UI
 {
     /// <summary>
-    /// 상단 II 버튼으로 여는 일시정지 메뉴: [계속하기] / [로비로 가기].
+    /// 상단 메뉴(≡) 버튼으로 여는 메뉴: 안내 문구 + [계속하기] / [로비로 가기] / [설정 (개발중)].
     /// 열려 있는 동안 Time.timeScale = 0 이라 조리 타이머와 자동 서빙이 멈춘다.
     /// 씬을 다시 만들지 않아도 되도록 실행 중에 만든다 (정산 화면의 '로비로' 버튼과 같은 방식).
     /// </summary>
@@ -17,6 +17,7 @@ namespace Farm.UI
         private TMP_Text messageText;
         private Button resumeButton;
         private Button lobbyButton;
+        private Button settingsButton;
         private bool paused;
 
         public event Action ResumePressed;
@@ -39,13 +40,17 @@ namespace Farm.UI
             dim.color = UiTheme.Dim; // 뒤 화면 클릭을 막는다
             view = root.gameObject.AddComponent<PauseMenuView>();
 
-            var panel = UiFactory.Box(root, "Panel", Vector2.zero, new Vector2(720, 520), UiTheme.Panel, true, true).transform;
-            UiFactory.Label(panel, "Title", "일시정지", 44, new Vector2(0, 180), new Vector2(640, 70), UiTheme.Text);
-            view.messageText = UiFactory.Label(panel, "Message", "", 26, new Vector2(0, 70), new Vector2(620, 110), UiTheme.Text);
-            view.resumeButton = UiFactory.CreateButton(panel, "ResumeButton", "계속하기", new Vector2(0, -60),
+            // 제목 없이 안내 문구부터 (메뉴 창이라 "일시정지"라고 쓰지 않는다. 열려 있는 동안 시간은 그대로 멈춘다)
+            var panel = UiFactory.Box(root, "Panel", Vector2.zero, new Vector2(720, 560), UiTheme.Panel, true, true).transform;
+            view.messageText = UiFactory.Label(panel, "Message", "", 26, new Vector2(0, 180), new Vector2(620, 110), UiTheme.Text);
+            view.resumeButton = UiFactory.CreateButton(panel, "ResumeButton", "계속하기", new Vector2(0, 50),
                 new Vector2(360, 80), UiTheme.Green, UiTheme.TextLight, 30);
-            view.lobbyButton = UiFactory.CreateButton(panel, "LobbyButton", "로비로 가기", new Vector2(0, -170),
+            view.lobbyButton = UiFactory.CreateButton(panel, "LobbyButton", "로비로 가기", new Vector2(0, -60),
                 new Vector2(360, 80), UiTheme.Orange, UiTheme.TextLight, 30);
+            // 설정: 아직 기능이 없어서 눌리지 않는 회색 버튼으로 둔다
+            view.settingsButton = UiFactory.CreateButton(panel, "SettingsButton", "설정 (개발중)", new Vector2(0, -170),
+                new Vector2(360, 80), UiTheme.Grey, UiTheme.Text, 30);
+            view.settingsButton.interactable = false;
 
             if (font != null)
             {
