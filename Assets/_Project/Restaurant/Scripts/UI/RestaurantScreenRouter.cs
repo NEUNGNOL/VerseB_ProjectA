@@ -60,6 +60,10 @@ namespace Farm.UI
         [SerializeField] private float plateShowTime = 1.8f;  // 완성 화면을 보여준 뒤 자동 서빙
         [SerializeField] private float servedShowTime = 0.8f; // 서빙 결과를 조리 화면에서 잠깐 보여준 뒤 손님 반응으로
 
+        /// <summary>지금 카운터에서 응대 중인 손님. 없으면 null (손님 노트용).</summary>
+        public CustomerData CurrentGuest { get; private set; }
+        public event System.Action<CustomerData> CurrentGuestChanged;
+
         private UiScreen current;
         public bool IsCooking => current == UiScreen.Cook;
         private int day = 1;
@@ -378,6 +382,14 @@ namespace Farm.UI
             Go(UiScreen.Order);
             header.ShowBusiness(day, Clock(session.CustomerIndex), SatisfactionText());
             orderScreen.PresentOrder(session.CurrentOrder);
+            SetCurrentGuest(session.CurrentCustomer);
+        }
+
+        private void SetCurrentGuest(CustomerData guest)
+        {
+            if (CurrentGuest == guest) return;
+            CurrentGuest = guest;
+            CurrentGuestChanged?.Invoke(guest);
         }
 
         // ---------- B. 조리 ----------
@@ -444,6 +456,7 @@ namespace Farm.UI
             Go(UiScreen.Order);
             orderScreen.PlayReaction(customer, record.Grade, headline, line, () =>
             {
+                SetCurrentGuest(null);
                 if (session.IsFinished) ShowSettlement();
                 else ShowOrder();
             });

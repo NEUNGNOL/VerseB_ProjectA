@@ -6,7 +6,7 @@ namespace ProjectA.Knowledge
     // 값은 에셋에 숫자로 저장되므로 새 종류는 항상 맨 뒤에 추가한다.
     public enum RewardType { Seed = 0, Illustration = 1, GachaTicket = 2 }
 
-    public enum FeatureType { RestaurantRaceInfo = 0, RestaurantDislikedIngredientGuide = 1, LobbyCharacterPlacement = 2 }
+    public enum FeatureType { RestaurantRaceInfo = 0, RestaurantDislikedIngredientGuide = 1, LobbyCharacterPlacement = 2, RestaurantPreferredIngredientGuide = 3 }
 
     public enum KnowledgeSlotState { Locked, Available, UnlockedUnclaimed, UnlockedClaimed }
 

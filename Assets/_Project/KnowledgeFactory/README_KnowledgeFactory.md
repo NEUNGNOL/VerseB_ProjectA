@@ -34,7 +34,7 @@
 - 단계 상태: 잠김 → 해금 가능 → 보상 수령 가능 → 완료. 보상이 없는 단계는 해금하면 바로 완료다.
 - 보상에 `Illustration`이 있으면 오른쪽 페이지가 **일러스트 포함형**, 없으면 **미포함형**이 된다.
 - 보상 칸은 `Rewards` 개수만큼 생긴다. `Reward Id`는 씨앗이면 `SeedData`의 ID, 티켓이면 `ticket_gacha`.
-- `Feature Unlocks`: 종족 정보 공개 / 비선호 재료 안내 / 로비 캐릭터 배치.
+- `Feature Unlocks`: 종족 정보 공개 / 선호 재료 안내 / 비선호 재료 안내 / 로비 캐릭터 배치.
 - 고친 뒤에는 메뉴 **ProjectA > Knowledge > 데이터 검사**로 빠진 값을 확인한다.
 - 테스트용 메뉴: `개발: 코인 +20,000`, `개발: 지식 진행도 초기화`.
 
@@ -52,7 +52,9 @@
 
 **씨앗 창고**: 씨앗 상점과 같은 인벤토리에 씨앗 ID로 들어가므로 따로 연결할 것이 없다.
 
-**레스토랑**: `IRaceKnowledgeQuery`로 묻는다. 레스토랑 씬·코드는 바꾸지 않았고, 실제 연결은 레스토랑 쪽에서 한다.
+**레스토랑**: `IRaceKnowledgeQuery`로 묻는다. 레스토랑 주문 화면의 손님 노트가 이 정보를 쓴다 (`CustomerNote/README_CustomerNote.md`).
+
+다른 씬을 그대로 둔 채 띄우려면 `KnowledgeFactoryOverlay.Open("race_elf")`를 쓴다. 그 종족 탭이 열리고, 닫으면 원래 화면으로 돌아간다.
 
 ```csharp
 IRaceKnowledgeQuery knowledge = new FeatureUnlockService(database, GameSession.GetOrCreateSave());
