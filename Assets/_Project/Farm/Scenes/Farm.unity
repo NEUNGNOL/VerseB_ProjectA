@@ -17891,9 +17891,9 @@ MonoBehaviour:
   entrySceneName: Entry
   grantTestPets: 1
   testPetIds:
-  - pet_pyro
-  - pet_drop
-  - pet_breeze
+  - pet_hwarong
+  - pet_mongsil
+  - pet_popo
   - pet_mole
   testGold: 10000
   targetFrameRate: 60

@@ -21,6 +21,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e74d5a64996a27348878d079ad314d9e, type: 2}
   - {fileID: 11400000, guid: c393322401a948a42ab6a0ce884b1295, type: 2}
   - {fileID: 11400000, guid: e878a8fdaee4d9c4185d609976f4c6e6, type: 2}
+  - {fileID: 11400000, guid: 66d856484bc24ff988e19eb6fd306d18, type: 2}
+  - {fileID: 11400000, guid: f37a710720564f018f570eab1318cbc0, type: 2}
+  - {fileID: 11400000, guid: b760ea0e203248cca9d2fd6707ad07a7, type: 2}
   tutorialPetId: pet_mochi
   tutorialFieldId: 
   balance:
