@@ -27,6 +27,15 @@ namespace Farm.UI
         private const float Scale = 1920f / DesignWidth;
         private const float Pad = 26f; // 그림 사방의 투명 여백 (디자인 px)
 
+        /// <summary>예전 갈색 바 높이 (화면들은 이 아래에서 시작하게 만들어져 있다).</summary>
+        public const float ClassicHeight = 70f;
+
+        /// <summary>
+        /// 디자인 그림 칸이 끝나는 높이 (화면 위에서부터, 캔버스 px). 칸 본체 아래 끝 y 86(디자인 px) × 1.25 ≈ 108에 여유 10.
+        /// 이보다 위에 놓인 화면 요소는 칸과 겹친다.
+        /// </summary>
+        public const float ArtBottom = 118f;
+
         private static readonly Color TextMain = new Color32(0x37, 0x46, 0x58, 0xFF);
         private static readonly Color TextSub = new Color32(0x6E, 0x64, 0x5A, 0xFF);
 
