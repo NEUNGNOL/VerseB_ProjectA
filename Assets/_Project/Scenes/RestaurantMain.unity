@@ -8987,6 +8987,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 223d46a05611490ba90214c7d0a862dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  raceTabooSource: {fileID: 11400000, guid: 6db35b79f52b4f14a1d95fa3093c193a, type: 2}
+  seasonalRecipes:
+  - {fileID: 11400000, guid: e56834144d583d86a906825febd5695a, type: 2}
+  - {fileID: 11400000, guid: baef43f183887cb59792c7c9c08415e9, type: 2}
+  - {fileID: 11400000, guid: ebeeafb53ca4345df27761be1c630ace, type: 2}
+  - {fileID: 11400000, guid: 0ab9df6a68ef47515bf0f3b9e2079ee3, type: 2}
+  - {fileID: 11400000, guid: cd0d51470a3242f984bfaedc7b25c571, type: 2}
   recipes:
   - {fileID: 11400000, guid: 5437a6a0257c67748b5ab7bb331be91c, type: 2}
   - {fileID: 11400000, guid: 70e1f80bc7d9388449862cfcc12b47cf, type: 2}

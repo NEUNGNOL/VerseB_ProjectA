@@ -75,7 +75,7 @@ namespace PetManage
             return cell;
         }
 
-        public void BindPet(OwnedPet pet, GachaPetData data, bool selected, Action onClick)
+        public void BindPet(OwnedPet pet, GachaPetData data, bool selected, Action onClick, bool catalog = false)
         {
             gameObject.SetActive(true);
             petContent.SetActive(true);
@@ -88,7 +88,9 @@ namespace PetManage
 
             string displayName = data != null ? data.DisplayName : pet.PetId;
             nameText.text = displayName;
-            levelText.text = $"Lv.{pet.Level}";
+            bool missing = catalog && string.IsNullOrEmpty(pet.InstanceId);
+            levelText.text = missing ? "미보유" : $"Lv.{pet.Level}";
+            art.color = missing ? GachaUi.WithAlpha(Color.white, 0.55f) : Color.white;
             bool hasArt = data != null && data.Icon != null;
             art.gameObject.SetActive(hasArt);
             art.sprite = hasArt ? data.Icon : null;
@@ -96,8 +98,8 @@ namespace PetManage
             artPlaceholder.color = gradeColor;
             initialText.text = string.IsNullOrEmpty(displayName) ? "?" : displayName.Substring(0, 1);
             elementDot.color = GachaUi.ElementColor(data != null ? data.MainElement : PetElement.None);
-            upBadge.SetActive(PetGrowthService.CanLevelUp(pet));
-            workBadge.SetActive(pet.IsWorking);
+            upBadge.SetActive(!catalog && PetGrowthService.CanLevelUp(pet));
+            workBadge.SetActive(!catalog && pet.IsWorking);
 
             button.interactable = true;
             GachaUi.OnClick(button, () => onClick?.Invoke());

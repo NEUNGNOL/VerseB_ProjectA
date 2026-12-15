@@ -17,6 +17,13 @@ namespace Farm.UI
     {
         private enum UiScreen { Prep, Order, Cook, Settlement }
 
+        [Tooltip("손님 노트와 같은 종족 금기 설정. 비우면 종족 판정 생략")]
+        [SerializeField] private ScriptableObject raceTabooSource;
+        [Tooltip("테스트용 제철 요리. 재료 1종을 쓰는 레시피만 등록. 빈 목록이면 기존 메뉴만 사용")]
+        [SerializeField] private List<RecipeData> seasonalRecipes = new List<RecipeData>();
+        private readonly List<RecipeData> todayMenu = new List<RecipeData>();
+        private readonly List<IngredientData> todayTrays = new List<IngredientData>();
+
         [Header("데이터")]
         [SerializeField] private List<RecipeData> recipes = new List<RecipeData>();
         [Tooltip("일차별 손님 · 주문 유형 풀. 비워 두면 아래 손님 목록이 매일 오고 모든 주문 유형이 열린다")]
@@ -52,6 +59,12 @@ namespace Farm.UI
         [Tooltip("가챠 펫 DB (Assets/_Project/Gacha/Data/GachaDatabase.asset). 게임 세이브가 있으면 보유 펫을 영업 준비 화면에 보여 준다. " +
                  "비어 있거나 세이브가 없으면 영업 준비 화면의 임시 펫 목록을 쓴다. 메뉴: Tools > Farm > 레스토랑에 가챠 펫 DB 연결")]
         [SerializeField] private ScriptableObject petDatabase;
+        [Header("주방 특기 테스트 밸런스")]
+        [SerializeField, Range(0, 100)] private int specialtyAccuracy = 90;
+        [Tooltip("재료 채우기 특기 10레벨당 자동 보충 확률 증가 (%p)")]
+        [SerializeField, Range(0, 10)] private int refillBonus = 3;
+        [Tooltip("조리 특기 10레벨당 익힘 속도 증가 (%)")]
+        [SerializeField, Range(0, 30)] private int cookingSpeedBonus = 5;
 
         [Header("저장 (비워 두면 저장 안 함)")]
         [SerializeField] private SaveSystem saveSystem;
@@ -200,7 +213,7 @@ namespace Farm.UI
                     : "[Restaurant] 게임 세이브가 없어 임시 펫 목록을 써요");
                 return;
             }
-            prepScreen.SetPets(roster.BuildPetInfos());
+            prepScreen.SetPets(roster.BuildPetInfos(specialtyAccuracy, refillBonus, cookingSpeedBonus));
             prepScreen.PlacementChanged += SyncKitchenPets;
         }
 
@@ -307,14 +320,14 @@ namespace Farm.UI
             discovered.Clear();
             foreach (var id in data.discoveredRecipeIds)
             {
-                var recipe = recipes.Find(r => r != null && r.Id == id);
+                var recipe = recipes.Find(r => r != null && r.Id == id) ?? seasonalRecipes.Find(r => r != null && r.Id == id);
                 if (recipe != null) discovered.Add(recipe);
             }
             prepScreen.ApplyPlacements(data.petPlacements);
             yesterdayDishes = new List<HeardDish>();
             foreach (var e in data.yesterdayDishes ?? new List<RumorEntry>())
             {
-                var recipe = e != null ? recipes.Find(r => r != null && r.Id == e.recipeId) : null;
+                var recipe = e != null ? recipes.Find(r => r != null && r.Id == e.recipeId) ?? seasonalRecipes.Find(r => r != null && r.Id == e.recipeId) : null;
                 if (recipe != null) yesterdayDishes.Add(new HeardDish(e.customerId, e.customerName, recipe));
             }
         }
@@ -343,20 +356,44 @@ namespace Farm.UI
                 foreach (var a in startingStock) stock.Add(a.Ingredient, a.Count);
                 warehouse = stock;
             }
-            WarehouseStockPanel.Show(prepScreen.transform, ingredients, warehouse, TrayCount(), trayCapacity, isGameWarehouse);
+            PrepareMenu();
+            var stockList = new List<IngredientData>(todayTrays);
+            foreach (var item in ingredients)
+                if (!stockList.Contains(item)) stockList.Add(item);
+            WarehouseStockPanel.Show(prepScreen.transform, stockList, warehouse, todayTrays.Count, trayCapacity, isGameWarehouse);
         }
 
         /// <summary>열린 트레이 수만큼 재료를 앞에서부터 하나씩 배정한다.</summary>
         private int TrayCount() => Mathf.Min(prepScreen.OpenSlotCount(KitchenSlotKind.Tray), ingredients.Count);
 
+        private void PrepareMenu()
+        {
+            todayMenu.Clear();
+            todayMenu.AddRange(recipes);
+            todayTrays.Clear();
+            todayTrays.AddRange(ingredients.GetRange(0, TrayCount()));
+            if (todayTrays.Count < 3)
+            {
+                var special = SeasonalMenu.Choose(seasonalRecipes, warehouse, day, todayTrays);
+                if (special != null)
+                {
+                    todayTrays.Add(special.Ingredients[0].Ingredient);
+                    todayMenu.Add(special);
+                }
+            }
+            orderScreen.SetMenu(todayMenu);
+        }
+
         private void BeginBusiness()
         {
             // 열린 트레이 수만큼 재료를 하나씩 배정하고, 영업 시작 때 한 번 채운다 (창고에서 빠진다).
-            int trayCount = TrayCount();
-            trays = new KitchenTrays(warehouse, ingredients.GetRange(0, trayCount), trayCapacity);
+            PrepareMenu();
+            int trayCount = todayTrays.Count;
+            trays = new KitchenTrays(warehouse, todayTrays, trayCapacity);
             for (int i = 0; i < trayCount; i++)
             {
-                trays.SetPet(i, prepScreen.PetAt(KitchenSlotKind.Tray, i) != null);
+                var helper = prepScreen.PetInfoAt(KitchenSlotKind.Tray, i);
+                trays.SetPet(i, helper != null, helper?.refillAccuracy ?? 0);
             }
             trays.RefillAll();
             trays.PetRefilled += OnPetRefilled; // 영업 중 펫이 다시 채운 것만 '재료 채우기'로 센다
@@ -368,11 +405,12 @@ namespace Farm.UI
             var plan = daySchedule != null ? daySchedule.GetPlan(day, rng) : null;
             ICustomerSource source = plan != null ? new DayPlanCustomerSource(plan) : new FixedCustomerSource(customers);
             // 이름형: 이름이 마을에 퍼진 요리만 (RecipeFameTracker). 소문형: 오늘 + 어제 먹은 요리.
-            // 종족 금기(taboo)는 종족 데이터가 생기면 연결한다.
+            var raceRules = raceTabooSource as IRaceTaboo;
             var context = new OrderContext(plan != null ? plan.OrderTypePool : DayPlan.AllTypes,
                 () => discovered.Count, feelingUnlockRecipeCount, fame.IsNameKnown, rng,
+                taboo: (guest, item) => raceRules != null && raceRules.IsTaboo(guest, item),
                 yesterdayDishes: yesterdayDishes);
-            session = new DaySession(source, recipes, trays, rewardRules, context);
+            session = new DaySession(source, todayMenu, trays, rewardRules, context);
             LogDayStart(plan, source);
             session.DayEnded += s => pendingSummary = s;
             session.Begin(); // 첫 주문이 만들어진다
@@ -404,21 +442,22 @@ namespace Farm.UI
             Go(UiScreen.Cook);
             cookStartTime = Time.time;
             var panPet = prepScreen.PetInfoAt(KitchenSlotKind.Pan);
-            cookScreen.Open(session.CurrentOrder, trays, panPet?.displayName, panPet != null && panPet.element == Element.Fire);
+            cookScreen.Open(session.CurrentOrder, trays, panPet?.displayName, panPet != null && panPet.element == Element.Fire,
+                panPet?.cookingAccuracy ?? 0, panPet?.cookingSpeedPercent ?? 0);
         }
 
         private void OnIngredientsConfirmed(List<IngredientAmount> amounts)
         {
             picked = amounts;
             // 국물 요리(수프·스튜)가 될 재료면 웍, 아니면 프라이팬
-            var recipe = CookingJudge.FindRecipe(amounts, recipes);
+            var recipe = CookingJudge.FindRecipe(amounts, todayMenu);
             cookScreen.SetCookware(recipe != null && recipe.HasTags(DishTag.Soup));
             cookScreen.ShowStep(CookStep.Prep);
         }
 
         private void OnFireFinished()
         {
-            var recipe = CookingJudge.FindRecipe(picked, recipes);
+            var recipe = CookingJudge.FindRecipe(picked, todayMenu);
             bool isNew = recipe != null && discovered.Add(recipe);
             cookScreen.ShowPlate(recipe, Time.time - cookStartTime, isNew);
             serveRoutine = StartCoroutine(AutoServe());

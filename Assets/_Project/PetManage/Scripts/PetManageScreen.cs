@@ -40,6 +40,12 @@ namespace PetManage
         private string returnScene;
         private string selectedId;
         private int page;
+        private Button catalogButton;
+        private bool showingCatalog;
+        private int ownedPage;
+        private int catalogIndex;
+        private readonly List<GachaPetData> species = new List<GachaPetData>();
+        private readonly Dictionary<string, OwnedPet> highest = new Dictionary<string, OwnedPet>();
         private Coroutine toastRoutine;
 
         /// <summary>에디터 씬 빌더에서만 부른다. Canvas 아래 전체 화면을 만든다.</summary>
@@ -114,7 +120,7 @@ namespace PetManage
 
         private void Start()
         {
-            PetScreenRoute.Consume(out returnScene, out var focusPetId);
+            PetScreenRoute.Consume(out returnScene, out var focusPetId, out var focusInstanceId);
 
             if (!GachaStoreFactory.TryOpen(out store))
             {
@@ -125,11 +131,34 @@ namespace PetManage
             }
             growth = new PetGrowthService(store);
             release = new PetReleaseService(store);
+            if (database != null)
+            {
+                var ids = new HashSet<string>();
+                foreach (var data in database.Pets)
+                    if (data != null && !string.IsNullOrEmpty(data.Id) && ids.Add(data.Id))
+                        species.Add(data);
+            }
+            if (species.Count > 0)
+            {
+                catalogButton = GachaUi.Button(transform, "Catalog", "펫 도감", 32, Vector2.zero,
+                    new Vector2(220, 80), GachaUi.Banner, GachaUi.Ink);
+                GachaUi.Anchor((RectTransform)catalogButton.transform, new Vector2(0, 1), new Vector2(430, -55));
+                catalogButton.GetComponentInChildren<TMP_Text>().font = slotCountText.font;
+                ((Image)catalogButton.targetGraphic).sprite = backButton.image.sprite;
+                ((Image)catalogButton.targetGraphic).type = backButton.image.type;
+                catalogButton.transform.SetSiblingIndex(noticePopup.transform.GetSiblingIndex());
+                GachaUi.OnClick(catalogButton, ToggleCatalog);
+            }
 
             // 상세보기로 왔으면 그 종류 중 가장 최근에 얻은 펫, 아니면 첫 펫을 고른다
             var pets = store.OwnedPets;
             int index = -1;
-            if (!string.IsNullOrEmpty(focusPetId))
+            if (!string.IsNullOrEmpty(focusInstanceId))
+            {
+                for (int i = 0; i < pets.Count; i++)
+                    if (pets[i].InstanceId == focusInstanceId) { index = i; break; }
+            }
+            else if (!string.IsNullOrEmpty(focusPetId))
                 for (int i = pets.Count - 1; i >= 0 && index < 0; i--)
                     if (pets[i].PetId == focusPetId) index = i;
             if (index < 0 && pets.Count > 0) index = 0;
@@ -144,6 +173,20 @@ namespace PetManage
             if (store == null) return;
             goldText.text = store.Gold.ToString("N0");
             var pets = store.OwnedPets;
+            if (showingCatalog)
+            {
+                highest.Clear();
+                foreach (var pet in pets)
+                {
+                    if (string.IsNullOrEmpty(pet.PetId) || database.Get(pet.PetId) == null) continue;
+                    if (!highest.TryGetValue(pet.PetId, out var best) || pet.Level > best.Level ||
+                        (pet.Level == best.Level && pet.Exp > best.Exp))
+                        highest[pet.PetId] = pet;
+                }
+                slotCountText.text = $"펫 도감   ·   현재 보유 {highest.Count} / {species.Count}종";
+                ShowPage(page);
+                return;
+            }
             slotCountText.text = $"칸 {pets.Count} / {store.PetSlots}";
             ShowPage(page);
             ShowDetail();
@@ -152,6 +195,11 @@ namespace PetManage
         private void ShowPage(int newPage)
         {
             if (store == null) return;
+            if (showingCatalog)
+            {
+                ShowCatalogPage(newPage);
+                return;
+            }
             var pets = store.OwnedPets;
             int slots = store.PetSlots;
             // 열린 칸 + 다음에 열 수 있는 1칸까지 보여 준다 (최대 칸 수까지)
@@ -179,6 +227,43 @@ namespace PetManage
                 else if (index < PetSlotRules.MaxSlots) cell.BindLocked();
                 else cell.Hide();
             }
+        }
+
+        private void ToggleCatalog()
+        {
+            showingCatalog = !showingCatalog;
+            GachaUi.SetButtonText(catalogButton, showingCatalog ? "내 펫" : "펫 도감");
+            if (showingCatalog)
+            {
+                ownedPage = page;
+                catalogIndex = release.TryFind(selectedId, out var pet)
+                    ? Mathf.Max(0, species.FindIndex(d => d.Id == pet.PetId)) : 0;
+                page = catalogIndex / cells.Count;
+            }
+            else page = ownedPage;
+            Refresh();
+        }
+
+        private void ShowCatalogPage(int requestedPage)
+        {
+            int last = (species.Count - 1) / cells.Count;
+            page = Mathf.Clamp(requestedPage, 0, last);
+            if (catalogIndex / cells.Count != page) catalogIndex = page * cells.Count;
+            pageText.text = $"{page + 1} / {last + 1}";
+            prevButton.interactable = page > 0;
+            nextButton.interactable = page < last;
+            for (int i = 0; i < cells.Count; i++)
+            {
+                int index = page * cells.Count + i;
+                if (index >= species.Count) { cells[i].Hide(); continue; }
+                var data = species[index];
+                highest.TryGetValue(data.Id, out var pet);
+                cells[i].BindPet(pet, data, index == catalogIndex,
+                    () => { catalogIndex = index; ShowCatalogPage(page); }, true);
+            }
+            var selected = species[catalogIndex];
+            highest.TryGetValue(selected.Id, out var best);
+            detail.Bind(best, selected, null, null, true);
         }
 
         private void Select(string instanceId)
@@ -297,7 +382,11 @@ namespace PetManage
             Refresh();
         }
 
-        private void OnClickBack() => PetScreenRoute.Back(returnScene);
+        private void OnClickBack()
+        {
+            if (showingCatalog) ToggleCatalog();
+            else PetScreenRoute.Back(returnScene);
+        }
 
         private string NameOf(OwnedPet pet)
         {

@@ -35,6 +35,14 @@ namespace Farm.Restaurant
             context ??= OrderContext.Unrestricted;
             var rng = context.Random;
             var wanted = rng != null ? PickWanted(customer, context, rng) : customer.WantedIngredient;
+            if (wanted != null && context.IsTaboo(customer, wanted)) wanted = null;
+            if (wanted == null && recipes != null && (customer.WantedIngredient != null || rng != null))
+                foreach (var option in recipes)
+                    if (option != null && !HasAvoided(customer, option, context))
+                    {
+                        wanted = FirstIngredient(option);
+                        if (wanted != null) break;
+                    }
             var type = rng != null && customer.Species != Species.Pet
                 ? PickHumanType(customer, wanted, history, recipes, context, rng)
                 : OrderTypeRules.Resolve(customer, context);
@@ -43,7 +51,8 @@ namespace Farm.Restaurant
             {
                 case OrderType.Rumor:
                     var heard = RumorBoard.Find(customer, wanted, history, context.YesterdayDishes);
-                    if (heard != null)
+                    if (heard != null && heard.Recipe != null && !HasAvoided(customer, heard.Recipe, context) &&
+                        (recipes == null || new List<RecipeData>(recipes).Contains(heard.Recipe)))
                     {
                         // UnityEngine.Object는 ?? 대신 == null로 검사해야 안전하다.
                         var hint = wanted != null ? wanted : FirstIngredient(heard.Recipe);
@@ -54,7 +63,7 @@ namespace Farm.Restaurant
                             DishTag.None, heard.Recipe, Fill(template, heard.CustomerName, hint));
                     }
                     // 들은 소문이 없으면 재료형으로 주문한다.
-                    return IngredientOrder(customer, wanted);
+                    return IngredientOrder(customer, wanted, context);
 
                 case OrderType.Name:
                     var named = PickNamedRecipe(customer, wanted, recipes, context, rng);
@@ -65,17 +74,21 @@ namespace Farm.Restaurant
                         return new Order(customer, OrderType.Name, nameHint,
                             DishTag.None, named, $"{named.DisplayName} 주세요!");
                     }
-                    return IngredientOrder(customer, wanted);
+                    return IngredientOrder(customer, wanted, context);
 
                 case OrderType.Picture:
                     return new Order(customer, OrderType.Picture, wanted,
                         customer.WantedTags, null, string.Empty);
 
                 case OrderType.Feeling:
-                    return FeelingOrder(customer, recipes, rng);
+                    var allowed = new List<RecipeData>();
+                    if (recipes != null)
+                        foreach (var dish in recipes)
+                            if (dish != null && !HasAvoided(customer, dish, context)) allowed.Add(dish);
+                    return FeelingOrder(customer, allowed, rng, wanted, context);
 
                 default:
-                    return IngredientOrder(customer, wanted);
+                    return IngredientOrder(customer, wanted, context);
             }
         }
 
@@ -113,15 +126,16 @@ namespace Farm.Restaurant
 
         // ---------- 유형별 ----------
 
-        private static Order IngredientOrder(CustomerData customer, IngredientData wanted)
+        private static Order IngredientOrder(CustomerData customer, IngredientData wanted, IOrderContext context)
         {
+            if (wanted == null)
+                foreach (var liked in customer.LikedIngredients)
+                    if (liked != null && !context.IsTaboo(customer, liked)) { wanted = liked; break; }
             // 손님 대사가 재료를 직접 적었으면(예: "감자 하나…") 손님 데이터의 그 재료일 때만 쓴다.
             var line = customer.OrderLine;
             bool useOwnLine = customer.OrderType == OrderType.Ingredient && !string.IsNullOrEmpty(line)
                 && (line.Contains("{ingredient}") || wanted == customer.WantedIngredient);
 
-            // 원하는 재료가 비어 있으면 좋아하는 재료 중 첫 번째로 주문한다.
-            if (wanted == null && customer.LikedIngredients.Count > 0) wanted = customer.LikedIngredients[0];
             var text = Fill(useOwnLine ? line : DefaultIngredientLine, string.Empty, wanted);
             return new Order(customer, OrderType.Ingredient, wanted, DishTag.None, null, text);
         }
@@ -129,16 +143,16 @@ namespace Farm.Restaurant
         /// <summary>
         /// 느낌형: 손님 데이터에 특징(태그)이 있으면 그대로, 없으면 메뉴 중 한 요리의 특징으로 기본 대사를 만든다.
         /// </summary>
-        private static Order FeelingOrder(CustomerData customer, IReadOnlyList<RecipeData> recipes, Random rng)
+        private static Order FeelingOrder(CustomerData customer, IReadOnlyList<RecipeData> recipes, Random rng, IngredientData wanted, IOrderContext context)
         {
             if (customer.WantedTags != DishTag.None)
             {
                 var line = !string.IsNullOrEmpty(customer.OrderLine) ? customer.OrderLine : FeelingLine(customer.WantedTags);
-                return new Order(customer, OrderType.Feeling, customer.WantedIngredient, customer.WantedTags, null, line);
+                return new Order(customer, OrderType.Feeling, wanted, customer.WantedTags, null, line);
             }
 
             var tags = RandomFeelingTags(recipes, rng ?? new Random(0));
-            if (tags == DishTag.None) return IngredientOrder(customer, customer.WantedIngredient);
+            if (tags == DishTag.None) return IngredientOrder(customer, wanted, context);
             return new Order(customer, OrderType.Feeling, null, tags, null, FeelingLine(tags));
         }
 
@@ -228,5 +242,22 @@ namespace Farm.Restaurant
 
         private static string IngredientName(IngredientData ingredient)
             => ingredient != null ? ingredient.DisplayName : "아무거나";
+    }
+    public static class SeasonalMenu
+    {
+        public static RecipeData Choose(IReadOnlyList<RecipeData> choices, IIngredientStock stock,
+            int day, ICollection<IngredientData> assigned)
+        {
+            if (stock == null || choices == null) return null;
+            for (int i = 0; i < choices.Count; i++)
+            {
+                var recipe = choices[(Math.Max(1, day) - 1 + i) % choices.Count];
+                if (recipe == null || recipe.Ingredients.Count != 1) continue;
+                var item = recipe.Ingredients[0];
+                if (item.Ingredient != null && item.Count > 0 && !assigned.Contains(item.Ingredient)
+                    && stock.GetCount(item.Ingredient) >= item.Count) return recipe;
+            }
+            return null;
+        }
     }
 }
