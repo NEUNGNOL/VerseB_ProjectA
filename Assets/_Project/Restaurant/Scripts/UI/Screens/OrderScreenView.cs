@@ -159,9 +159,16 @@ namespace Farm.UI
             var tags = order.WantedTags;
             var tagImage = root.Find("Tag").GetComponent<Image>();
             var tagRaw = root.Find("TagCrop").GetComponent<RawImage>();
+            var tagText = root.Find("TagSymbol").GetComponent<TMP_Text>();
             tagImage.gameObject.SetActive(false);
             tagRaw.gameObject.SetActive(false);
-            if ((tags & DishTag.Warm) != 0) SetCroppedTag(tagRaw, orderArt.warm, orderArt.warmCrop);
+            tagText.gameObject.SetActive(false);
+            if ((tags & DishTag.Warm) != 0)
+            {
+                // 사우나 기호 ♨ (기호 폰트가 없으면 그림)
+                if (!SetSymbolTag(tagText, orderArt.warmSymbol, orderArt.symbolFont, orderArt.warmSymbolColor))
+                    SetCroppedTag(tagRaw, orderArt.warm, orderArt.warmCrop);
+            }
             else if ((tags & DishTag.Red) != 0)
             {
                 if (orderArt.red != null) SetCroppedTag(tagRaw, orderArt.red, orderArt.redCrop);
@@ -170,7 +177,7 @@ namespace Farm.UI
             else if ((tags & DishTag.Soup) != 0) SetCroppedTag(tagRaw, orderArt.soup, orderArt.soupCrop);
             else SetCroppedTag(tagRaw, orderArt.heart, orderArt.heartCrop);
 
-            if (!tagImage.gameObject.activeSelf && !tagRaw.gameObject.activeSelf) return false; // 기호 그림이 비어 있으면 글자로
+            if (!tagImage.gameObject.activeSelf && !tagRaw.gameObject.activeSelf && !tagText.gameObject.activeSelf) return false; // 기호 그림이 비어 있으면 글자로
 
             var ingredient = root.Find("Ingredient").GetComponent<Image>();
             ingredient.sprite = order.WantedIngredient.Icon;
@@ -210,7 +217,21 @@ namespace Farm.UI
 
             var crop = UiFactory.Rect(root, "TagCrop", new Vector2(92, 0), new Vector2(80, 80)).gameObject.AddComponent<RawImage>();
             crop.raycastTarget = false;
+
+            var symbol = UiFactory.Label(root, "TagSymbol", string.Empty, 84, new Vector2(92, 4), new Vector2(110, 110), Color.white);
+            symbol.enableWordWrapping = false;
             return root;
+        }
+
+        /// <summary>글자 기호(♨ 등)를 기호 폰트로 쓴다. 기호나 폰트가 없으면 false.</summary>
+        private static bool SetSymbolTag(TMP_Text text, string symbol, TMP_FontAsset font, Color color)
+        {
+            if (string.IsNullOrEmpty(symbol) || font == null) return false;
+            text.font = font;
+            text.text = symbol;
+            text.color = color;
+            text.gameObject.SetActive(true);
+            return true;
         }
 
         private static void SetTag(Image image, Sprite sprite, Color color)
