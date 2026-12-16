@@ -108,8 +108,8 @@ namespace Farm.UI
 
         /// <summary>
         /// 머리 위 알약 이름표를 팀 UI 아트(09_종족_배지)로 바꾼다. 그림은 디자인 4배 해상도에 사방 26px 여백
-        /// (아래 여백에 꼬리 삼각형)이 있어, 본체 120x40(화면 150x50)이 지금 자리에 오도록 그림을 215x115로 둔다.
-        /// 글자는 색 점 오른쪽 (본체 가운데에서 +12.5).
+        /// (아래 여백에 꼬리 삼각형)이 있어, 기존 그림의 비율을 유지하며 이름이 들어갈 만큼 키운다.
+        /// 색 점이 있는 왼쪽 여백을 제외하고 종족과 이름을 한 줄에 표시한다.
         /// </summary>
         public void SetBadgeArt(Sprite human, Sprite pet)
         {
@@ -124,11 +124,11 @@ namespace Farm.UI
             img.type = Image.Type.Simple;
             img.color = Color.white;
             img.sprite = badgeHumanArt;
-            badge.sizeDelta = new Vector2(215f, 115f);
+            badge.sizeDelta = new Vector2(258f, 138f);
 
             var t = speciesBadge.rectTransform;
-            t.anchoredPosition = new Vector2(12.5f, 0f);
-            t.sizeDelta = new Vector2(110f, 46f);
+            t.anchoredPosition = new Vector2(15f, 0f);
+            t.sizeDelta = new Vector2(136f, 48f);
             speciesBadge.fontSize = 22f;
             speciesBadge.fontStyle = FontStyles.Bold;
             speciesBadge.color = new Color32(0x37, 0x46, 0x58, 0xFF);
@@ -169,7 +169,15 @@ namespace Farm.UI
             baseScale = pet && !hasArt ? petScale : 1f;
             figure.localScale = Vector3.one * baseScale;
             figure.localRotation = Quaternion.identity;
-            speciesBadge.text = pet ? "펫" : "인간";
+            string species = pet ? "펫" : "인간";
+            // 팀 배경을 적용하면 별도 NameTag가 숨겨지므로 머리 위 배지에 이름을 함께 표시한다.
+            bool showName = badgeHumanArt != null || badgePetArt != null;
+            speciesBadge.enableAutoSizing = showName;
+            speciesBadge.fontSizeMin = 15f;
+            speciesBadge.fontSizeMax = 22f;
+            speciesBadge.overflowMode = TextOverflowModes.Ellipsis;
+            speciesBadge.text = showName && !string.IsNullOrWhiteSpace(customer.DisplayName)
+                ? $"{species} · {customer.DisplayName.Trim()}" : species;
             var badgeArt = pet ? badgePetArt : badgeHumanArt;
             if (badgeArt != null) ((RectTransform)speciesBadge.transform.parent).GetComponent<Image>().sprite = badgeArt;
             SetFace(Face.Normal);
