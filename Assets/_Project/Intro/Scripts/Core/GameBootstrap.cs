@@ -49,9 +49,10 @@ namespace ProjectA.Core
         {
             // 다른 씬(농장 등)에서 돌아온 경우에는 타이틀을 건너뛰고 로비로 간다.
             bool backFromOtherScene = GameSession.ConsumeLobbyRequest();
+            bool openSeedShop = GameSession.ConsumeSeedShopRequest(); // 레스토랑 정산 [씨앗 상점]
             bool loaded = Context.Save.Status == SaveLoadStatus.Loaded || Context.Save.Status == SaveLoadStatus.NoData;
             if (backFromOtherScene && loaded && Context.ResolveEntryScreen() == ScreenId.Lobby)
-                router.Show(ScreenId.Lobby);
+                router.Show(openSeedShop ? ScreenId.SeedShop : ScreenId.Lobby);
             else
                 router.Show(ScreenId.Title);
         }
