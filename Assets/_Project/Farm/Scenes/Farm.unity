@@ -6325,7 +6325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09d3ac83f5c2b6849af717a4bd667167, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  petManagementScene: 
+  petManagementScene: PetManage
   notReadyTitle: "\uD3AB \uAD00\uB9AC"
   notReadyMessage: "\uD3AB \uAD00\uB9AC \uD654\uBA74\uC740 \uC544\uC9C1 \uC5F0\uACB0\uB418\uC9C0
     \uC54A\uC558\uC5B4\uC694.\n(\uD14C\uC2A4\uD2B8 \uC548\uB0B4: \uD3AB \uAD00\uB9AC
