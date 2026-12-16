@@ -199,8 +199,8 @@ namespace Farm.UI
             if (!result.Saved) Debug.LogWarning($"[Restaurant] 마을 인지도를 저장하지 못했어요: {GameRecipeFame.LastError}");
             var sold = new List<string>();
             foreach (var pair in result.Sales) sold.Add($"{pair.Key.DisplayName} +{pair.Value}({fame.GetSales(pair.Key)}/{fame.NameKnownSales})");
-            if (sold.Count > 0) Debug.Log($"[Restaurant] {day}일차 판매 반영 · {string.Join(", ", sold)}");
-            foreach (var r in result.NewlyKnown) Debug.Log($"[Restaurant] '{r.DisplayName}' 이름이 마을에 퍼졌어요! 내일부터 이름형 주문이 나와요.");
+            if (sold.Count > 0) RestaurantLog.Info($"[Restaurant] {day}일차 판매 반영 · {string.Join(", ", sold)}");
+            foreach (var r in result.NewlyKnown) RestaurantLog.Info($"[Restaurant] '{r.DisplayName}' 이름이 마을에 퍼졌어요! 내일부터 이름형 주문이 나와요.");
 
             yesterdayDishes = RumorBoard.FromRecords(records);
         }
@@ -211,7 +211,7 @@ namespace Farm.UI
         {
             if (!GamePetRoster.TryOpen(petDatabase, out roster))
             {
-                Debug.Log(petDatabase == null
+                RestaurantLog.Info(petDatabase == null
                     ? "[Restaurant] 가챠 펫 DB가 연결되지 않아 임시 펫 목록을 써요 (Tools > Farm > 레스토랑에 가챠 펫 DB 연결)"
                     : "[Restaurant] 게임 세이브가 없어 임시 펫 목록을 써요");
                 return;
@@ -300,7 +300,7 @@ namespace Farm.UI
         {
             if (testStartDay <= 0) return;
             day = testStartDay;
-            Debug.Log($"[Restaurant] 테스트 시작 일차: {day}일차부터 (라우터 testStartDay)");
+            RestaurantLog.Info($"[Restaurant] 테스트 시작 일차: {day}일차부터 (라우터 testStartDay)");
         }
 
         private SaveData CaptureSave()
@@ -542,9 +542,9 @@ namespace Farm.UI
             foreach (var r in recipes) if (fame.IsNameKnown(r)) known.Add(r.DisplayName);
             var heard = new List<string>();
             foreach (var h in yesterdayDishes) heard.Add($"{h.CustomerName}:{h.Recipe.DisplayName}");
-            Debug.Log($"[Restaurant] {day}일차 {repeat}· 스케줄 {(plan != null ? "연결됨" : "없음(기본 손님 목록)")} · {seed} · " +
+            RestaurantLog.Info($"[Restaurant] {day}일차 {repeat}· 스케줄 {(plan != null ? "연결됨" : "없음(기본 손님 목록)")} · {seed} · " +
                       $"손님: {string.Join(", ", names)} · 주문 유형 풀: {pool} · 창고: {(isGameWarehouse ? "게임 세이브" : "테스트 재고")}");
-            Debug.Log($"[Restaurant] 마을 인지도({(isGameFame ? "게임 세이브" : "이번 실행만")}) · 이름 퍼진 요리: " +
+            RestaurantLog.Info($"[Restaurant] 마을 인지도({(isGameFame ? "게임 세이브" : "이번 실행만")}) · 이름 퍼진 요리: " +
                       $"{(known.Count > 0 ? string.Join(", ", known) : "없음")} · 어제 소문: {(heard.Count > 0 ? string.Join(", ", heard) : "없음")}");
         }
 

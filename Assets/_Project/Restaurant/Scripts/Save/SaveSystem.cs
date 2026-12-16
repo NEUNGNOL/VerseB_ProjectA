@@ -39,7 +39,7 @@ namespace Farm.Save
             Service.Load(data =>
             {
                 IsBusy = false;
-                Debug.Log(data == null ? "[Save] 저장 없음 → 새로 시작" : $"[Save] 불러옴: {data.day}일차, {data.gold}G");
+                RestaurantLog.Info(data == null ? "[Save] 저장 없음 → 새로 시작" : $"[Save] 불러옴: {data.day}일차, {data.gold}G");
                 onLoaded?.Invoke(data);
             });
         }
@@ -53,7 +53,7 @@ namespace Farm.Save
             Service.Save(data, ok =>
             {
                 IsBusy = false;
-                Debug.Log(ok ? $"[Save] 저장 완료: {data.day}일차, {data.gold}G" : "[Save] 저장 실패");
+                RestaurantLog.Info(ok ? $"[Save] 저장 완료: {data.day}일차, {data.gold}G" : "[Save] 저장 실패");
                 onDone?.Invoke(ok);
             });
         }

@@ -121,7 +121,7 @@ namespace Farm.Integration
             if (ok)
             {
                 tasks.Clear();
-                if (lines.Count > 0) Debug.Log($"[Restaurant] 일한 펫 경험치 · {string.Join(", ", lines)}");
+                if (lines.Count > 0) RestaurantLog.Info($"[Restaurant] 일한 펫 경험치 · {string.Join(", ", lines)}");
             }
             else Debug.LogWarning($"[Restaurant] 펫 경험치를 저장하지 못했어요: {LastError}");
             return ok;
