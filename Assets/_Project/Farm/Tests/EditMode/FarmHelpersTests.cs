@@ -113,5 +113,45 @@ namespace ProjectA.Farm.Tests
             var m = FarmPetMood.Decide(FieldState.Growing, PetWork.None, PetWork.None, PetWork.None);
             Assert.AreEqual(FarmPetFace.Normal, m.Face);
         }
+
+        // ── 감정 말풍선·동작 (밭 위 펫) ──
+
+        [Test]
+        public void MoodView_Placeholders_DrawnInCode()
+        {
+            Assert.IsNotNull(FarmPetMoodView.Placeholder(FarmPetFace.Happy));
+            Assert.IsNotNull(FarmPetMoodView.Placeholder(FarmPetFace.Sad));
+            Assert.IsNull(FarmPetMoodView.Placeholder(FarmPetFace.Normal));
+        }
+
+        [Test]
+        public void MoodView_Init_WrapsVisual_AndShowsBubbleOnlyForHappyOrSad()
+        {
+            var root = new GameObject("Pet");
+            try
+            {
+                var visualGo = new GameObject("Visual");
+                visualGo.transform.SetParent(root.transform, false);
+                var visual = visualGo.AddComponent<SpriteRenderer>();
+                var mood = root.AddComponent<FarmPetMoodView>();
+                mood.Init(visual);
+
+                Assert.IsNotNull(mood.Body);
+                Assert.AreSame(mood.Body, visual.transform.parent, "Visual을 Body로 감싸 그림 크기 맞춤과 동작이 겹치지 않게");
+                Assert.AreSame(root.transform, mood.Body.parent);
+                Assert.IsNotNull(mood.EmotionBubble);
+
+                mood.Apply(new FarmPetMoodState(FarmPetFace.Happy, FarmPetMotion.Working));
+                Assert.IsTrue(mood.EmotionBubble.gameObject.activeSelf);
+                Assert.AreSame(FarmPetMoodView.Placeholder(FarmPetFace.Happy), mood.EmotionBubble.sprite);
+
+                mood.Apply(new FarmPetMoodState(FarmPetFace.Normal, FarmPetMotion.Idle));
+                Assert.IsFalse(mood.EmotionBubble.gameObject.activeSelf);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
     }
 }

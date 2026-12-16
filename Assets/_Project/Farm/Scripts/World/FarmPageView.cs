@@ -88,7 +88,11 @@ namespace ProjectA.Farm
                     pv = Instantiate(petPrefab, petRoot);
                     pets[save.petInstanceId] = pv;
                 }
-                pv.Setup(save.petInstanceId, ctx.PetInfo(ctx.GetPet(save.petInstanceId)));
+                var info = ctx.PetInfo(ctx.GetPet(save.petInstanceId));
+                pv.Setup(save.petInstanceId, info);
+                // 감정·작업 연출: 재배 중이면 작업(좋아함 신남·싫어함 시무룩), 수확 완료·빈 밭·씨앗 부족이면 대기
+                var seed = ctx.Seeds != null && save.HasSeed ? ctx.Seeds.Find(save.seedId) : null;
+                pv.SetMood(FarmPetMood.Decide(FarmProductionService.EffectiveState(ctx, save), seed, info));
                 var p = view.PetPosition;
                 pv.transform.position = new Vector3(p.x, p.y, pv.transform.position.z);
             }

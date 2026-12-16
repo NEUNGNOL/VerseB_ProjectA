@@ -18,10 +18,26 @@ namespace ProjectA.Farm
         [SerializeField] private float visualHeight = 1.06f;
         [Tooltip("그림 아래쪽(발)이 놓일 높이 (Visual 기준 로컬 y)")]
         [SerializeField] private float visualFootY = -0.04f;
+        [Tooltip("감정 말풍선·동작 (비우면 실행 중에 붙임, 노션 5-5)")]
+        [SerializeField] private FarmPetMoodView mood;
 
         public string PetInstanceId { get; private set; }
+        public FarmPetMoodView Mood => mood;
 
         private bool bubbleDirty;
+
+        private void Awake()
+        {
+            if (mood == null) mood = GetComponent<FarmPetMoodView>();
+            if (mood == null) mood = gameObject.AddComponent<FarmPetMoodView>();
+            mood.Init(visual);
+        }
+
+        /// <summary>밭 상태에 맞는 표정·동작 (FarmPetMood.Decide 결과).</summary>
+        public void SetMood(FarmPetMoodState state)
+        {
+            if (mood != null) mood.Apply(state);
+        }
 
         public void Setup(string instanceId, FarmPetInfo info)
         {
