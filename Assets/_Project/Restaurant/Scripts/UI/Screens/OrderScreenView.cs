@@ -423,8 +423,14 @@ namespace Farm.UI
 
         private void StyleAnswerButton(Button button, Sprite sprite, string label, Vector2 pos, Color textColor, bool gold)
         {
-            var img = (Image)button.targetGraphic;
-            HideSceneSkin(img.transform);
+            // 씬 디자인 버전은 targetGraphic이 자식 "Skin"(부모를 꽉 채우는 이미지)으로 바뀌어 있다.
+            // 그걸 꾸미면 크기·위치가 부모 기준 여백으로 잡혀 그림만 커지고 글자와 어긋나므로, 버튼 자신의 Image를 쓴다.
+            var img = button.GetComponent<Image>();
+            if (img == null) img = button.gameObject.AddComponent<Image>();
+            img.enabled = true;
+            img.raycastTarget = true;
+            button.targetGraphic = img;
+            HideSceneSkin(button.transform);
             var outline = img.GetComponent<Outline>();
             if (outline != null) outline.enabled = false;
             img.sprite = sprite;
