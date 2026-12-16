@@ -7,7 +7,7 @@ namespace ProjectA.Farm
     /// <summary>
     /// 농장 화면·계산이 보는 펫 정보 (읽기 전용 묶음).
     /// - 이름·등급·속성·잘하는 일·좋아하는 일·싫어하는 일·대표 그림은 가챠 펫 데이터(GachaPetData, 펫 관리와 같은 기준)에서 읽는다.
-    /// - 농장 프로필(FarmPetProfile)은 밭 위에 서는 그림처럼 농장 전용 값만 덮어쓴다. 없으면 가챠 그림을 쓴다.
+    /// - 농장 프로필(FarmPetProfile)은 가챠 데이터가 없는 펫의 보조 정보(이름·그림)와 종족에만 쓴다.
     /// - 가챠 데이터에 없는 펫(예전 테스트 펫)은 농장 프로필 값으로 만든다.
     /// </summary>
     public sealed class FarmPetInfo
@@ -26,7 +26,7 @@ namespace ProjectA.Farm
         public PetWork Dislikes { get; private set; }
         /// <summary>목록·상세 그림 (가챠 대표 그림 우선).</summary>
         public Sprite Portrait { get; private set; }
-        /// <summary>밭 위에 서 있는 그림 (농장 프로필 우선, 없으면 대표 그림).</summary>
+        /// <summary>밭 위에 서 있는 그림 (가챠 대표 그림 우선, 없으면 농장 프로필 밭 그림, 그다음 초상화).</summary>
         public Sprite FarmSprite { get; private set; }
         public GachaPetData GachaData { get; private set; }
         public FarmPetProfile Profile { get; private set; }
@@ -74,7 +74,11 @@ namespace ProjectA.Farm
                 info.Elements = profile.Element == CropElement.None ? NoElements : new[] { ToPetElement(profile.Element) };
                 info.Portrait = profile.Portrait;
             }
-            info.FarmSprite = profile != null && profile.FarmSprite != null ? profile.FarmSprite : info.Portrait;
+            // 밭 위 그림: 가챠 대표 그림 → 농장 프로필 밭 그림(임시 그림) → 초상화 순.
+            // 밭 전용 그림이 따로 나오면 그때 순서를 다시 정한다.
+            if (data != null && data.Icon != null) info.FarmSprite = data.Icon;
+            else if (profile != null && profile.FarmSprite != null) info.FarmSprite = profile.FarmSprite;
+            else info.FarmSprite = info.Portrait;
             return info;
         }
 
