@@ -20,6 +20,7 @@ namespace Farm.UI
     /// 펫 목록: 게임 세이브가 있으면 실행 중에 SetPets로 보유 펫(가챠 펫)을 넣는다 (Farm.Integration.GamePetRoster).
     /// 세이브가 없으면(레스토랑 씬만 바로 플레이) 씬에 저장된 임시 목록을 쓴다.
     /// 카드가 8장이라 펫이 더 많으면 페이지를 넘긴다.
+    /// 정렬 버튼: 노션 4-1 배치 궁합 기준으로 주방(프라이팬·재료 트레이)을 좋아하는 펫을 앞에 둔다. 다시 누르면 기본 순.
     /// </summary>
     public class PrepScreenView : MonoBehaviour
     {
@@ -88,6 +89,9 @@ namespace Farm.UI
         private Button prevPageButton;
         private Button nextPageButton;
         private TMP_Text pageText;
+        private Button sortButton;
+        private bool sortByAffinity = true;
+        private readonly List<int> viewOrder = new List<int>(); // 화면 순서 → pets 인덱스 (배치·선택은 pets 인덱스 그대로)
 
         private int PageSize => Mathf.Max(1, cards.Count);
         private int PageCount => Mathf.Max(1, (pets.Count + PageSize - 1) / PageSize);
@@ -182,9 +186,15 @@ namespace Farm.UI
             for (int i = 0; i < cards.Count; i++)
             {
                 int captured = i;
-                cards[i].button.onClick.AddListener(() => SelectPet(page * PageSize + captured));
+                cards[i].button.onClick.AddListener(() => SelectPet(PetIndexAt(page * PageSize + captured)));
             }
             BuildPageButtons();
+            var sortT = transform.Find("SortButton");
+            sortButton = sortT != null ? sortT.GetComponent<Button>() : null;
+            if (sortButton != null)
+            {
+                sortButton.onClick.AddListener(() => { sortByAffinity = !sortByAffinity; page = 0; Refresh(); });
+            }
             for (int i = 0; i < slots.Count; i++)
             {
                 int captured = i;
@@ -284,7 +294,7 @@ namespace Farm.UI
 
         private void SelectPet(int index)
         {
-            if (index >= pets.Count) return;
+            if (index < 0 || index >= pets.Count) return;
             var pet = pets[index];
             if (pet.locked || pet.atFarm)
             {
@@ -333,13 +343,14 @@ namespace Farm.UI
 
         private void Refresh()
         {
+            RebuildViewOrder();
             page = Mathf.Clamp(page, 0, PageCount - 1);
             RefreshPageButtons();
             for (int c = 0; c < cards.Count; c++)
             {
                 var card = cards[c];
-                int i = page * PageSize + c; // 이 카드가 보여 주는 펫 번호
-                bool has = i < pets.Count;
+                int i = PetIndexAt(page * PageSize + c); // 이 카드가 보여 주는 펫 번호 (pets 인덱스, 없으면 -1)
+                bool has = i >= 0;
                 var pet = has ? pets[i] : null;
                 bool unknown = !has || pet.locked;
 
@@ -383,6 +394,61 @@ namespace Farm.UI
                 s.heart.gameObject.SetActive(filled);
             }
         }
+
+        // ---------- 정렬 (노션 4-1 배치 궁합) ----------
+
+        /// <summary>
+        /// 노션 4-1 속성별 좋아하는 곳 · 싫어하는 곳 중 주방 칸만: +1 좋아함, 0 보통, -1 싫어함.
+        /// 불: 프라이팬 좋아함 / 물: 재료 트레이 좋아함, 프라이팬 싫어함 / 대지: 프라이팬 싫어함 / 바람: 재료 트레이 좋아함 / 빛: 미정(보통).
+        /// </summary>
+        public static int PlaceAffinity(Element element, KitchenSlotKind kind)
+        {
+            switch (element)
+            {
+                case Element.Fire:  return kind == KitchenSlotKind.Pan ? 1 : 0;
+                case Element.Water: return kind == KitchenSlotKind.Tray ? 1 : -1;
+                case Element.Earth: return kind == KitchenSlotKind.Pan ? -1 : 0;
+                case Element.Wind:  return kind == KitchenSlotKind.Tray ? 1 : 0;
+                default:            return 0;
+            }
+        }
+
+        /// <summary>
+        /// 궁합 좋은 순의 기준(노션에 정렬 규칙이 없어 임의로 정함):
+        /// 1) 고를 수 있는 펫 먼저 (농장 배치 중·잠긴 펫은 뒤)  2) 좋아하는 주방 칸이 많은 펫  3) 싫어하는 주방 칸이 적은 펫  4) 원래 순서.
+        /// 결과: 불·바람 → 물 → 빛 → 대지.
+        /// </summary>
+        private void RebuildViewOrder()
+        {
+            viewOrder.Clear();
+            for (int i = 0; i < pets.Count; i++) viewOrder.Add(i);
+            if (sortByAffinity)
+            {
+                viewOrder.Sort((a, b) =>
+                {
+                    int c = Unusable(pets[a]).CompareTo(Unusable(pets[b]));
+                    if (c != 0) return c;
+                    c = Count(pets[b], 1).CompareTo(Count(pets[a], 1));
+                    if (c != 0) return c;
+                    c = Count(pets[a], -1).CompareTo(Count(pets[b], -1));
+                    return c != 0 ? c : a.CompareTo(b);
+                });
+            }
+            var label = sortButton != null ? sortButton.GetComponentInChildren<TMP_Text>() : null;
+            if (label != null) label.text = sortByAffinity ? "정렬: 궁합 좋은 순" : "정렬: 기본 순";
+        }
+
+        private static int Unusable(PetInfo pet) => pet.locked || pet.atFarm ? 1 : 0;
+
+        private static int Count(PetInfo pet, int affinity)
+        {
+            int n = 0;
+            if (PlaceAffinity(pet.element, KitchenSlotKind.Pan) == affinity) n++;
+            if (PlaceAffinity(pet.element, KitchenSlotKind.Tray) == affinity) n++;
+            return n;
+        }
+
+        private int PetIndexAt(int position) => position >= 0 && position < viewOrder.Count ? viewOrder[position] : -1;
 
         // ---------- 페이지 (카드 8장보다 펫이 많을 때) ----------
 
