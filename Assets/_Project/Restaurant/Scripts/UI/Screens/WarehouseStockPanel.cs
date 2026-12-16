@@ -23,7 +23,7 @@ namespace Farm.UI
 
         /// <summary>
         /// 재료별 창고 개수를 보여준다.
-        /// trayCount: 오늘 트레이를 받는 재료 수 (ingredients 앞에서부터), capacity: 트레이 하나의 용량.
+        /// trayCount: 오늘 트레이를 받는 재료 수 (지금은 표시하지 않음, 노션에 칸 번호 표시 없음), capacity: 트레이 하나의 용량.
         /// </summary>
         public static void Show(Transform screen, IReadOnlyList<IngredientData> ingredients, IIngredientStock warehouse,
             int trayCount, int capacity, bool isGameWarehouse)
@@ -42,11 +42,10 @@ namespace Farm.UI
                 var ing = ingredients[i];
                 if (ing == null) continue;
                 int n = warehouse != null ? warehouse.GetCount(ing) : 0;
-                string tray = i < trayCount ? $"트레이 {i + 1}" : "트레이 없음";
                 string count = n <= 0 ? Colored("없음", Empty) : n < capacity ? Colored($"{n}개", Low) : $"{n}개";
                 if (n <= 0) anyEmpty = true;
                 if (sb.Length > 0) sb.Append('\n');
-                sb.Append($"{ing.DisplayName} {count} <size=70%>({tray})</size>");
+                sb.Append($"{ing.DisplayName} {count}");
             }
             body.text = sb.Length > 0 ? sb.ToString() : "오늘 쓸 재료가 없어요";
             note.text = anyEmpty ? "재고가 없는 재료는 농장에서 수확해 오면 쓸 수 있어요" : string.Empty;
