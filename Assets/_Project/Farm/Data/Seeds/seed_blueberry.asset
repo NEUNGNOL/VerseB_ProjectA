@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 1
     requiredLevel: 4
-  growthMinutes: 100
+  growthMinutes: 5
   cropId: ing_blueberry
   harvestAmount: 6
   cropElement: 4

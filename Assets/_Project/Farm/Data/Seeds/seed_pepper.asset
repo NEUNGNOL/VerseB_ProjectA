@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 45
+  growthMinutes: 3
   cropId: ing_pepper
   harvestAmount: 4
   cropElement: 1

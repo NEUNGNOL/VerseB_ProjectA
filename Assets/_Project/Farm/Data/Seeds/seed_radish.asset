@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 40
+  growthMinutes: 3
   cropId: ing_radish
   harvestAmount: 2
   cropElement: 2

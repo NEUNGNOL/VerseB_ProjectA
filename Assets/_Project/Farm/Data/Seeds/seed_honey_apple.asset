@@ -22,7 +22,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 70
+  growthMinutes: 4
   cropId: ing_honey_apple
   harvestAmount: 3
   cropElement: 4

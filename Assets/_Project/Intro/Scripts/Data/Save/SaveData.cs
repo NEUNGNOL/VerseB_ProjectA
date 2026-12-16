@@ -51,6 +51,26 @@ namespace ProjectA.Data.Save
                 data.pets.Add(new PetState { instanceId = Guid.NewGuid().ToString("N"), petId = petId });
         }
 
+        /// <summary>
+        /// 처음 캐릭터를 만들 때 창고에 넣어 주는 작물. 농사로 작물을 모으기 전에도 레스토랑을 열 수 있게 한다.
+        /// ID는 재료(IngredientData)의 창고 아이템 ID와 같다.
+        /// </summary>
+        public static readonly (string itemId, int count)[] StarterItems = { ("ing_tomato", 20), ("ing_potato", 20) };
+
+        /// <summary>시작 작물을 inventory에 더한다 (이미 있으면 개수를 더한다).</summary>
+        public static void AddStarterItems(SaveData data)
+        {
+            if (data == null) return;
+            data.inventory ??= new InventoryState();
+            data.inventory.items ??= new List<ItemStack>();
+            foreach (var (itemId, count) in StarterItems)
+            {
+                var stack = data.inventory.items.Find(s => s.itemId == itemId);
+                if (stack != null) stack.count += count;
+                else data.inventory.items.Add(new ItemStack { itemId = itemId, count = count });
+            }
+        }
+
         public static SaveData CreateNew()
         {
             var data = new SaveData { createdUnixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() };

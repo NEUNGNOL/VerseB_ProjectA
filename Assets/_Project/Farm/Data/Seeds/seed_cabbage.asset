@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 50
+  growthMinutes: 3
   cropId: ing_cabbage
   harvestAmount: 1
   cropElement: 2

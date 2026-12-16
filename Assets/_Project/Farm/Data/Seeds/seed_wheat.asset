@@ -24,7 +24,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 20
+  growthMinutes: 2
   cropId: ing_wheat
   harvestAmount: 4
   cropElement: 4

@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 30
+  growthMinutes: 2
   cropId: ing_potato
   harvestAmount: 3
   cropElement: 3

@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 1
     requiredLevel: 2
-  growthMinutes: 90
+  growthMinutes: 5
   cropId: ing_strawberry
   harvestAmount: 4
   cropElement: 1

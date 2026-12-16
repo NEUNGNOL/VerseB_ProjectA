@@ -24,7 +24,7 @@ MonoBehaviour:
   unlockCondition:
     type: 1
     requiredLevel: 3
-  growthMinutes: 120
+  growthMinutes: 6
   cropId: ing_watermelon
   harvestAmount: 1
   cropElement: 2

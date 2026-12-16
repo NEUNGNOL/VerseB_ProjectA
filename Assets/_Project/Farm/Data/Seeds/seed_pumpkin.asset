@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 80
+  growthMinutes: 4
   cropId: ing_pumpkin
   harvestAmount: 1
   cropElement: 3

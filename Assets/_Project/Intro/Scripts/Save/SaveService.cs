@@ -142,9 +142,11 @@ namespace ProjectA.Save
                 LastError = error;
                 return false;
             }
+            bool firstTime = !Data.profileComplete;
             Data.player.gender = gender;
             Data.player.nickname = normalized;
             Data.profileComplete = true;
+            if (firstTime) SaveData.AddStarterItems(Data); // 새 게임 시작 작물 (토마토·감자 20개씩)
             return Commit();
         }
 

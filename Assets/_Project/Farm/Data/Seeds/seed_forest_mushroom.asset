@@ -22,7 +22,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 45
+  growthMinutes: 3
   cropId: ing_forest_mushroom
   harvestAmount: 3
   cropElement: 2

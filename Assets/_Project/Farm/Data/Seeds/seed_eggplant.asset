@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 55
+  growthMinutes: 3
   cropId: ing_eggplant
   harvestAmount: 3
   cropElement: 2

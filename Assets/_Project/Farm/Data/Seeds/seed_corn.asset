@@ -23,7 +23,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 30
+  growthMinutes: 2
   cropId: ing_corn
   harvestAmount: 2
   cropElement: 4

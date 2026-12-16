@@ -24,7 +24,7 @@ MonoBehaviour:
   unlockCondition:
     type: 0
     requiredLevel: 1
-  growthMinutes: 240
+  growthMinutes: 10
   cropId: ing_golden_carrot
   harvestAmount: 1
   cropElement: 3
