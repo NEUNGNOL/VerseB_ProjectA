@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7da543ce757f479e873dd74b187ec7f3, type: 3}
+  m_Name: RestaurantSounds
+  m_EditorClassIdentifier: 
+  bgm: {fileID: 8300000, guid: de4a9e0e01e627b40a007d0db1275ffa, type: 3}
+  bgmVolume: 0.4
+  chop: {fileID: 8300000, guid: 84f2f8c7dec2c654197043ef2b4d7b81, type: 3}
+  stirFry: {fileID: 8300000, guid: 84146ede6f776eb45bdf4a7049874237, type: 3}
+  sfxVolume: 0.8

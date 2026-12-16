@@ -94,6 +94,11 @@ namespace Farm.UI
         public event Action PrepFinished;
         public event Action FireFinished;
         public event Action RetryPressed;
+        /// <summary>손질 단계에서 도마를 탭할 때마다 (칼질 소리용).</summary>
+        public event Action BoardTapped;
+
+        /// <summary>불 단계에서 팬이 흔들리는 중인지 (볶기 소리용). 다 익거나 팬을 꺼내면 false.</summary>
+        public bool IsStirring => Step == CookStep.Fire && fireRunning && doneness < 1f;
 
         public CookStep Step { get; private set; }
 
@@ -108,6 +113,9 @@ namespace Farm.UI
         private float fireTime;
         private float doneness;
         private string panPet;
+        private int assistChance;
+        private float specialtySpeed;
+        private bool panPetFire; // 프라이팬 펫이 불 속성일 때만 화르륵(불 1.5배·굽기 가속)
         private FlameEffect flame;
         private Vector2 panHome;
         private bool panHomeSaved;
@@ -243,10 +251,32 @@ namespace Farm.UI
 
         // ---------- 런타임 ----------
 
+        /// <summary>
+        /// 상단 바가 디자인 그림(일차·만족도·코인 칸)이면 예전 바(70)보다 아래까지 내려온다.
+        /// 그만큼 탭 바와 조리 화면을 내려서 겹치지 않게 한다 (씬을 다시 만들 필요 없음).
+        /// </summary>
+        private void MoveBelowHeaderArt()
+        {
+            float shift = HeaderBarView.ArtBottom - HeaderBarView.ClassicHeight;
+            if (shift <= 0f || RestaurantHudArt.Load() == null) return;
+
+            // 탭 바(손님 노트 버튼 포함)와 손님 노트 팝업은 그대로 내린다
+            foreach (var name in new[] { "TabBar", "NotePopup" })
+            {
+                if (transform.Find(name) is RectTransform rt) rt.anchoredPosition -= new Vector2(0, shift);
+            }
+            // 조리 단계 화면은 위쪽만 줄인다 (아래 끝은 그대로)
+            foreach (var station in stations)
+            {
+                if (station != null && station.transform is RectTransform st) st.offsetMax -= new Vector2(0, shift);
+            }
+        }
+
         private void Awake()
         {
             UiFactory.HideByName(transform, "TrayNote", "BowlNote", "HowTo", "GaugeNote", "PanNote",
                 "TimingNote", "DonenessNote", "ServeNote");
+            MoveBelowHeaderArt();
             trayTemplate.gameObject.SetActive(false);
             noteButton.onClick.AddListener(() => notePopup.SetActive(!notePopup.activeSelf));
             for (int i = 0; i < bowlSlots.Length; i++)
@@ -262,13 +292,18 @@ namespace Farm.UI
         }
 
         /// <summary>조리 화면 진입. 재료는 주방 트레이에서 꺼낸다.</summary>
-        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName)
+        /// <param name="panPetIsFire">프라이팬 펫이 불 속성이면 true. 다른 속성 펫은 옆에서 지켜보기만 한다.</param>
+        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName, bool panPetIsFire = false,
+            int cookingAccuracy = 0, int cookingSpeedPercent = 0)
         {
             gameObject.SetActive(true);
             if (trays != null) trays.Changed -= RefreshIngredients;
             trays = kitchenTrays;
             trays.Changed += RefreshIngredients;
             panPet = panPetName;
+            assistChance = panPet == null ? 0 : cookingAccuracy;
+            specialtySpeed = panPet == null ? 1f : 1f + cookingSpeedPercent / 100f;
+            panPetFire = panPetName != null && panPetIsFire;
             noteText.text = $"{order.Customer.DisplayName}\n{OrderTexts.Bubble(order)}";
             notePopup.SetActive(false);
             BuildTray();
@@ -307,11 +342,14 @@ namespace Farm.UI
                     stirTime = 0f;
                     LastQuality = CookingJudge.FullQuality;
                     donenessGauge.localScale = new Vector3(1f, 0f, 1f);
-                    firePetText.text = panPet != null ? $"{panPet} 화르륵! 굽기 가속" : "익을 때까지 기다려요";
+                    firePetText.text = panPetFire ? $"{panPet} 화르륵! 굽기 가속"
+                        : panPet != null ? $"{panPet} 조리 보정 {assistChance}%"
+                        : "익을 때까지 기다려요";
                     ApplyCookware();
                     break;
             }
         }
+
 
         /// <summary>불 조리 도구 선택: 국물 요리는 웍, 나머지는 프라이팬.</summary>
         public void SetCookware(bool wok) => useWok = wok;
@@ -364,7 +402,7 @@ namespace Farm.UI
         private void UpdateFlame()
         {
             if (flame == null) return;
-            float intensity = !fireRunning ? 0f : doneness >= 1f ? 0.45f : panPet != null ? 1.5f : 1f;
+            float intensity = !fireRunning ? 0f : doneness >= 1f ? 0.45f : panPetFire ? 1.5f : 1f;
             flame.SetIntensity(intensity);
         }
 
@@ -403,8 +441,8 @@ namespace Farm.UI
             float x = Mathf.PingPong(fireTime * markerSpeed, 1f) * 2f * half - half;
             timingMarker.anchoredPosition = new Vector2(x, 0f);
 
-            // 익힘: 펫이 없으면 fireDuration초, 펫이 있으면 petFireSpeed배 빠르게
-            float speed = panPet != null ? petFireSpeed : 1f;
+            // 익힘: 보통은 fireDuration초, 불 속성 펫이 있으면 petFireSpeed배 빠르게
+            float speed = (panPetFire ? petFireSpeed : 1f) * specialtySpeed;
             doneness = Mathf.Clamp01(doneness + Time.deltaTime * speed / Mathf.Max(0.1f, fireDuration));
             donenessGauge.localScale = new Vector3(1f, doneness, 1f);
             if (doneness >= 1f && panPet == null) firePetText.text = "다 익었어요! 팬을 탭하세요";
@@ -415,6 +453,8 @@ namespace Farm.UI
 
         private void BuildTray()
         {
+            var lockedSlot = trayRoot.Find("TrayLocked");
+            if (lockedSlot != null) lockedSlot.gameObject.SetActive(trays.Trays.Count < 3);
             foreach (var item in trayItems) Destroy(item.button.gameObject);
             trayItems.Clear();
 
@@ -435,7 +475,7 @@ namespace Farm.UI
 
             int pets = 0;
             foreach (var t in trays.Trays) if (t.HasPet) pets++;
-            trayPetText.text = pets > 0 ? "펫이 있는 트레이: 비면 창고에서 자동 보충" : "펫 없음: 비면 탭해서 직접 채우기";
+            trayPetText.text = pets > 0 ? "자동 보충 실패 시 빈 트레이를 탭하세요" : "펫 없음: 비면 탭해서 직접 채우기";
         }
 
         /// <summary>트레이 탭: 재료가 있으면 그릇에 담고, 비었으면 창고에서 채운다.</summary>
@@ -510,7 +550,7 @@ namespace Farm.UI
                 if (item.hintText != null)
                 {
                     item.hintText.text = tray.Amount == 0
-                        ? (inWarehouse > 0 ? (tray.HasPet ? "보충 중" : "탭해서 채우기") : "창고 비었음")
+                        ? (inWarehouse > 0 ? "탭해서 채우기" : "창고 비었음")
                         : $"창고 {inWarehouse}";
                 }
                 item.button.interactable = left > 0 || (tray.Amount == 0 && inWarehouse > 0);
@@ -533,6 +573,7 @@ namespace Farm.UI
         {
             if (Step != CookStep.Prep || prepProgress >= 1f) return;
             prepProgress = Mathf.Min(1f, prepProgress + prepPerTap);
+            BoardTapped?.Invoke();
             SetScaleX(prepGauge, prepProgress);
             if (prepProgress >= 1f) StartCoroutine(AfterDelay(() => PrepFinished?.Invoke()));
         }
@@ -545,7 +586,12 @@ namespace Farm.UI
             if (doneness < 1f) return; // 덜 익었으면 아직 못 꺼낸다
             fireRunning = false;
             LastQuality = MeasureQuality();
-            firePetText.text = LastQuality >= qualityInZone ? "딱 좋은 타이밍!" : LastQuality >= qualityNear ? "조금 아쉬워요" : "타이밍을 놓쳤어요";
+            if (LastQuality < qualityInZone && assistChance > 0 && UnityEngine.Random.Range(0, 100) < assistChance)
+            {
+                LastQuality = LastQuality < qualityNear ? qualityNear : qualityInZone;
+                firePetText.text = $"{panPet} 도움! 완성도 {LastQuality}%";
+            }
+            else firePetText.text = LastQuality >= qualityInZone ? "딱 좋은 타이밍!" : LastQuality >= qualityNear ? "조금 아쉬워요" : "타이밍을 놓쳤어요";
             StartCoroutine(AfterDelay(() => FireFinished?.Invoke()));
         }
 
@@ -573,7 +619,7 @@ namespace Farm.UI
                 panHomeSaved = true;
             }
 
-            bool stirring = Step == CookStep.Fire && fireRunning && doneness < 1f;
+            bool stirring = IsStirring;
             stirAmount = Mathf.MoveTowards(stirAmount, stirring ? 1f : 0f, Time.deltaTime * 2f);
             if (stirAmount <= 0f)
             {
@@ -582,7 +628,7 @@ namespace Farm.UI
                 return;
             }
 
-            float speed = panPet != null ? 1.6f : 1f;
+            float speed = panPetFire ? 1.6f : 1f; // 불 펫이 도우면 팬을 더 빨리 흔든다
             stirTime += Time.deltaTime * speed;
             float wave = Mathf.Sin(stirTime * stirSpeed * Mathf.PI * 2f);
 

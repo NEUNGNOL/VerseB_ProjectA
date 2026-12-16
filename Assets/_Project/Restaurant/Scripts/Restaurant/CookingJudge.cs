@@ -55,6 +55,11 @@ namespace Farm.Restaurant
         }
     }
 
+    public interface IRaceTaboo
+    {
+        bool IsTaboo(CustomerData customer, IngredientData ingredient);
+    }
+
     public static class CookingJudge
     {
         public const int FullQuality = 100;
@@ -76,7 +81,7 @@ namespace Farm.Restaurant
         /// 완벽이어도 완성도 &lt; rules.tipQuality 이면 팁 없음. 레시피 없음·싫어함은 완성도와 상관없다.
         /// </summary>
         public static JudgeResult Judge(Order order, IReadOnlyList<IngredientAmount> picked,
-            IReadOnlyList<RecipeData> recipes, RewardRules rules, int quality = FullQuality)
+            IReadOnlyList<RecipeData> recipes, RewardRules rules, int quality = FullQuality, IOrderContext context = null)
         {
             quality = Math.Max(0, Math.Min(FullQuality, quality));
             var recipe = FindRecipe(picked, recipes);
@@ -84,6 +89,11 @@ namespace Farm.Restaurant
             {
                 return new JudgeResult(JudgeGrade.Fail, null, rules.failMinimum, 0, quality);
             }
+
+            if (context != null)
+                foreach (var item in recipe.Ingredients)
+                    if (context.IsTaboo(order.Customer, item.Ingredient))
+                        return new JudgeResult(JudgeGrade.Disliked, recipe, rules.dislikedReward, 0, quality);
 
             if (IsDisliked(order.Customer, recipe))
             {

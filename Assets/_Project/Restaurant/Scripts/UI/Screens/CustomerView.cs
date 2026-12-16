@@ -103,6 +103,38 @@ namespace Farm.UI
 
         // ---------- 런타임 ----------
 
+        private Sprite badgeHumanArt;
+        private Sprite badgePetArt;
+
+        /// <summary>
+        /// 머리 위 알약 이름표를 팀 UI 아트(09_종족_배지)로 바꾼다. 그림은 디자인 4배 해상도에 사방 26px 여백
+        /// (아래 여백에 꼬리 삼각형)이 있어, 본체 120x40(화면 150x50)이 지금 자리에 오도록 그림을 215x115로 둔다.
+        /// 글자는 색 점 오른쪽 (본체 가운데에서 +12.5).
+        /// </summary>
+        public void SetBadgeArt(Sprite human, Sprite pet)
+        {
+            if (human == null && pet == null) return;
+            badgeHumanArt = human != null ? human : pet;
+            badgePetArt = pet != null ? pet : human;
+
+            var badge = (RectTransform)speciesBadge.transform.parent;
+            var img = badge.GetComponent<Image>();
+            var outline = badge.GetComponent<Outline>();
+            if (outline != null) outline.enabled = false;
+            img.type = Image.Type.Simple;
+            img.color = Color.white;
+            img.sprite = badgeHumanArt;
+            badge.sizeDelta = new Vector2(215f, 115f);
+
+            var t = speciesBadge.rectTransform;
+            t.anchoredPosition = new Vector2(12.5f, 0f);
+            t.sizeDelta = new Vector2(110f, 46f);
+            speciesBadge.fontSize = 22f;
+            speciesBadge.fontStyle = FontStyles.Bold;
+            speciesBadge.color = new Color32(0x37, 0x46, 0x58, 0xFF);
+            speciesBadge.enableWordWrapping = false;
+        }
+
         private void Awake() => AnchorToFeet();
 
         /// <summary>손님 모습을 데이터에 맞춘다 (사람: 피부 + 옷 색, 펫: 털 색 + 귀 + 작게).</summary>
@@ -138,6 +170,8 @@ namespace Farm.UI
             figure.localScale = Vector3.one * baseScale;
             figure.localRotation = Quaternion.identity;
             speciesBadge.text = pet ? "펫" : "인간";
+            var badgeArt = pet ? badgePetArt : badgeHumanArt;
+            if (badgeArt != null) ((RectTransform)speciesBadge.transform.parent).GetComponent<Image>().sprite = badgeArt;
             SetFace(Face.Normal);
             emote.text = string.Empty;
         }

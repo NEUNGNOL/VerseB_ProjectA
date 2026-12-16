@@ -19,6 +19,8 @@ namespace Farm.Restaurant
             public IngredientData Ingredient { get; }
             public int Amount { get; internal set; }
             public bool HasPet { get; internal set; }
+            internal int Accuracy = 100;
+            internal bool NeedsManualRefill;
 
             internal Tray(IngredientData ingredient) { Ingredient = ingredient; }
         }
@@ -46,11 +48,15 @@ namespace Farm.Restaurant
             }
         }
 
-        public void SetPet(int index, bool hasPet)
+        public void SetPet(int index, bool hasPet, int accuracy = 100)
         {
             if (index < 0 || index >= trays.Count) return;
-            trays[index].HasPet = hasPet;
-            AutoRefill();
+            var tray = trays[index];
+            tray.HasPet = hasPet;
+            tray.Accuracy = Math.Max(0, Math.Min(100, accuracy));
+            tray.NeedsManualRefill = false;
+            // Initial stocking at shift start is guaranteed.
+            if (hasPet && tray.Amount == 0 && Refill(index) > 0) PetRefilled?.Invoke(index);
         }
 
         /// <summary>트레이 하나를 용량까지 창고에서 채운다. 실제로 채운 개수를 돌려준다.</summary>
@@ -62,6 +68,7 @@ namespace Farm.Restaurant
             int take = Math.Min(want, warehouse.GetCount(tray.Ingredient));
             if (take <= 0) return 0;
             if (!warehouse.TryConsume(new[] { new IngredientAmount(tray.Ingredient, take) })) return 0;
+            tray.NeedsManualRefill = false;
             tray.Amount += take;
             Changed?.Invoke();
             return take;
@@ -95,7 +102,15 @@ namespace Farm.Restaurant
         {
             for (int i = 0; i < trays.Count; i++)
             {
-                if (trays[i].HasPet && trays[i].Amount == 0 && Refill(i) > 0) PetRefilled?.Invoke(i);
+                var tray = trays[i];
+                if (!tray.HasPet || tray.Amount != 0 || tray.NeedsManualRefill || warehouse.GetCount(tray.Ingredient) <= 0) continue;
+                if (tray.Accuracy < 100 && UnityEngine.Random.Range(0, 100) >= tray.Accuracy)
+                {
+                    // Roll once per emptying, never on every unrelated purchase.
+                    tray.NeedsManualRefill = true;
+                    continue;
+                }
+                if (Refill(i) > 0) PetRefilled?.Invoke(i);
             }
         }
 

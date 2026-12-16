@@ -30,6 +30,16 @@ namespace Farm.UI
             public string displayName;
             public Element element;
             public int affinityLevel;
+            public int cookingAccuracy;
+            public int refillAccuracy = 100;
+            public int cookingSpeedPercent;
+
+            public string Preview()
+            {
+                string fire = element == Element.Fire ? " · 불 가속" : "";
+                string speed = cookingSpeedPercent > 0 ? $" · 속도 +{cookingSpeedPercent}%" : "";
+                return $"자동 보충 {refillAccuracy}% · 조리 보정 {cookingAccuracy}%{fire}{speed}";
+            }
             public int level;         // 펫 레벨 (0이면 교감 레벨을 보여 준다)
             public Sprite icon;       // 펫 그림 (없으면 속성 그림)
             public bool atFarm; // 농장 배치 중 = 회색, 선택 불가
@@ -167,6 +177,9 @@ namespace Farm.UI
         private void Awake()
         {
             UiFactory.HideByName(transform, "TrayNote", "PanNote");
+            hintText.fontSizeMin = 13;
+            hintText.fontSizeMax = 18;
+            hintText.enableAutoSizing = true;
             UiFactory.SetIcon(transform, "PanArt", null, new Vector2(150, 10), 130); // STEP 2 프라이팬 칸 옆 그림은 보이지 않게 (예전 씬에 남은 것도 숨김)
             for (int i = 0; i < cards.Count; i++)
             {
@@ -185,6 +198,7 @@ namespace Farm.UI
         public void Show()
         {
             gameObject.SetActive(true);
+            hintText.text = "펫을 선택하면 주방 효과를 볼 수 있어요";
             selectedPet = -1;
             Refresh();
         }
@@ -281,7 +295,7 @@ namespace Farm.UI
             }
             selectedPet = selectedPet == index ? -1 : index;
             hintText.text = selectedPet >= 0
-                ? $"{pet.displayName}을(를) 배치할 칸을 탭하세요"
+                ? pet.Preview()
                 : "왼쪽 목록에서 배치할 펫을 선택하세요";
             Refresh();
         }
@@ -295,6 +309,7 @@ namespace Farm.UI
                 // 선택 없이 탭 = 배치 해제
                 bool had = slotPet[slot] >= 0;
                 slotPet[slot] = -1;
+                hintText.text = "왼쪽 목록에서 배치할 펫을 선택하세요";
                 Refresh();
                 if (had) PlacementChanged?.Invoke();
                 return;
@@ -308,7 +323,10 @@ namespace Farm.UI
             slotPet[slot] = selectedPet;
             slotOrder[slot] = ++placeCounter;
             selectedPet = -1;
-            hintText.text = "왼쪽 목록에서 배치할 펫을 선택하세요";
+            var placed = pets[slotPet[slot]];
+            hintText.text = slots[slot].kind == KitchenSlotKind.Tray
+                ? $"{placed.displayName} · 자동 보충 {placed.refillAccuracy}%"
+                : $"{placed.displayName} · 조리 보정 {placed.cookingAccuracy}% · 익힘 속도 +{placed.cookingSpeedPercent}%" + (placed.element == Element.Fire ? " · 불 가속" : "");
             Refresh();
             PlacementChanged?.Invoke();
         }

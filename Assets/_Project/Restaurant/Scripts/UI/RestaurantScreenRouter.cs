@@ -17,6 +17,13 @@ namespace Farm.UI
     {
         private enum UiScreen { Prep, Order, Cook, Settlement }
 
+        [Tooltip("손님 노트와 같은 종족 금기 설정. 비우면 종족 판정 생략")]
+        [SerializeField] private ScriptableObject raceTabooSource;
+        [Tooltip("테스트용 제철 요리. 재료 1종을 쓰는 레시피만 등록. 빈 목록이면 기존 메뉴만 사용")]
+        [SerializeField] private List<RecipeData> seasonalRecipes = new List<RecipeData>();
+        private readonly List<RecipeData> todayMenu = new List<RecipeData>();
+        private readonly List<IngredientData> todayTrays = new List<IngredientData>();
+
         [Header("데이터")]
         [SerializeField] private List<RecipeData> recipes = new List<RecipeData>();
         [Tooltip("일차별 손님 · 주문 유형 풀. 비워 두면 아래 손님 목록이 매일 오고 모든 주문 유형이 열린다")]
@@ -52,6 +59,12 @@ namespace Farm.UI
         [Tooltip("가챠 펫 DB (Assets/_Project/Gacha/Data/GachaDatabase.asset). 게임 세이브가 있으면 보유 펫을 영업 준비 화면에 보여 준다. " +
                  "비어 있거나 세이브가 없으면 영업 준비 화면의 임시 펫 목록을 쓴다. 메뉴: Tools > Farm > 레스토랑에 가챠 펫 DB 연결")]
         [SerializeField] private ScriptableObject petDatabase;
+        [Header("주방 특기 테스트 밸런스")]
+        [SerializeField, Range(0, 100)] private int specialtyAccuracy = 90;
+        [Tooltip("재료 채우기 특기 10레벨당 자동 보충 확률 증가 (%p)")]
+        [SerializeField, Range(0, 10)] private int refillBonus = 3;
+        [Tooltip("조리 특기 10레벨당 익힘 속도 증가 (%)")]
+        [SerializeField, Range(0, 30)] private int cookingSpeedBonus = 5;
 
         [Header("저장 (비워 두면 저장 안 함)")]
         [SerializeField] private SaveSystem saveSystem;
@@ -67,7 +80,8 @@ namespace Farm.UI
         private UiScreen current;
         public bool IsCooking => current == UiScreen.Cook;
         private int day = 1;
-        private int gold;
+        private int gold;                            // 게임 세이브가 없을 때만 쓰는 레스토랑 코인 (테스트용)
+        private GameWallet wallet;                   // 게임 공용 코인 (player.gold). 있으면 이쪽만 쓴다
         private IWarehouse warehouse;                // 창고: 게임 세이브 창고, 없으면 테스트 재고
         private bool isGameWarehouse;
         private KitchenTrays trays;                  // 주방 재료 트레이 (조리는 여기서 꺼낸다)
@@ -110,6 +124,7 @@ namespace Farm.UI
             settlementScreen.NextDayPressed += OnNextDay;
             settlementScreen.LobbyPressed += OnLobby;
             SetupPauseMenu();
+            SetupAudio();
             OpenPetRoster();
 
             // 씬에 스케줄을 연결하지 않았으면 기본 스케줄(테스트 데이터 생성이 만드는 Resources 에셋)을 쓴다.
@@ -117,13 +132,14 @@ namespace Farm.UI
 
             isGameWarehouse = useGameWarehouse && GameWarehouse.TryOpen(out warehouse);
             isGameFame = GameRecipeFame.TryOpen(out var fameStore);
+            OpenWallet();
             fame = new RecipeFameTracker(isGameFame ? (IRecipeFameStore)fameStore : new InMemoryRecipeFameStore(), nameKnownSales);
 
             if (saveSystem == null)
             {
                 SyncKitchenPets();
                 ApplyTestStartDay();
-                header.SetGold(gold);
+                RefreshGold();
                 ShowPrep();
                 return;
             }
@@ -133,7 +149,7 @@ namespace Farm.UI
                 ApplySave(data);
                 SyncKitchenPets(); // 저장된 배치를 게임 세이브에 맞춘다 (돌려보낸 펫 · 농장으로 간 펫은 빠짐)
                 ApplyTestStartDay();
-                header.SetGold(gold);
+                RefreshGold();
                 ShowPrep();
             });
         }
@@ -197,7 +213,7 @@ namespace Farm.UI
                     : "[Restaurant] 게임 세이브가 없어 임시 펫 목록을 써요");
                 return;
             }
-            prepScreen.SetPets(roster.BuildPetInfos());
+            prepScreen.SetPets(roster.BuildPetInfos(specialtyAccuracy, refillBonus, cookingSpeedBonus));
             prepScreen.PlacementChanged += SyncKitchenPets;
         }
 
@@ -224,6 +240,7 @@ namespace Farm.UI
             if (canvas == null) return;
             pauseMenu = PauseMenuView.Ensure(canvas.rootCanvas.transform);
             pauseMenu.ResumePressed += pauseMenu.Close;
+            pauseMenu.ResumePressed += () => audioPlayer?.SetPaused(false);
             pauseMenu.LobbyPressed += OnPauseLobby;
             header.PauseButton.onClick.AddListener(OnPausePressed);
         }
@@ -245,6 +262,7 @@ namespace Farm.UI
                     break;
             }
             pauseMenu.Open(message);
+            audioPlayer?.SetPaused(true);
         }
 
         /// <summary>
@@ -302,14 +320,14 @@ namespace Farm.UI
             discovered.Clear();
             foreach (var id in data.discoveredRecipeIds)
             {
-                var recipe = recipes.Find(r => r != null && r.Id == id);
+                var recipe = recipes.Find(r => r != null && r.Id == id) ?? seasonalRecipes.Find(r => r != null && r.Id == id);
                 if (recipe != null) discovered.Add(recipe);
             }
             prepScreen.ApplyPlacements(data.petPlacements);
             yesterdayDishes = new List<HeardDish>();
             foreach (var e in data.yesterdayDishes ?? new List<RumorEntry>())
             {
-                var recipe = e != null ? recipes.Find(r => r != null && r.Id == e.recipeId) : null;
+                var recipe = e != null ? recipes.Find(r => r != null && r.Id == e.recipeId) ?? seasonalRecipes.Find(r => r != null && r.Id == e.recipeId) : null;
                 if (recipe != null) yesterdayDishes.Add(new HeardDish(e.customerId, e.customerName, recipe));
             }
         }
@@ -338,20 +356,44 @@ namespace Farm.UI
                 foreach (var a in startingStock) stock.Add(a.Ingredient, a.Count);
                 warehouse = stock;
             }
-            WarehouseStockPanel.Show(prepScreen.transform, ingredients, warehouse, TrayCount(), trayCapacity, isGameWarehouse);
+            PrepareMenu();
+            var stockList = new List<IngredientData>(todayTrays);
+            foreach (var item in ingredients)
+                if (!stockList.Contains(item)) stockList.Add(item);
+            WarehouseStockPanel.Show(prepScreen.transform, stockList, warehouse, todayTrays.Count, trayCapacity, isGameWarehouse);
         }
 
         /// <summary>열린 트레이 수만큼 재료를 앞에서부터 하나씩 배정한다.</summary>
         private int TrayCount() => Mathf.Min(prepScreen.OpenSlotCount(KitchenSlotKind.Tray), ingredients.Count);
 
+        private void PrepareMenu()
+        {
+            todayMenu.Clear();
+            todayMenu.AddRange(recipes);
+            todayTrays.Clear();
+            todayTrays.AddRange(ingredients.GetRange(0, TrayCount()));
+            if (todayTrays.Count < 3)
+            {
+                var special = SeasonalMenu.Choose(seasonalRecipes, warehouse, day, todayTrays);
+                if (special != null)
+                {
+                    todayTrays.Add(special.Ingredients[0].Ingredient);
+                    todayMenu.Add(special);
+                }
+            }
+            orderScreen.SetMenu(todayMenu);
+        }
+
         private void BeginBusiness()
         {
             // 열린 트레이 수만큼 재료를 하나씩 배정하고, 영업 시작 때 한 번 채운다 (창고에서 빠진다).
-            int trayCount = TrayCount();
-            trays = new KitchenTrays(warehouse, ingredients.GetRange(0, trayCount), trayCapacity);
+            PrepareMenu();
+            int trayCount = todayTrays.Count;
+            trays = new KitchenTrays(warehouse, todayTrays, trayCapacity);
             for (int i = 0; i < trayCount; i++)
             {
-                trays.SetPet(i, prepScreen.PetAt(KitchenSlotKind.Tray, i) != null);
+                var helper = prepScreen.PetInfoAt(KitchenSlotKind.Tray, i);
+                trays.SetPet(i, helper != null, helper?.refillAccuracy ?? 0);
             }
             trays.RefillAll();
             trays.PetRefilled += OnPetRefilled; // 영업 중 펫이 다시 채운 것만 '재료 채우기'로 센다
@@ -363,11 +405,12 @@ namespace Farm.UI
             var plan = daySchedule != null ? daySchedule.GetPlan(day, rng) : null;
             ICustomerSource source = plan != null ? new DayPlanCustomerSource(plan) : new FixedCustomerSource(customers);
             // 이름형: 이름이 마을에 퍼진 요리만 (RecipeFameTracker). 소문형: 오늘 + 어제 먹은 요리.
-            // 종족 금기(taboo)는 종족 데이터가 생기면 연결한다.
+            var raceRules = raceTabooSource as IRaceTaboo;
             var context = new OrderContext(plan != null ? plan.OrderTypePool : DayPlan.AllTypes,
                 () => discovered.Count, feelingUnlockRecipeCount, fame.IsNameKnown, rng,
+                taboo: (guest, item) => raceRules != null && raceRules.IsTaboo(guest, item),
                 yesterdayDishes: yesterdayDishes);
-            session = new DaySession(source, recipes, trays, rewardRules, context);
+            session = new DaySession(source, todayMenu, trays, rewardRules, context);
             LogDayStart(plan, source);
             session.DayEnded += s => pendingSummary = s;
             session.Begin(); // 첫 주문이 만들어진다
@@ -398,21 +441,23 @@ namespace Farm.UI
         {
             Go(UiScreen.Cook);
             cookStartTime = Time.time;
-            cookScreen.Open(session.CurrentOrder, trays, prepScreen.PetAt(KitchenSlotKind.Pan));
+            var panPet = prepScreen.PetInfoAt(KitchenSlotKind.Pan);
+            cookScreen.Open(session.CurrentOrder, trays, panPet?.displayName, panPet != null && panPet.element == Element.Fire,
+                panPet?.cookingAccuracy ?? 0, panPet?.cookingSpeedPercent ?? 0);
         }
 
         private void OnIngredientsConfirmed(List<IngredientAmount> amounts)
         {
             picked = amounts;
             // 국물 요리(수프·스튜)가 될 재료면 웍, 아니면 프라이팬
-            var recipe = CookingJudge.FindRecipe(amounts, recipes);
+            var recipe = CookingJudge.FindRecipe(amounts, todayMenu);
             cookScreen.SetCookware(recipe != null && recipe.HasTags(DishTag.Soup));
             cookScreen.ShowStep(CookStep.Prep);
         }
 
         private void OnFireFinished()
         {
-            var recipe = CookingJudge.FindRecipe(picked, recipes);
+            var recipe = CookingJudge.FindRecipe(picked, todayMenu);
             bool isNew = recipe != null && discovered.Add(recipe);
             cookScreen.ShowPlate(recipe, Time.time - cookStartTime, isNew);
             serveRoutine = StartCoroutine(AutoServe());
@@ -442,9 +487,8 @@ namespace Farm.UI
                 yield break;
             }
 
-            gold += record.Price + record.Tip;
+            EarnGold(record.Price + record.Tip);
             roster?.RecordCooking(prepScreen.PetInfoAt(KitchenSlotKind.Pan)?.instanceId);
-            header.SetGold(gold);
             string headline = $"{ReactionText.GradeName(record.Grade)}!  +{record.Price + record.Tip}G";
             string line = ReactionText.Get(record.Grade, customer.Species);
             if (customer.Species == Species.Human) line = $"\"{line}\""; // 펫은 (행동 묘사) 그대로
@@ -503,7 +547,56 @@ namespace Farm.UI
             trays = null;
         }
 
-        private void OnDestroy() => ReturnTraysToWarehouse();
+        private void OnDestroy()
+        {
+            ReturnTraysToWarehouse();
+            wallet?.Dispose();
+            wallet = null;
+        }
+
+        // ----- 코인 -----
+
+        /// <summary>
+        /// 게임 공용 코인을 연다. 농장·씨앗 상점·로비와 같은 player.gold를 쓴다.
+        /// 게임 세이브가 없으면(레스토랑 씬만 바로 실행 등) 레스토랑 세이브의 코인으로 대신한다.
+        /// </summary>
+        private void OpenWallet()
+        {
+            if (!GameWallet.TryOpen(out wallet)) return;
+            wallet.GoldChanged += header.SetGold; // 테스트 골드 메뉴 등 다른 곳에서 바뀌어도 바로 반영
+        }
+
+        private void RefreshGold() => header.SetGold(wallet != null ? wallet.Gold : gold);
+
+        private void EarnGold(int amount)
+        {
+            if (wallet != null)
+            {
+                if (!wallet.Add(amount)) Debug.LogWarning($"[Restaurant] 코인을 저장하지 못했어요: {wallet.LastError}");
+            }
+            else
+            {
+                gold += amount;
+            }
+            RefreshGold();
+        }
+
+        // ----- 소리 -----
+
+        private RestaurantAudio audioPlayer;
+
+        /// <summary>배경음 시작 + 칼질·볶기 소리 연결. 씬에 AudioSource를 따로 두지 않는다.</summary>
+        private void SetupAudio()
+        {
+            audioPlayer = RestaurantAudio.Create(transform);
+            if (audioPlayer == null) return;
+            cookScreen.BoardTapped += audioPlayer.PlayChop;
+        }
+
+        private void Update()
+        {
+            if (audioPlayer != null) audioPlayer.SetStirring(cookScreen.IsStirring);
+        }
 
         private void OnApplicationQuit() => ReturnTraysToWarehouse();
 

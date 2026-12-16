@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52226e8f65c347ff9feb6becebfb31b5, type: 3}
+  m_Name: RestaurantHudArt
+  m_EditorClassIdentifier: 
+  datePanel: {fileID: 21300000, guid: 1958c72e11078a24dbd89434c41f8c32, type: 3}
+  dateIcon: {fileID: 21300000, guid: a9cc0c19864ea79468e23ea30d95dd1d, type: 3}
+  satisfactionPanel: {fileID: 21300000, guid: 8b66fd37b597bd84e96f7088fd441998, type: 3}
+  satisfactionIcon: {fileID: 21300000, guid: d4968c4f365b59a4184e19048161a734, type: 3}
+  coinPanel: {fileID: 21300000, guid: 787482bfc2dd8dd4888bf6c8e730a15d, type: 3}
+  coinIcon: {fileID: 21300000, guid: a0284e70b202f7749a3579b70b41362d, type: 3}
+  coinPlusButton: {fileID: 21300000, guid: 605738b82017eb342bb78edc5c282d29, type: 3}
+  menuPanel: {fileID: 21300000, guid: 4355e865523ed234db384c17703c82a4, type: 3}
+  menuIcon: {fileID: 21300000, guid: 68dbe5e51c742d243af7457a7e4800b0, type: 3}
+  showCoinPlus: 0
