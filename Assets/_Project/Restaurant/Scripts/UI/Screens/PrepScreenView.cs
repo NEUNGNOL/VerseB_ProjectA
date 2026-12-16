@@ -20,7 +20,8 @@ namespace Farm.UI
     /// 펫 목록: 게임 세이브가 있으면 실행 중에 SetPets로 보유 펫(가챠 펫)을 넣는다 (Farm.Integration.GamePetRoster).
     /// 세이브가 없으면(레스토랑 씬만 바로 플레이) 씬에 저장된 임시 목록을 쓴다.
     /// 카드가 8장이라 펫이 더 많으면 페이지를 넘긴다.
-    /// 정렬 버튼: 노션 4-1 배치 궁합 기준으로 주방(프라이팬·재료 트레이)을 좋아하는 펫을 앞에 둔다. 다시 누르면 기본 순.
+    /// 정렬: 칸(재료 트레이 / 프라이팬·웍)을 누르면 그 칸 기준 노션 4-1 배치 궁합 좋은 순으로 목록이 바뀐다.
+    /// 정렬 버튼은 기준을 보여 주고, 누르면 기본 순 → 프라이팬/웍 → 재료 트레이 순으로 바뀐다.
     /// </summary>
     public class PrepScreenView : MonoBehaviour
     {
@@ -90,7 +91,7 @@ namespace Farm.UI
         private Button nextPageButton;
         private TMP_Text pageText;
         private Button sortButton;
-        private bool sortByAffinity = true;
+        private KitchenSlotKind? sortKind; // null = 기본 순
         private readonly List<int> viewOrder = new List<int>(); // 화면 순서 → pets 인덱스 (배치·선택은 pets 인덱스 그대로)
 
         private int PageSize => Mathf.Max(1, cards.Count);
@@ -127,7 +128,7 @@ namespace Farm.UI
                 slots.Add(BuildSlot($"Tray{i + 1}", KitchenSlotKind.Tray, new Vector2(-10 + i * 150, 230), locked: i == 2));
             }
 
-            UiFactory.Label(transform, "Step2Title", "STEP 2  프라이팬", 26, new Vector2(140, 100),
+            UiFactory.Label(transform, "Step2Title", "STEP 2  프라이팬/웍", 26, new Vector2(140, 100),
                 new Vector2(400, 40), UiTheme.Text, TextAlignmentOptions.Left);
             slots.Add(BuildSlot("Pan", KitchenSlotKind.Pan, new Vector2(-10, 10), false));
 
@@ -179,6 +180,9 @@ namespace Farm.UI
         private void Awake()
         {
             UiFactory.HideByName(transform, "TrayNote", "PanNote");
+            var step2 = transform.Find("Step2Title");
+            var step2Text = step2 != null ? step2.GetComponent<TMP_Text>() : null;
+            if (step2Text != null) step2Text.text = "STEP 2  " + KindName(KitchenSlotKind.Pan);
             hintText.fontSizeMin = 13;
             hintText.fontSizeMax = 18;
             hintText.enableAutoSizing = true;
@@ -193,7 +197,20 @@ namespace Farm.UI
             sortButton = sortT != null ? sortT.GetComponent<Button>() : null;
             if (sortButton != null)
             {
-                sortButton.onClick.AddListener(() => { sortByAffinity = !sortByAffinity; page = 0; Refresh(); });
+                var sortLabel = sortButton.GetComponentInChildren<TMP_Text>();
+                if (sortLabel != null)
+                {
+                    sortLabel.enableAutoSizing = true; // "정렬: 재료 트레이 궁합 순"이 버튼 폭을 넘지 않게
+                    sortLabel.fontSizeMin = 14;
+                    sortLabel.fontSizeMax = 22;
+                }
+                sortButton.onClick.AddListener(() =>
+                {
+                    sortKind = sortKind == null ? KitchenSlotKind.Pan
+                        : sortKind == KitchenSlotKind.Pan ? KitchenSlotKind.Tray : (KitchenSlotKind?)null;
+                    page = 0;
+                    Refresh();
+                });
             }
             for (int i = 0; i < slots.Count; i++)
             {
@@ -314,10 +331,12 @@ namespace Farm.UI
 
             if (selectedPet < 0)
             {
-                // 선택 없이 탭 = 배치 해제
+                // 선택 없이 탭 = 배치 해제 + 그 칸 기준 궁합 좋은 순으로 목록 정렬
                 bool had = slotPet[slot] >= 0;
                 slotPet[slot] = -1;
-                hintText.text = "왼쪽 목록에서 배치할 펫을 선택하세요";
+                if (sortKind != slots[slot].kind) page = 0;
+                sortKind = slots[slot].kind;
+                hintText.text = $"{KindName(sortKind.Value)}에 궁합 좋은 펫부터 보여 줘요";
                 Refresh();
                 if (had) PlacementChanged?.Invoke();
                 return;
@@ -414,39 +433,32 @@ namespace Farm.UI
         }
 
         /// <summary>
-        /// 궁합 좋은 순의 기준(노션에 정렬 규칙이 없어 임의로 정함):
-        /// 1) 고를 수 있는 펫 먼저 (농장 배치 중·잠긴 펫은 뒤)  2) 좋아하는 주방 칸이 많은 펫  3) 싫어하는 주방 칸이 적은 펫  4) 원래 순서.
-        /// 결과: 불·바람 → 물 → 빛 → 대지.
+        /// 고른 칸 기준 궁합 좋은 순 (노션에 목록 정렬 규칙이 없어 순서는 임의로 정함):
+        /// 1) 고를 수 있는 펫 먼저 (농장 배치 중·잠긴 펫은 뒤)  2) 좋아함 → 보통 → 싫어함  3) 원래 순서.
+        /// 프라이팬/웍: 불 → 바람·빛 → 물·대지 / 재료 트레이: 물·바람 → 불·대지·빛.
         /// </summary>
         private void RebuildViewOrder()
         {
             viewOrder.Clear();
             for (int i = 0; i < pets.Count; i++) viewOrder.Add(i);
-            if (sortByAffinity)
+            if (sortKind != null)
             {
+                var kind = sortKind.Value;
                 viewOrder.Sort((a, b) =>
                 {
                     int c = Unusable(pets[a]).CompareTo(Unusable(pets[b]));
                     if (c != 0) return c;
-                    c = Count(pets[b], 1).CompareTo(Count(pets[a], 1));
-                    if (c != 0) return c;
-                    c = Count(pets[a], -1).CompareTo(Count(pets[b], -1));
+                    c = PlaceAffinity(pets[b].element, kind).CompareTo(PlaceAffinity(pets[a].element, kind));
                     return c != 0 ? c : a.CompareTo(b);
                 });
             }
             var label = sortButton != null ? sortButton.GetComponentInChildren<TMP_Text>() : null;
-            if (label != null) label.text = sortByAffinity ? "정렬: 궁합 좋은 순" : "정렬: 기본 순";
+            if (label != null) label.text = sortKind == null ? "정렬: 기본 순" : $"정렬: {KindName(sortKind.Value)} 궁합 순";
         }
+
+        private static string KindName(KitchenSlotKind kind) => kind == KitchenSlotKind.Pan ? "프라이팬/웍" : "재료 트레이";
 
         private static int Unusable(PetInfo pet) => pet.locked || pet.atFarm ? 1 : 0;
-
-        private static int Count(PetInfo pet, int affinity)
-        {
-            int n = 0;
-            if (PlaceAffinity(pet.element, KitchenSlotKind.Pan) == affinity) n++;
-            if (PlaceAffinity(pet.element, KitchenSlotKind.Tray) == affinity) n++;
-            return n;
-        }
 
         private int PetIndexAt(int position) => position >= 0 && position < viewOrder.Count ? viewOrder[position] : -1;
 
