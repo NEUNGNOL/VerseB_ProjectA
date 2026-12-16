@@ -19,14 +19,15 @@ namespace ProjectA.Farm
         [SerializeField] private CropElement element = CropElement.Earth;
         [Tooltip("종족 (예: 슬라임)")]
         [SerializeField] private string species = "슬라임";
+        [Header("사용 안 함 (가챠 펫 데이터의 등급·잘하는 일·좋아하는 일·싫어하는 일로 대체, 에셋 호환용으로만 남김)")]
         [SerializeField] private Rarity rarity = Rarity.Common;
-        [Tooltip("농사 기술도 (높을수록 빨리 자람)")]
+        [Tooltip("사용 안 함 (재배 시간은 펫 레벨 기준, 노션 5-5)")]
         [Min(0)] [SerializeField] private int farmingSkill = 3;
-        [Tooltip("특기 작물 (씨앗 ID). 이 씨앗을 기르면 수확량 추가")]
+        [Tooltip("사용 안 함 (특기 작물은 가챠 데이터의 잘하는 일 + 씨앗의 농사 일로 정함)")]
         [SerializeField] private List<string> specialtySeedIds = new List<string>();
-        [Tooltip("선호하는 작업")]
+        [Tooltip("사용 안 함 (가챠 데이터의 좋아하는 일)")]
         [SerializeField] private PetWorkType preferredWork = PetWorkType.Farming;
-        [Tooltip("비선호하는 작업")]
+        [Tooltip("사용 안 함 (가챠 데이터의 싫어하는 일)")]
         [SerializeField] private PetWorkType dislikedWork = PetWorkType.Cooking;
         [Header("이미지 (비우면 회색 임시 이미지)")]
         [Tooltip("농장 위에 서 있는 모습 (Pivot 바닥 가운데)")]
