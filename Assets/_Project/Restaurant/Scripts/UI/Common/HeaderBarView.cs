@@ -24,7 +24,7 @@ namespace Farm.UI
             bg.color = UiTheme.Header;
             statusText = UiFactory.Label(transform, "Status", "1일차 · 영업 준비", 26,
                 new Vector2(-560, 0), new Vector2(760, 60), UiTheme.TextLight, TextAlignmentOptions.Left);
-            goldText = UiFactory.Label(transform, "Gold", "G 0", 26,
+            goldText = UiFactory.Label(transform, "Gold", "0", 26,
                 new Vector2(760, 0), new Vector2(240, 60), UiTheme.TextLight, TextAlignmentOptions.Right);
             pauseButton = UiFactory.CreateButton(transform, "Pause", "II", new Vector2(910, 0), new Vector2(60, 50),
                 UiTheme.Header, UiTheme.TextLight, 26);
@@ -42,7 +42,7 @@ namespace Farm.UI
 
         public void SetGold(int gold)
         {
-            goldText.text = $"G {gold:N0}";
+            goldText.text = gold.ToString("N0"); // 코인 그림이 옆에 있어서 "G"는 붙이지 않는다
         }
     }
 }
