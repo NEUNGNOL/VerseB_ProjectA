@@ -114,6 +114,9 @@ namespace Farm.UI
         public void SetBadgeArt(Sprite human, Sprite pet)
         {
             if (human == null && pet == null) return;
+            // 팀 디자인(Skin)이 씌워진 배지는 그대로 둔다: 배지엔 종족만, 이름은 이름표(NameTag)에 나온다.
+            // (예전엔 배지를 키워 그림을 하나 더 깔아서 팀 Skin 칸과 두 겹으로 겹쳐 보였다)
+            if (OrderScreenView.HasTeamSkin(speciesBadge.transform.parent)) return;
             badgeHumanArt = human != null ? human : pet;
             badgePetArt = pet != null ? pet : human;
 
