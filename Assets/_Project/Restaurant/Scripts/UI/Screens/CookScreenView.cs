@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Farm.Data;
@@ -133,6 +133,7 @@ namespace Farm.UI
 
         /// <summary>[손질하기]를 눌러 재료가 정해졌을 때.</summary>
         public event Action<List<IngredientAmount>> IngredientsConfirmed;
+        public event Action BoardTapped;
         public event Action PrepFinished;
         public event Action FireFinished;
         public event Action RetryPressed;
@@ -140,6 +141,11 @@ namespace Farm.UI
         public event Action ServePressed;
 
         public CookStep Step { get; private set; }
+
+        public bool IsStirring =>
+            isActiveAndEnabled &&
+            Step == CookStep.Fire &&
+            fireRunning;
 
         /// <summary>마지막 굽기의 완성도(0~100%). [꺼내기]를 누를 때 정해진다.</summary>
         public int LastQuality { get; private set; } = CookingJudge.FullQuality;
@@ -379,7 +385,7 @@ namespace Farm.UI
         }
 
         /// <summary>조리 화면 진입. 재료는 주방 트레이에서 꺼낸다.</summary>
-        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName)
+        public void Open(Order order, KitchenTrays kitchenTrays, string panPetName, bool isFirePet, int cookingAccuracy, int cookingSpeedPercent)
         {
             gameObject.SetActive(true);
             if (trays != null) trays.Changed -= RefreshIngredients;
@@ -691,7 +697,11 @@ namespace Farm.UI
         private void TapBoard()
         {
             if (Step != CookStep.Prep || prepCount >= prepTaps) return;
+
             prepCount++;
+            
+            BoardTapped?.Invoke();
+
             foreach (var f in boardFood) if (f.gameObject.activeSelf) f.transform.localScale = new Vector3(1.08f, 0.94f, 1f);
             StartCoroutine(Settle(boardFood));
             RefreshPrep();

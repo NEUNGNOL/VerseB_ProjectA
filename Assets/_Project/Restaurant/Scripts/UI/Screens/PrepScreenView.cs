@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Farm.Data;
 using Farm.Restaurant;
@@ -39,6 +39,10 @@ namespace Farm.UI
             public Sprite icon;       // 펫 그림 (없으면 속성 그림)
             public bool atFarm; // 농장 배치 중 = 흐리게, 선택 불가
             public bool locked; // 아직 없는 펫 = 잠김
+
+            public int cookingAccuracy;
+            public int refillAccuracy;
+            public int cookingSpeedPercent;
         }
 
         [Serializable]
