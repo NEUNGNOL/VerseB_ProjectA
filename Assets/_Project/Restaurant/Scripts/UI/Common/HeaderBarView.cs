@@ -98,6 +98,14 @@ namespace Farm.UI
             statusText.gameObject.SetActive(false);
             goldText.gameObject.SetActive(false);
 
+            // 씬에 저장된 다른 디자인 장식(StatusGroup·SunIcon·GoldPlate·GoldIcon 등)도 숨긴다.
+            // 남겨 두면 아래 그림 칸과 겹쳐 코인 바·해 아이콘이 두 겹으로 보인다. 메뉴 버튼만 남긴다.
+            foreach (Transform child in transform)
+            {
+                if (pauseButton != null && child == pauseButton.transform) continue;
+                child.gameObject.SetActive(false);
+            }
+
             var root = new GameObject("HudArt", typeof(RectTransform)).GetComponent<RectTransform>();
             root.SetParent(transform, false);
             root.anchorMin = Vector2.zero;
@@ -149,6 +157,7 @@ namespace Farm.UI
         {
             Place(button, 1442, 28, 60, 60, true);
             foreach (var t in button.GetComponentsInChildren<TMP_Text>(true)) t.gameObject.SetActive(false); // "II"
+            foreach (Transform child in button) child.gameObject.SetActive(false); // 씬에 깔린 Skin 그림 등
 
             var hit = button.GetComponent<Image>();
             if (hit != null) { hit.sprite = null; hit.color = Color.clear; } // 누르는 영역만

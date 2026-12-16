@@ -121,6 +121,7 @@ namespace Farm.UI
             var img = badge.GetComponent<Image>();
             var outline = badge.GetComponent<Outline>();
             if (outline != null) outline.enabled = false;
+            OrderScreenView.HideSceneSkin(badge);
             img.type = Image.Type.Simple;
             img.color = Color.white;
             img.sprite = badgeHumanArt;
@@ -133,6 +134,18 @@ namespace Farm.UI
             speciesBadge.fontStyle = FontStyles.Bold;
             speciesBadge.color = new Color32(0x37, 0x46, 0x58, 0xFF);
             speciesBadge.enableWordWrapping = false;
+        }
+
+        private const float BadgeY = 740f;
+        private const float HumanArtHeight = 760f;
+        private const float HumanBadgeGap = 45f;
+
+        /// <summary>사람 전신 그림: 높이 760 고정, 폭은 그림 비율대로 (늘어나 보이지 않게).</summary>
+        private static Vector2 HumanArtSize(Sprite sprite)
+        {
+            var r = sprite.rect;
+            float w = r.height > 0f ? HumanArtHeight * r.width / r.height : 360f;
+            return new Vector2(w, HumanArtHeight);
         }
 
         private void Awake() => AnchorToFeet();
@@ -150,9 +163,13 @@ namespace Farm.UI
             {
                 portrait.sprite = customer.Portrait;
                 // 펫 그림은 정사각형이라 카운터 위로 머리가 보이도록 올린다. 사람 그림은 발밑 기준 전신.
-                portrait.rectTransform.anchoredPosition = pet ? petArtCenter : new Vector2(0, 380);
-                portrait.rectTransform.sizeDelta = pet ? new Vector2(petArtSize, petArtSize) : new Vector2(360, 760);
+                portrait.rectTransform.anchoredPosition = pet ? petArtCenter : new Vector2(0, HumanArtHeight / 2f);
+                portrait.rectTransform.sizeDelta = pet ? new Vector2(petArtSize, petArtSize) : HumanArtSize(customer.Portrait);
             }
+
+            // 이름표: 사람 전신 그림은 머리끝이 그림 맨 위까지 닿으므로 머리 위로 올린다 (도형·펫은 예전 자리)
+            var badgeRt = (RectTransform)speciesBadge.transform.parent;
+            badgeRt.anchoredPosition = new Vector2(0, hasArt && !pet ? HumanArtHeight + HumanBadgeGap : BadgeY);
 
             var fur = PetFurs[hash % PetFurs.Length];
             body.color = pet ? fur : Shirts[hash % Shirts.Length];

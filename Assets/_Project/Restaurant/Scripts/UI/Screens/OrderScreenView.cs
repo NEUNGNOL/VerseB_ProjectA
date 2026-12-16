@@ -373,6 +373,7 @@ namespace Farm.UI
             var img = box.GetComponent<Image>();
             var outline = box.GetComponent<Outline>();
             if (outline != null) outline.enabled = false;
+            HideSceneSkin(box);
             img.sprite = art.bubble;
             img.type = Image.Type.Simple;
             img.color = Color.white;
@@ -423,6 +424,7 @@ namespace Farm.UI
         private void StyleAnswerButton(Button button, Sprite sprite, string label, Vector2 pos, Color textColor, bool gold)
         {
             var img = (Image)button.targetGraphic;
+            HideSceneSkin(img.transform);
             var outline = img.GetComponent<Outline>();
             if (outline != null) outline.enabled = false;
             img.sprite = sprite;
@@ -447,6 +449,19 @@ namespace Farm.UI
                 // 금색 버튼 글자: 흰색 + 갈색(#805018) 외곽선
                 text.outlineColor = new Color32(0x80, 0x50, 0x18, 0xFF);
                 text.outlineWidth = 0.18f;
+            }
+        }
+
+        /// <summary>
+        /// 씬에 디자인용으로 깔아 둔 "Skin" 그림(자식)을 숨긴다. 이 화면은 실행 때 팀 UI 아트로 다시 꾸미므로,
+        /// 남겨 두면 그림이 두 겹으로 겹치고 글자가 그림 밖으로 밀려 보인다.
+        /// </summary>
+        public static void HideSceneSkin(Transform target)
+        {
+            if (target == null) return;
+            foreach (Transform child in target)
+            {
+                if (child.name == "Skin") child.gameObject.SetActive(false);
             }
         }
 
