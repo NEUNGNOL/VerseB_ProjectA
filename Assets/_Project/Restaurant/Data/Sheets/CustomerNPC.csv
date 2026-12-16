@@ -5,3 +5,7 @@ roy,로이,Human,Rumor,tomato;potato,,,,{customer} 님이 먹었다는 그 {ingr
 magda,마그다,Human,Feeling,tomato;potato,,,Warm;Red,"속이 뜨끈해지는 빨간 거, 그런 것도 되나?",
 mungchi,뭉치,Pet,Picture,potato,tomato,potato,,,
 toto,토토,Pet,Picture,tomato,,tomato,Warm,,baked_potato;hash_brown
+rine,리네,Human,Ingredient,potato;tomato,,,,{ingredient} 들어간 걸로 든든하게 부탁해요!,
+sera,세라,Human,Feeling,tomato,,,Warm;Soup,"저… 따뜻한 국물 요리, 있을까요?",
+tio,티오,Human,Name,tomato;potato,,,,,baked_potato;hash_brown
+bram,브람,Human,Ingredient,potato,,potato,,{ingredient} 듬뿍 넣어 주시오.,

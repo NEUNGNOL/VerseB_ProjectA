@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf14298cc5ef4fbd84fc5991a49c6144, type: 3}
+  m_Name: Customer_Sera
+  m_EditorClassIdentifier: 
+  id: sera
+  displayName: "\uc138\ub77c"
+  species: 0
+  portrait: {fileID: 0}
+  orderType: 2
+  wantedIngredient: {fileID: 0}
+  wantedTags: 10
+  orderLine: "\uc800\u2026 \ub530\ub73b\ud55c \uad6d\ubb3c \uc694\ub9ac, \uc788\uc744\uae4c\uc694?"
+  likedIngredients:
+  - {fileID: 11400000, guid: a9828c67043197d458c0b0d17d613d97, type: 2}
+  dislikedIngredients: []
+  dislikedRecipes: []
