@@ -28,9 +28,10 @@ MonoBehaviour:
   tutorialPetId: pet_mochi
   tutorialFieldId: 
   balance:
-    elementMatchTimeMultiplier: 0.8
-    timeReductionPerSkill: 0.02
-    specialtyBonusYield: 1
-    dislikedWorkTimeMultiplier: 1.2
-    preferredWorkTimeMultiplier: 0.9
-    minTimeRatio: 0.3
+    specialtyBasePercent: 15
+    specialtyPercentPerTier: 5
+    elementMatchPercent: 10
+    likedWorkPercent: 10
+    dislikedWorkPercent: 20
+    minTimeMultiplier: 0.5
+    maxTimeMultiplier: 1.2

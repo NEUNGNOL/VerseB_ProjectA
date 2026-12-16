@@ -237,6 +237,13 @@ namespace ProjectA.Farm
                 var icon = seed != null ? (seed.CropIcon != null ? seed.CropIcon : seed.Icon) : null;
                 return new AcquisitionPopup.Entry(g.cropId, name, icon, g.amount);
             }).ToList();
+            // 수확 경험치 (노션 3-5): 펫 그림 카드에 "쑤 경험치 ×30"처럼 함께 보여 준다.
+            foreach (var g in r.petExp)
+            {
+                var pet = Context.GetPet(g.petInstanceId);
+                var info = Context.PetInfo(pet);
+                entries.Add(new AcquisitionPopup.Entry("exp_" + g.petInstanceId, $"{Context.PetName(pet)} 경험치", info?.Portrait, g.amount));
+            }
             if (entries.Count > 0 && acquisitionPopup != null) acquisitionPopup.Show(entries);
             if (r.autoStoppedFieldIds.Count > 0)
             {
