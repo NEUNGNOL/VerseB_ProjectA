@@ -123,6 +123,7 @@ namespace Farm.UI
             cookScreen.RetryPressed += OnRetry;
             settlementScreen.NextDayPressed += OnNextDay;
             settlementScreen.LobbyPressed += OnLobby;
+            settlementScreen.SeedShopPressed += OnSeedShop;
             SetupPauseMenu();
             SetupAudio();
             OpenPetRoster();
@@ -168,6 +169,17 @@ namespace Farm.UI
             day++;
             if (saveSystem != null) saveSystem.Save(CaptureSave());
             ShowPrep();
+        }
+
+        /// <summary>하루 정산 후 [씨앗 상점]: [로비로]처럼 하루를 끝내고 저장한 뒤 로비의 씨앗 상점을 연다.</summary>
+        private void OnSeedShop()
+        {
+            if (leaving) return;
+            leaving = true;
+            CommitDay();
+            day++;
+            if (saveSystem == null) { settlementScreen.GoToSeedShop(); return; }
+            saveSystem.Save(CaptureSave(), _ => settlementScreen.GoToSeedShop());
         }
 
         /// <summary>하루 정산 후 [로비로]: [다음 날]처럼 하루를 끝내고 저장한 뒤 로비로 간다.</summary>
