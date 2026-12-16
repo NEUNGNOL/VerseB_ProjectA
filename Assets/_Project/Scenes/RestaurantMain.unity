@@ -13141,9 +13141,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 41a105916175d3c4983918f104b0c140, type: 2}
   daySchedule: {fileID: 0}
   customers:
-  - {fileID: 11400000, guid: 04ba503ad65223c40a805831ac8dcdd1, type: 2}
   - {fileID: 11400000, guid: 05b621b20d00fd84e865d27bf93753cc, type: 2}
-  - {fileID: 11400000, guid: ab4fc12d5e80e7d4daef62e857984ca3, type: 2}
   - {fileID: 11400000, guid: 20d873937e1d14f46b163698002a2365, type: 2}
   - {fileID: 11400000, guid: c69c4eb4953f8d24baa97ed5149134fc, type: 2}
   - {fileID: 11400000, guid: 9e5dc386cd3341889b460431c018ccee, type: 2}
