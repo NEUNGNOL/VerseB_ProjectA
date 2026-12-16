@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_potato
   harvestAmount: 3
   cropElement: 3
+  farmWork: 1
   icon: {fileID: 21300000, guid: b7c8427813938fc40a2ceec61c89b95b, type: 3}
   cropIcon: {fileID: 0}
   growthStageSprites: []

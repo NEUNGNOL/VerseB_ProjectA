@@ -36,6 +36,7 @@ namespace PetManage
         [SerializeField] private RectTransform expFill;
         [SerializeField] private Button levelUpButton;
         [SerializeField] private Button releaseButton;
+        private TMP_Text milestones;
 
         /// <summary>에디터 씬 빌더에서만 부른다. parent 가운데에 패널을 만든다.</summary>
         public static PetDetailPanel Build(Transform parent, Vector2 position)
@@ -108,7 +109,7 @@ namespace PetManage
             emptyText.gameObject.SetActive(true);
         }
 
-        public void Bind(OwnedPet pet, GachaPetData data, Action onLevelUp, Action onRelease)
+        public void Bind(OwnedPet pet, GachaPetData data, Action onLevelUp, Action onRelease, bool catalog = false)
         {
             content.SetActive(true);
             emptyText.gameObject.SetActive(false);
@@ -130,7 +131,7 @@ namespace PetManage
             initialText.text = string.IsNullOrEmpty(displayName) ? "?" : displayName.Substring(0, 1);
 
             string elements = data != null ? ElementLine(data.Elements) : "-";
-            elementText.text = pet.IsWorking ? $"{elements} · {WorkPlace(pet.Assignment)}에서 일하는 중" : elements;
+            elementText.text = !catalog && pet.IsWorking ? $"{elements} · {WorkPlace(pet.Assignment)}에서 일하는 중" : elements;
             goodAtText.text = "잘하는 일    " + (data != null ? WorkLine(data.GoodAt) : "-");
             likesText.text = "좋아하는 일  " + (data != null ? PetText.Work(data.Likes) : "-");
             dislikesText.text = "싫어하는 일  " + (data != null ? PetText.Work(data.Dislikes) : "-");
@@ -142,6 +143,37 @@ namespace PetManage
             float ratio = max ? 1f : need > 0 ? Mathf.Clamp01((float)pet.Exp / need) : 0f;
             expFill.sizeDelta = new Vector2(ExpBarWidth * ratio, expFill.sizeDelta.y);
             expFill.gameObject.SetActive(ratio > 0f);
+
+            levelUpButton.gameObject.SetActive(!catalog);
+            releaseButton.gameObject.SetActive(!catalog);
+            if (milestones != null) milestones.gameObject.SetActive(catalog);
+            if (catalog)
+            {
+                bool owned = !string.IsNullOrEmpty(pet.InstanceId);
+                levelText.text = owned ? $"보유 최고 Lv.{pet.Level}" : "미보유";
+                if (!owned) expText.text = "";
+                if (milestones == null)
+                {
+                    milestones = GachaUi.Label(content.transform, "Milestones", "", 27,
+                        new Vector2(0, -338), new Vector2(680, 150), GachaUi.Ink);
+                    milestones.font = levelText.font;
+                }
+                int tier = PetWorkProgress.Tier(pet.Level);
+                var steps = new List<string>();
+                for (int lv = PetWorkProgress.Step; lv <= PetLevelTable.MaxLevel; lv += PetWorkProgress.Step)
+                    steps.Add($"Lv.{lv} {(owned && lv <= pet.Level ? "달성" : "목표")}");
+                string progress = owned ? $"현재 {tier}단계" : "획득 후 성장 가능";
+                milestones.text = $"특기 작업 보너스 · {progress}\n" + string.Join("    ", steps);
+                int next = (tier + 1) * PetWorkProgress.Step;
+                if (owned && next <= PetLevelTable.MaxLevel)
+                {
+                    int remaining = PetLevelTable.TotalExpTo(next) - PetLevelTable.TotalExpTo(pet.Level) - pet.Exp;
+                    milestones.text += remaining > 0
+                        ? $"\n다음 단계까지 경험치 {remaining:N0} 필요"
+                        : "\n내 펫에서 레벨업하면 다음 단계 달성";
+                }
+                return;
+            }
 
             // 노션: 경험치가 다 찼을 때만 누를 수 있다
             levelUpButton.interactable = PetGrowthService.CanLevelUp(pet);

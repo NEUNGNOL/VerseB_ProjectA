@@ -15,18 +15,23 @@ MonoBehaviour:
   pages:
   - {fileID: 11400000, guid: 3e90e393df4b2654fa2a0ffee87abe32, type: 2}
   - {fileID: 11400000, guid: 1a6ea886b3fd7d14db5272e2adf680d2, type: 2}
+  gachaPets: {fileID: 11400000, guid: 9029772e692cbd3459e22a0f35ca3baf, type: 2}
   pets:
   - {fileID: 11400000, guid: c6c1b5ce182e6dd44aae67e9cf1307cc, type: 2}
   - {fileID: 11400000, guid: 3ee05d6dc5a320b44acc7a25760c94c7, type: 2}
   - {fileID: 11400000, guid: e74d5a64996a27348878d079ad314d9e, type: 2}
   - {fileID: 11400000, guid: c393322401a948a42ab6a0ce884b1295, type: 2}
   - {fileID: 11400000, guid: e878a8fdaee4d9c4185d609976f4c6e6, type: 2}
+  - {fileID: 11400000, guid: 66d856484bc24ff988e19eb6fd306d18, type: 2}
+  - {fileID: 11400000, guid: f37a710720564f018f570eab1318cbc0, type: 2}
+  - {fileID: 11400000, guid: b760ea0e203248cca9d2fd6707ad07a7, type: 2}
   tutorialPetId: pet_mochi
   tutorialFieldId: 
   balance:
-    elementMatchTimeMultiplier: 0.8
-    timeReductionPerSkill: 0.02
-    specialtyBonusYield: 1
-    dislikedWorkTimeMultiplier: 1.2
-    preferredWorkTimeMultiplier: 0.9
-    minTimeRatio: 0.3
+    specialtyBasePercent: 15
+    specialtyPercentPerTier: 5
+    elementMatchPercent: 10
+    likedWorkPercent: 10
+    dislikedWorkPercent: 20
+    minTimeMultiplier: 0.5
+    maxTimeMultiplier: 1.2

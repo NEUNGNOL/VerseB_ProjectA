@@ -77,12 +77,12 @@ namespace ProjectA.Farm
             var state = FarmProductionService.EffectiveState(ctx, f);
             if (titleText != null) titleText.text = $"{page?.DisplayName} · {def?.displayName}";
             var pet = ctx.GetPet(f?.petInstanceId);
-            var profile = ctx.Profile(pet);
-            if (petText != null) petText.text = pet == null ? "배치된 펫 없음" : $"{profile?.DisplayName ?? pet.petId}  Lv.{pet.level}";
+            var info = ctx.PetInfo(pet);
+            if (petText != null) petText.text = pet == null ? "배치된 펫 없음" : $"{info?.DisplayName ?? pet.petId}  Lv.{pet.level}";
             if (petPortrait != null)
             {
                 petPortrait.gameObject.SetActive(pet != null);
-                if (profile != null && profile.Portrait != null) petPortrait.sprite = profile.Portrait;
+                if (info != null && info.Portrait != null) petPortrait.sprite = info.Portrait;
             }
             var seed = ctx.Seeds?.Find(f?.seedId);
             string seedName = seed != null ? seed.DisplayName : f?.seedId;
@@ -99,10 +99,15 @@ namespace ProjectA.Farm
             if (efficiencyText != null)
             {
                 string eff = "";
-                if (state == FieldState.Growing || state == FieldState.Ready)
+                if ((state == FieldState.Growing || state == FieldState.Ready) && seed != null)
                 {
-                    var e = FarmEfficiency.Compute(ctx.Db.Balance, profile, seed);
-                    eff = $"재배 효율: 시간 x{e.timeMultiplier:0.00}" + (e.notes.Count > 0 ? " (" + string.Join(", ", e.notes) + ")" : "");
+                    // 재배를 시작할 때 확정한 배율로 보여 준다 (재배 중 레벨이 올라도 이번 재배 시간은 그대로).
+                    float saved = FarmEfficiency.SavedMultiplier(f, seed);
+                    eff = FarmEfficiencyText.Describe(seed.GrowthMinutes * 60L, saved);
+                    // 내역은 지금 펫으로 다시 계산해서, 저장된 배율과 같을 때만 붙인다.
+                    var current = FarmProductionService.ComputeFor(ctx, f.petInstanceId, seed);
+                    string detail = Mathf.Abs(current.timeMultiplier - saved) < 0.001f ? FarmEfficiencyText.Breakdown(current.parts) : "";
+                    if (!string.IsNullOrEmpty(detail)) eff += "\n" + detail;
                 }
                 efficiencyText.text = eff;
             }

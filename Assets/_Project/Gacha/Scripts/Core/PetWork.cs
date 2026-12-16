@@ -3,6 +3,12 @@ using System.Collections.Generic;
 
 namespace Gacha.Core
 {
+    public static class PetWorkProgress
+    {
+        public const int Step = 10;
+        public static int Tier(int level) => Math.Max(0, Math.Min(level, PetLevelTable.MaxLevel)) / Step;
+    }
+
     /// <summary>펫 배치 위치 (세이브 PetState.assignment 값). 비어 있으면 대기 중.</summary>
     public static class PetPlaces
     {

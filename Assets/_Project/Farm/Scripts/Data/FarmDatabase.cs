@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Gacha.Core;
 using UnityEngine;
 
 namespace ProjectA.Farm
@@ -13,7 +14,9 @@ namespace ProjectA.Farm
     {
         [Tooltip("농장 페이지 (Display Order 순으로 왼쪽부터 배치)")]
         [SerializeField] private List<FarmPageData> pages = new List<FarmPageData>();
-        [Tooltip("농장에서 쓰는 펫 정보")]
+        [Tooltip("펫 기준 정보 (가챠·펫 관리와 같은 데이터). 이름·등급·속성·잘하는 일·좋아하는 일·싫어하는 일·대표 그림을 여기서 읽는다")]
+        [SerializeField] private GachaDatabase gachaPets;
+        [Tooltip("농장 전용 값 (밭 위에 서는 그림 등). 가챠 데이터에 없는 예전 테스트 펫도 여기 값으로 보인다")]
         [SerializeField] private List<FarmPetProfile> pets = new List<FarmPetProfile>();
         [Tooltip("첫 농장 방문 때 기본 배치되는 튜토리얼 펫 (Pet Id)")]
         [SerializeField] private string tutorialPetId = "pet_mochi";
@@ -47,6 +50,23 @@ namespace ProjectA.Farm
         public int GetPageIndex(string pageId) => GetPagesSorted().FindIndex(p => p.PageId == pageId);
 
         public FarmPetProfile GetPet(string petId) => pets.FirstOrDefault(p => p != null && p.PetId == petId);
+
+        public GachaDatabase GachaPets => gachaPets;
+
+        private Dictionary<string, FarmPetInfo> infoCache;
+
+        /// <summary>펫 종류의 농장용 정보 (가챠 데이터 + 농장 프로필). 둘 다 없으면 null.</summary>
+        public FarmPetInfo GetPetInfo(string petId)
+        {
+            if (string.IsNullOrEmpty(petId)) return null;
+            infoCache ??= new Dictionary<string, FarmPetInfo>();
+            if (infoCache.TryGetValue(petId, out var cached)) return cached;
+            var info = FarmPetInfo.Create(petId, gachaPets != null ? gachaPets.Get(petId) : null, GetPet(petId));
+            infoCache[petId] = info;
+            return info;
+        }
+
+        private void OnValidate() => infoCache = null;
 
         public string TutorialFieldId
         {
@@ -83,16 +103,18 @@ namespace ProjectA.Farm
                 if (string.IsNullOrWhiteSpace(pet.PetId)) errors.Add($"{pet.name}: Pet Id가 비어 있어요.");
                 else if (!petIds.Add(pet.PetId)) errors.Add($"Pet Id가 겹쳐요: {pet.PetId}");
             }
-            if (!string.IsNullOrEmpty(tutorialPetId) && GetPet(tutorialPetId) == null)
-                errors.Add($"튜토리얼 펫 '{tutorialPetId}' 정보가 펫 목록에 없어요.");
+            if (!string.IsNullOrEmpty(tutorialPetId) && GetPetInfo(tutorialPetId) == null)
+                errors.Add($"튜토리얼 펫 '{tutorialPetId}' 정보가 가챠 펫 목록과 농장 펫 목록 어디에도 없어요.");
             return errors;
         }
 
 #if UNITY_EDITOR
         public void EditorSetup(List<FarmPageData> newPages, List<FarmPetProfile> newPets, string tutorialPet)
         {
-            pages = newPages; pets = newPets; tutorialPetId = tutorialPet;
+            pages = newPages; pets = newPets; tutorialPetId = tutorialPet; infoCache = null;
         }
+
+        public void EditorSetGachaPets(GachaDatabase db) { gachaPets = db; infoCache = null; }
 #endif
     }
 }

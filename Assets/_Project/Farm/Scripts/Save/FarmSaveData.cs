@@ -33,6 +33,8 @@ namespace ProjectA.Farm
         public long startUnix;
         /// <summary>재배에 걸리는 시간 (초, 시작할 때 효율 반영해 확정)</summary>
         public long durationSeconds;
+        /// <summary>재배 시간 배율 (시작할 때 확정, 노션 5-5). 0이면 예전 세이브: 저장된 시간 ÷ 기본 시간으로 구한다</summary>
+        public float timeMultiplier;
         /// <summary>완료 시 받을 작물 ID·개수 (시작할 때 확정)</summary>
         public string yieldCropId = "";
         public int yieldAmount;

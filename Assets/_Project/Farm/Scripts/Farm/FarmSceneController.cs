@@ -46,9 +46,7 @@ namespace ProjectA.Farm
         [Header("테스트 (에디터·개발 빌드에서만)")]
         [Tooltip("켜면 처음 들어올 때 테스트용 펫을 지급한다 (펫 획득 기능이 생기면 끄세요)")]
         [SerializeField] private bool grantTestPets = true;
-        [SerializeField] private List<string> testPetIds = new List<string> { "pet_pyro", "pet_drop", "pet_breeze", "pet_mole" };
-        [Tooltip("테스트 펫을 처음 지급할 때 함께 줄 코인 (밭 해금·씨앗 구매 테스트용, 0 = 안 줌)")]
-        [Min(0)] [SerializeField] private int testGold = 10000;
+        [SerializeField] private List<string> testPetIds = new List<string> { "pet_hwarong", "pet_mongsil", "pet_popo", "pet_mole" };
 
         [Header("Web")]
         [SerializeField] private int targetFrameRate = 60;
@@ -143,7 +141,6 @@ namespace ProjectA.Farm
             Context.Commit(() =>
             {
                 foreach (var id in missing) Context.GrantPet(id);
-                Context.Main.player.gold += testGold;
                 return true;
             });
         }
@@ -240,6 +237,13 @@ namespace ProjectA.Farm
                 var icon = seed != null ? (seed.CropIcon != null ? seed.CropIcon : seed.Icon) : null;
                 return new AcquisitionPopup.Entry(g.cropId, name, icon, g.amount);
             }).ToList();
+            // 수확 경험치 (노션 3-5): 펫 그림 카드에 "쑤 경험치 ×30"처럼 함께 보여 준다.
+            foreach (var g in r.petExp)
+            {
+                var pet = Context.GetPet(g.petInstanceId);
+                var info = Context.PetInfo(pet);
+                entries.Add(new AcquisitionPopup.Entry("exp_" + g.petInstanceId, $"{Context.PetName(pet)} 경험치", info?.Portrait, g.amount));
+            }
             if (entries.Count > 0 && acquisitionPopup != null) acquisitionPopup.Show(entries);
             if (r.autoStoppedFieldIds.Count > 0)
             {
@@ -271,7 +275,7 @@ namespace ProjectA.Farm
             if (FarmContext.IsAssignedElsewhere(pet)) { ShowMessage("배치할 수 없어요", Describe(PlacementResult.AssignedElsewhere)); return; }
             PlacingPetId = petInstanceId;
             petPanel.Close();
-            hud.SetPlacementMode(true, Context.Profile(pet)?.DisplayName ?? pet.petId);
+            hud.SetPlacementMode(true, Context.PetName(pet));
             UpdateHighlights();
         }
 
@@ -294,8 +298,8 @@ namespace ProjectA.Farm
                     break;
                 case PlacementResult.Occupied:
                     var other = Context.GetPet(occupied.petInstanceId);
-                    string otherName = Context.Profile(other)?.DisplayName ?? other?.petId;
-                    string newName = Context.Profile(Context.GetPet(petId))?.DisplayName ?? petId;
+                    string otherName = Context.PetName(other);
+                    string newName = Context.PetName(Context.GetPet(petId)) ?? petId;
                     bool growing = FarmProductionService.EffectiveState(Context, occupied) == FieldState.Growing;
                     string msg = $"{FieldLabel(fieldId)}에 있는 {otherName}을(를) {newName}(으)로 바꿀까요?\n{otherName}은(는) 대기 상태가 돼요."
                                  + (growing ? "\n재배 중인 작물은 취소되고 씨앗 1개를 돌려받아요." : "");
@@ -321,7 +325,7 @@ namespace ProjectA.Farm
             var f = Context.Farm.FindByPet(petInstanceId);
             if (f == null) return;
             bool growing = FarmProductionService.EffectiveState(Context, f) == FieldState.Growing;
-            string name = Context.Profile(Context.GetPet(petInstanceId))?.DisplayName ?? petInstanceId;
+            string name = Context.PetName(Context.GetPet(petInstanceId)) ?? petInstanceId;
             string msg = $"{name}을(를) {FieldLabel(f.fieldId)}에서 배치 해제할까요?" + (growing ? "\n재배 중인 작물은 취소되고 씨앗 1개를 돌려받아요." : "");
             replacementPopup.Show("배치 해제", msg, "해제", "취소", () =>
             {
