@@ -109,8 +109,6 @@ namespace Farm.UI
             }
             UiFactory.CreateButton(transform, "SortButton", "정렬: 궁합 좋은 순", new Vector2(-660, -150),
                 new Vector2(320, 60), UiTheme.Panel, UiTheme.Text, 22, false, true);
-            UiFactory.CreateButton(transform, "SortDirButton", "<>", new Vector2(-440, -150), new Vector2(60, 60),
-                UiTheme.Panel, UiTheme.Text, 26, true, true);
 
             // 구분선
             UiFactory.Box(transform, "Divider", new Vector2(-60, 60), new Vector2(3, 760), UiTheme.Grey, false);
