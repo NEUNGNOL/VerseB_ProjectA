@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 208cfe56628a4db69c167eab7e7255da, type: 3}
+  m_Name: Recipe_pickled_pepper
+  m_EditorClassIdentifier: 
+  id: pickled_pepper
+  displayName: 화염 고추 절임
+  icon: {fileID: 0}
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: f02080a817a248d5a9517e3f6c84f238, type: 2}
+    count: 1
+  tags: 4
+  price: 30

@@ -23,6 +23,20 @@ namespace Farm.Tests
         [TearDown] public void TearDown() => d.Dispose();
 
         [Test]
+        public void FailedRefill_LeavesStockForManualTap_AndAwardsNoWork()
+        {
+            trays.SetPet(0, true, 0);
+            int work = 0;
+            trays.PetRefilled += _ => work++;
+            Assert.IsTrue(trays.TryConsume(Pick(Amt(d.Potato, 5))));
+            trays.AutoRefill();
+            Assert.AreEqual(0, trays.GetCount(d.Potato));
+            Assert.AreEqual(2, warehouse.GetCount(d.Potato));
+            Assert.AreEqual(2, trays.Refill(0));
+            Assert.AreEqual(0, work);
+        }
+
+        [Test]
         public void 채우면_창고에서_용량만큼_옮긴다()
         {
             trays.RefillAll();

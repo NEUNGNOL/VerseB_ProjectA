@@ -16,7 +16,7 @@ namespace Farm.UI
     {
         public const string RootName = "Backdrop";
         private const string MenuName = "MenuBoard";
-        private const int MaxMenuRows = 5;
+        private const int MaxMenuRows = 6;
 
         private static readonly Color WoodDark  = FxArt.Hex(0x8E6844);
         private static readonly Color WoodMid   = FxArt.Hex(0xC79E72);
@@ -60,7 +60,7 @@ namespace Farm.UI
             return root;
         }
 
-        /// <summary>메뉴판 줄 채우기: 요리 그림 + 이름 + 가격. 레시피가 5개를 넘으면 앞의 5개만.</summary>
+        /// <summary>기본 요리 5종과 재고가 있는 제철 요리 1종을 표시한다.</summary>
         public static void SetMenu(Transform screen, IReadOnlyList<RecipeData> recipes)
         {
             var root = Ensure(screen);
@@ -81,10 +81,10 @@ namespace Farm.UI
             {
                 var r = recipes[i];
                 if (r == null) continue;
-                float y = 92f - count * 58f;
+                float y = recipes.Count >= 6 ? 106f - count * 46f : 92f - count * 58f;
                 if (r.Icon != null)
                 {
-                    var icon = FxArt.Img(rows, $"Icon{count}", new Vector2(-104, y), new Vector2(48, 48), Color.white, r.Icon);
+                    var icon = FxArt.Img(rows, $"Icon{count}", new Vector2(-104, y), new Vector2(42, 42), Color.white, r.Icon);
                     icon.preserveAspect = true;
                 }
                 var name = Label(rows, $"Name{count}", r.DisplayName, 22, new Vector2(-8, y),
@@ -94,7 +94,7 @@ namespace Farm.UI
                     new Vector2(64, 44), UiTheme.Header, TextAlignmentOptions.Right);
                 Fit(price, 14, 22);
                 // 줄 사이 점선 느낌의 얇은 선
-                FxArt.Img(rows, $"Rule{count}", new Vector2(0, y - 29), new Vector2(250, 2), FxArt.Hex(0x3E3229, 0.12f));
+                FxArt.Img(rows, $"Rule{count}", new Vector2(0, y - (recipes.Count >= 6 ? 23 : 29)), new Vector2(250, 2), FxArt.Hex(0x3E3229, 0.12f));
                 count++;
             }
         }
