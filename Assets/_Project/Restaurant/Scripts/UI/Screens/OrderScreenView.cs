@@ -332,7 +332,10 @@ namespace Farm.UI
             bg.preserveAspect = false;
             bg.transform.SetAsFirstSibling();
 
-            UiFactory.HideByName(transform, "Wall", "Counter", "CounterTop", "NameTag");
+            UiFactory.HideByName(transform, "Wall", "Counter", "CounterTop");
+            // 이름표: 팀 디자인(Skin)이 씌워져 있으면 그대로 쓴다 (이름은 이름표, 종족은 머리 위 배지).
+            // 팀 디자인이 없을 때만 예전처럼 숨기고 배지에 "종족 · 이름"을 함께 적는다.
+            if (!HasTeamSkin(nameText.transform.parent)) UiFactory.HideByName(transform, "NameTag");
 
             // 카운터 앞면: 배경 그림의 counterTopY 아래만 잘라 손님 바로 위에 그린다
             float top = Mathf.Clamp(art.counterTopY, 0f, 863f);
@@ -403,7 +406,9 @@ namespace Farm.UI
         {
             bool ask = art.showAskButton && art.askButton != null;
 
-            if (art.acceptButton != null)
+            // 팀 디자인(Skin)이 씌워진 버튼은 팀 모양·위치를 그대로 쓴다.
+            // (예전 코드가 Skin을 옮기고 키워서 금색 판과 "알겠어요!" 글자가 따로 놀았다)
+            if (art.acceptButton != null && !HasTeamSkin(okButton.transform))
             {
                 var pos = ask ? D(806f, 354f) : new Vector2(D(940f, 0f).x, D(0f, 354f).y);
                 StyleAnswerButton(okButton, art.acceptButton, "알겠어요!", pos, Color.white, true);
@@ -449,6 +454,9 @@ namespace Farm.UI
                 text.outlineWidth = 0.18f;
             }
         }
+
+        /// <summary>팀 디자인은 칸마다 "Skin" 자식 그림을 씌워 둔다. 있으면 그 칸은 코드로 다시 꾸미지 않는다.</summary>
+        internal static bool HasTeamSkin(Transform t) => t != null && t.Find("Skin") != null;
 
         private void SetBubbleVisible(bool visible)
         {
