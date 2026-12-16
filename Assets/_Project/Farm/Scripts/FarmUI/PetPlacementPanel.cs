@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Gacha.Core;
 using ProjectA.Data.Master;
 using ProjectA.Data.Save;
 using TMPro;
@@ -11,8 +12,9 @@ namespace ProjectA.Farm
 {
     /// <summary>
     /// 펫 배치창.
-    /// - 왼쪽: 보유 펫 카드 격자 (페이지 단위, 속성·희귀도 필터, 배치 가능만 보기)
-    /// - 오른쪽: 선택한 펫 상세 (속성·종족·희귀도·농사 기술도, 특기 작물·선호/비선호 작업, 현재 배치 정보) + 배치할 밭 선택 / 배치 해제
+    /// - 왼쪽: 보유 펫 카드 격자 (페이지 단위, 속성·등급 필터, 배치 가능만 보기)
+    /// - 오른쪽: 선택한 펫 상세 (속성·등급·레벨·경험치, 잘하는 일·특기 작물·좋아하는 일·싫어하는 일, 현재 배치 정보) + 배치할 밭 선택 / 배치 해제
+    /// 펫 정보는 펫 관리와 같은 가챠 펫 데이터(FarmPetInfo)를 읽는다.
     /// - 펫 관리 버튼은 창 틀 바깥 왼쪽 아래.
     /// '배치할 밭 선택'을 누르면 창을 닫고 농장에서 밭을 고르는 배치 모드가 된다.
     /// </summary>
@@ -34,7 +36,7 @@ namespace ProjectA.Farm
         [SerializeField] private TMP_Dropdown rarityFilter;
         [SerializeField] private Toggle placeableOnlyToggle;
         [SerializeField] private string allElementsLabel = "전체 속성";
-        [SerializeField] private string allRaritiesLabel = "전체 희귀도";
+        [SerializeField] private string allRaritiesLabel = "전체 등급";
 
         [Header("상세 정보")]
         [SerializeField] private GameObject detailGroup;
@@ -50,8 +52,11 @@ namespace ProjectA.Farm
         [SerializeField] private TMP_Text expText;
         [SerializeField] private Image expFill;
         [SerializeField] private TMP_Text elementValue;
+        [Tooltip("종족 (농장 프로필에 있을 때만, 없으면 -)")]
         [SerializeField] private TMP_Text speciesValue;
+        [Tooltip("등급 (노멀·희귀·신화)")]
         [SerializeField] private TMP_Text rarityValue;
+        [Tooltip("잘하는 일 (예: 조리, 토마토 농사)")]
         [SerializeField] private TMP_Text skillValue;
         [SerializeField] private TMP_Text specialtyValue;
         [SerializeField] private TMP_Text preferredValue;
@@ -71,8 +76,8 @@ namespace ProjectA.Farm
         [SerializeField] private ElementIconSet elementNames;
         [SerializeField] private Sprite fallbackPortrait;
 
-        private static readonly CropElement[] FilterElements = { CropElement.Fire, CropElement.Water, CropElement.Earth, CropElement.Wind };
-        private static readonly Rarity[] FilterRarities = { Rarity.Common, Rarity.Uncommon, Rarity.Rare, Rarity.Epic, Rarity.Legendary };
+        private static readonly PetElement[] FilterElements = { PetElement.Fire, PetElement.Water, PetElement.Earth, PetElement.Wind, PetElement.Light };
+        private static readonly PetGrade[] FilterGrades = { PetGrade.Normal, PetGrade.Rare, PetGrade.Mythic };
 
         private readonly List<PetSlotItem> slots = new List<PetSlotItem>();
         private List<PetState> filtered = new List<PetState>();
@@ -118,7 +123,7 @@ namespace ProjectA.Farm
             if (rarityFilter != null)
             {
                 rarityFilter.ClearOptions();
-                rarityFilter.AddOptions(new List<string> { allRaritiesLabel }.Concat(FilterRarities.Select(RarityName)).ToList());
+                rarityFilter.AddOptions(new List<string> { allRaritiesLabel }.Concat(FilterGrades.Select(PetText.Grade)).ToList());
                 rarityFilter.onValueChanged.AddListener(_ => { listPage = 0; Refresh(SelectedPetId); });
             }
             if (placeableOnlyToggle != null) placeableOnlyToggle.onValueChanged.AddListener(_ => { listPage = 0; Refresh(SelectedPetId); });
@@ -180,9 +185,9 @@ namespace ProjectA.Farm
 
         private bool Passes(PetState pet)
         {
-            var p = ctx.Profile(pet);
-            if (elementFilter != null && elementFilter.value > 0 && (p == null || p.Element != FilterElements[elementFilter.value - 1])) return false;
-            if (rarityFilter != null && rarityFilter.value > 0 && (p == null || p.Rarity != FilterRarities[rarityFilter.value - 1])) return false;
+            var p = ctx.PetInfo(pet);
+            if (elementFilter != null && elementFilter.value > 0 && (p == null || !p.HasElement(FilterElements[elementFilter.value - 1]))) return false;
+            if (rarityFilter != null && rarityFilter.value > 0 && (p == null || p.Grade != FilterGrades[rarityFilter.value - 1])) return false;
             if (placeableOnlyToggle != null && placeableOnlyToggle.isOn && FarmContext.IsAssignedElsewhere(pet)) return false;
             return true;
         }
@@ -194,35 +199,35 @@ namespace ProjectA.Farm
             var pet = ctx?.GetPet(petInstanceId);
             if (detailGroup != null) detailGroup.SetActive(pet != null);
             if (pet == null) return;
-            var p = ctx.Profile(pet);
+            var p = ctx.PetInfo(pet);
             if (detailPortrait != null) detailPortrait.sprite = p != null && p.Portrait != null ? p.Portrait : fallbackPortrait;
             if (detailName != null) detailName.text = p != null ? p.DisplayName : pet.petId;
-            var el = elementNames != null && p != null ? elementNames.Get(p.Element) : null;
+            var el = elementNames != null && p != null ? elementNames.Get(FarmPetInfo.ToCropElement(p.MainElement)) : null;
             if (detailElementIcon != null)
             {
                 detailElementIcon.gameObject.SetActive(el != null && el.icon != null);
                 if (el != null) { detailElementIcon.sprite = el.icon; detailElementIcon.color = el.tint; }
             }
-            PetSlotItem.SetStars(detailStars, p != null ? (int)p.Rarity + 1 : 0);
+            PetSlotItem.SetStars(detailStars, p != null ? PetSlotItem.GradeStars(p.Grade) : 0);
 
             bool elsewhere = FarmContext.IsAssignedElsewhere(pet);
             bool onFarm = ctx.Farm.FindByPet(pet.instanceId) != null;
             if (statusTag != null) statusTag.color = elsewhere ? notPlaceableColor : placeableColor;
             if (statusText != null) statusText.text = elsewhere ? "농장 배치 불가" : "농장 배치 가능";
 
-            int need = PlayerState.ExpToNextLevel(pet.level);
+            // 펫 레벨표 (노션 메인 시스템 3-5, 펫 관리와 같음). 최대 레벨이면 MAX.
+            int need = PetLevelTable.ExpToNext(pet.level);
             if (levelText != null) levelText.text = $"Lv.{pet.level}";
-            if (expText != null) expText.text = $"{pet.exp} / {need}";
-            if (expFill != null) expFill.fillAmount = need > 0 ? Mathf.Clamp01(pet.exp / (float)need) : 0f;
+            if (expText != null) expText.text = need > 0 ? $"{pet.exp} / {need}" : "MAX";
+            if (expFill != null) expFill.fillAmount = need > 0 ? Mathf.Clamp01(pet.exp / (float)need) : 1f;
 
-            SetText(elementValue, p != null ? ElementName(p.Element) + " 속성" : "-");
-            SetText(speciesValue, p != null ? p.Species : "-");
-            SetText(rarityValue, p != null ? RarityName(p.Rarity) : "-");
-            SetText(skillValue, p != null ? p.FarmingSkill.ToString() : "-");
-            SetText(specialtyValue, p == null || p.SpecialtySeedIds.Count == 0 ? "없음"
-                : string.Join(", ", p.SpecialtySeedIds.Select(id => ctx.Seeds?.Find(id)?.DisplayName?.Replace(" 씨앗", "") ?? id)));
-            SetText(preferredValue, p != null ? WorkName(p.PreferredWork) : "-");
-            SetText(dislikedValue, p != null ? WorkName(p.DislikedWork) : "-");
+            SetText(elementValue, p == null || p.Elements.Count == 0 ? "-" : string.Join(" · ", p.Elements.Select(ElementName)) + " 속성");
+            SetText(speciesValue, p != null && p.Profile != null && !string.IsNullOrEmpty(p.Profile.Species) ? p.Profile.Species : "-");
+            SetText(rarityValue, p != null ? PetText.Grade(p.Grade) : "-");
+            SetText(skillValue, p == null || p.GoodAt.Count == 0 ? "없음" : string.Join(", ", p.GoodAt.Select(PetText.Work)));
+            SetText(specialtyValue, SpecialtyText(ctx, p));
+            SetText(preferredValue, p != null ? WorkText(p.Likes) : "-");
+            SetText(dislikedValue, p != null ? WorkText(p.Dislikes) : "-");
 
             Location(ctx, pet, out string place, out string page, out string fieldName);
             SetText(placeValue, place);
@@ -241,6 +246,24 @@ namespace ProjectA.Farm
             var entry = elementNames != null ? elementNames.Get(e) : null;
             if (entry != null && !string.IsNullOrEmpty(entry.displayName)) return entry.displayName;
             return e switch { CropElement.Fire => "불", CropElement.Water => "물", CropElement.Earth => "흙", CropElement.Wind => "바람", _ => "없음" };
+        }
+
+        private string ElementName(PetElement e) =>
+            e == PetElement.Light ? PetText.Element(e) : ElementName(FarmPetInfo.ToCropElement(e));
+
+        private static string WorkText(PetWork w) => w == PetWork.None ? "없음" : PetText.Work(w);
+
+        /// <summary>잘하는 일 중 농사 일의 작물 이름 (예: "토마토"). 없으면 "없음".</summary>
+        public static string SpecialtyText(FarmContext ctx, FarmPetInfo p)
+        {
+            if (p == null) return "-";
+            var names = new List<string>();
+            foreach (var w in p.GoodAt)
+            {
+                var seed = ctx?.Seeds?.FindByWork(w);
+                if (seed != null) names.Add(PetText.Work(w).Replace(" 농사", ""));
+            }
+            return names.Count == 0 ? "없음" : string.Join(", ", names);
         }
 
         public static string RarityName(Rarity r) => r switch

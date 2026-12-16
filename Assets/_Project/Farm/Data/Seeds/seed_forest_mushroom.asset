@@ -26,6 +26,7 @@ MonoBehaviour:
   cropId: ing_forest_mushroom
   harvestAmount: 3
   cropElement: 2
+  farmWork: 5
   icon: {fileID: 0}
   cropIcon: {fileID: 0}
   growthStageSprites: []

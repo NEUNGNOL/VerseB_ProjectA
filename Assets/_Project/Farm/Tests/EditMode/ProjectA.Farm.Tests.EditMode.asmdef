@@ -4,6 +4,7 @@
   "references": [
     "ProjectA",
     "ProjectA.Farm",
+    "Project.Gacha.Core",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

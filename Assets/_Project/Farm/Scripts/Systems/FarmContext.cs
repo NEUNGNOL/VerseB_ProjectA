@@ -120,6 +120,12 @@ namespace ProjectA.Farm
 
         public FarmPetProfile Profile(PetState pet) => pet == null || Db == null ? null : Db.GetPet(pet.petId);
 
+        /// <summary>화면에 보여 줄 펫 정보 (가챠 데이터 기준 + 농장 프로필). 모르는 펫이면 null.</summary>
+        public FarmPetInfo PetInfo(PetState pet) => pet == null || Db == null ? null : Db.GetPetInfo(pet.petId);
+
+        /// <summary>펫 이름 (모르는 펫이면 petId).</summary>
+        public string PetName(PetState pet) => PetInfo(pet)?.DisplayName ?? pet?.petId;
+
         /// <summary>농장이 아닌 곳(레스토랑 등)에 배치된 펫인지</summary>
         public static bool IsAssignedElsewhere(PetState pet) =>
             pet != null && !string.IsNullOrEmpty(pet.assignment) && pet.assignment != FarmAssignment;
