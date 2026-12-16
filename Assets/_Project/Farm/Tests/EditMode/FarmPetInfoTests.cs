@@ -105,5 +105,29 @@ namespace ProjectA.Farm.Tests
             foreach (var w in works) Assert.IsNotNull(db.FindByWork(w), w.ToString());
             Assert.AreEqual("seed_pepper", db.FindByWork(PetWork.FireChiliFarming).Id);
         }
+
+        private static Sprite TestSprite()
+        {
+            var tex = new Texture2D(4, 4);
+            return Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f));
+        }
+
+        [Test]
+        public void FarmSprite_PrefersGachaIcon_ThenProfileFarmSprite()
+        {
+            var gachaIcon = TestSprite();
+            var placeholder = TestSprite();
+            var g = Gacha("pet_mole", "쑤", PetGrade.Normal, new[] { PetElement.Earth }, new PetWork[0], PetWork.None, PetWork.None);
+            g.SetIcon(gachaIcon);
+            var profile = ScriptableObject.CreateInstance<FarmPetProfile>();
+            profile.EditorSetup("pet_mole", "새싹 두더지", CropElement.Earth, "두더지", Rarity.Common, 1, new List<string>(),
+                PetWorkType.Farming, PetWorkType.Cooking, placeholder);
+
+            Assert.AreSame(gachaIcon, FarmPetInfo.Create("pet_mole", g, profile).FarmSprite, "가챠 그림이 있으면 임시 밭 그림보다 먼저");
+
+            var noIcon = Gacha("pet_mole", "쑤", PetGrade.Normal, new[] { PetElement.Earth }, new PetWork[0], PetWork.None, PetWork.None);
+            Assert.AreSame(placeholder, FarmPetInfo.Create("pet_mole", noIcon, profile).FarmSprite, "가챠 그림이 없으면 농장 프로필 밭 그림");
+            Assert.AreSame(placeholder, FarmPetInfo.Create("pet_old", null, profile).FarmSprite, "가챠 데이터가 없는 펫도 농장 프로필 밭 그림");
+        }
     }
 }
