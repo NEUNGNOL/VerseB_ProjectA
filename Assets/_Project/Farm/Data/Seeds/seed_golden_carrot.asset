@@ -28,6 +28,6 @@ MonoBehaviour:
   cropId: ing_golden_carrot
   harvestAmount: 1
   cropElement: 3
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 80c38e10392753b448c43a8168d7425c, type: 3}
   cropIcon: {fileID: 0}
   growthStageSprites: []

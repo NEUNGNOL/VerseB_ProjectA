@@ -57,7 +57,9 @@ namespace Farm.UI
         [SerializeField] private SaveSystem saveSystem;
 
         [Header("연출 시간")]
-        [SerializeField] private float plateShowTime = 1.8f;  // 완성 화면을 보여준 뒤 자동 서빙
+#pragma warning disable 0414
+        [SerializeField] private float plateShowTime = 1.8f;  // (사용 안 함) 예전 자동 서빙 대기 시간. 지금은 [서빙하기] 버튼
+#pragma warning restore 0414
         [SerializeField] private float servedShowTime = 0.8f; // 서빙 결과를 조리 화면에서 잠깐 보여준 뒤 손님 반응으로
 
         /// <summary>지금 카운터에서 응대 중인 손님. 없으면 null (손님 노트용).</summary>
@@ -107,6 +109,7 @@ namespace Farm.UI
             cookScreen.PrepFinished += () => cookScreen.ShowStep(CookStep.Fire);
             cookScreen.FireFinished += OnFireFinished;
             cookScreen.RetryPressed += OnRetry;
+            cookScreen.ServePressed += OnServePressed;
             settlementScreen.NextDayPressed += OnNextDay;
             settlementScreen.LobbyPressed += OnLobby;
             SetupPauseMenu();
@@ -415,6 +418,12 @@ namespace Farm.UI
             var recipe = CookingJudge.FindRecipe(picked, recipes);
             bool isNew = recipe != null && discovered.Add(recipe);
             cookScreen.ShowPlate(recipe, Time.time - cookStartTime, isNew);
+            // 서빙은 완성 화면의 [서빙하기] 버튼으로 (디자인 목업 v2)
+        }
+
+        private void OnServePressed()
+        {
+            if (serveRoutine != null) return;
             serveRoutine = StartCoroutine(AutoServe());
         }
 
@@ -430,7 +439,7 @@ namespace Farm.UI
 
         private IEnumerator AutoServe()
         {
-            yield return new WaitForSeconds(plateShowTime);
+            yield return null;
             serveRoutine = null;
 
             var customer = session.CurrentCustomer;

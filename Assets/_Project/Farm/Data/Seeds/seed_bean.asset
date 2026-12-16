@@ -27,6 +27,6 @@ MonoBehaviour:
   cropId: ing_bean
   harvestAmount: 5
   cropElement: 4
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 158c5fe81af876c4cadccb9c2f250ba5, type: 3}
   cropIcon: {fileID: 0}
   growthStageSprites: []

@@ -27,6 +27,6 @@ MonoBehaviour:
   cropId: ing_cabbage
   harvestAmount: 1
   cropElement: 2
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 893886396e244d343bf3a837b5f19b10, type: 3}
   cropIcon: {fileID: 0}
   growthStageSprites: []
