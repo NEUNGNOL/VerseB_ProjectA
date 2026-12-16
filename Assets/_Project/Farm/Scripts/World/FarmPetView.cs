@@ -21,6 +21,8 @@ namespace ProjectA.Farm
 
         public string PetInstanceId { get; private set; }
 
+        private bool bubbleDirty;
+
         public void Setup(string instanceId, FarmPetInfo info)
         {
             PetInstanceId = instanceId;
@@ -31,7 +33,19 @@ namespace ProjectA.Farm
                 if (s != null) visual.sprite = s;
                 FitVisual();
             }
-            if (nameLabel != null) nameLabel.text = info != null ? info.DisplayName : instanceId;
+            string label = info != null ? info.DisplayName : instanceId;
+            if (nameLabel != null && nameLabel.text != label)
+            {
+                nameLabel.text = label;
+                // 글자 크기 측정(ForceMeshUpdate·textBounds)은 입력·UI 처리 도중이 아니라 LateUpdate에서 한 번만 한다.
+                bubbleDirty = true;
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (!bubbleDirty) return;
+            bubbleDirty = false;
             FitBubble();
         }
 
