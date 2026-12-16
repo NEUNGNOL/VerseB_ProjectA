@@ -90,7 +90,9 @@ namespace ProjectA.Data.Save
         /// <summary>숙련도 레벨(플레이어 레벨).</summary>
         public int masteryLevel = 1;
         public int exp;
-        public int gold = 150;
+        /// <summary>새 게임 시작 코인. 이미 있는 세이브의 코인은 바뀌지 않는다.</summary>
+        public const int StartingGold = 1000;
+        public int gold = StartingGold;
         public PlayerSlots slots = new PlayerSlots();
 
         /// <summary>다음 레벨까지 필요한 경험치.</summary>
