@@ -78,11 +78,12 @@ namespace ProjectA.Farm
             if (titleText != null) titleText.text = $"{page?.DisplayName} · {def?.displayName}";
             var pet = ctx.GetPet(f?.petInstanceId);
             var profile = ctx.Profile(pet);
-            if (petText != null) petText.text = pet == null ? "배치된 펫 없음" : $"{profile?.DisplayName ?? pet.petId}  Lv.{pet.level}";
+            var info = ctx.PetInfo(pet);
+            if (petText != null) petText.text = pet == null ? "배치된 펫 없음" : $"{info?.DisplayName ?? pet.petId}  Lv.{pet.level}";
             if (petPortrait != null)
             {
                 petPortrait.gameObject.SetActive(pet != null);
-                if (profile != null && profile.Portrait != null) petPortrait.sprite = profile.Portrait;
+                if (info != null && info.Portrait != null) petPortrait.sprite = info.Portrait;
             }
             var seed = ctx.Seeds?.Find(f?.seedId);
             string seedName = seed != null ? seed.DisplayName : f?.seedId;
