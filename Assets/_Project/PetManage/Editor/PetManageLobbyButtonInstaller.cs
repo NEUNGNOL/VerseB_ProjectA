@@ -16,6 +16,7 @@ namespace PetManage.EditorTools
     {
         private const string LobbyPrefabPath = "Assets/_Project/Intro/Prefabs/UI/Screens/LobbyScreen.prefab";
         private const string FeatureName = "펫 관리";
+        private const string ButtonName = "PetManageButton";
 
         [MenuItem("Tools/Pet Manage/로비 '펫 관리' 버튼 연결")]
         public static void Install()
@@ -33,20 +34,31 @@ namespace PetManage.EditorTools
                     Debug.LogError("[PetManageLobbyButtonInstaller] 로비 프리팹에서 LobbyScreen을 찾지 못했어요.");
                     return;
                 }
-                if (target == null)
+                // '준비 중' 컴포넌트가 이미 떼어졌으면 버튼 이름으로 찾는다.
+                GameObject go = target != null ? target.gameObject : null;
+                if (go == null)
                 {
-                    Debug.Log("[PetManageLobbyButtonInstaller] '준비 중'인 펫 관리 버튼이 없어요. 이미 연결된 것 같아요.");
+                    foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                        if (t.name == ButtonName) { go = t.gameObject; break; }
+                }
+                if (go == null)
+                {
+                    Debug.LogError($"[PetManageLobbyButtonInstaller] 로비 프리팹에서 '{FeatureName}' 버튼({ButtonName})을 찾지 못했어요.");
                     return;
                 }
 
-                var go = target.gameObject;
                 var button = go.GetComponent<Button>();
                 if (button == null)
                 {
                     Debug.LogError("[PetManageLobbyButtonInstaller] 펫 관리 버튼에 Button 컴포넌트가 없어요.");
                     return;
                 }
-                Object.DestroyImmediate(target);
+                if (target == null && IsWired(button, lobby))
+                {
+                    Debug.Log("[PetManageLobbyButtonInstaller] 펫 관리 버튼은 이미 펫 관리 씬에 연결돼 있어요.");
+                    return;
+                }
+                if (target != null) Object.DestroyImmediate(target);
                 button.onClick = new Button.ButtonClickedEvent();
                 UnityEventTools.AddPersistentListener(button.onClick, new UnityAction(lobby.OnClickPetManage));
 
@@ -57,6 +69,15 @@ namespace PetManage.EditorTools
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        private static bool IsWired(Button button, LobbyScreen lobby)
+        {
+            var e = button.onClick;
+            for (int i = 0; i < e.GetPersistentEventCount(); i++)
+                if (e.GetPersistentTarget(i) == lobby && e.GetPersistentMethodName(i) == nameof(LobbyScreen.OnClickPetManage))
+                    return true;
+            return false;
         }
     }
 }

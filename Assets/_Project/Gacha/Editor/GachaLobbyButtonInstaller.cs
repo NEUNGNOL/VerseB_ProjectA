@@ -19,6 +19,7 @@ namespace Gacha.EditorTools
         private const string LobbyPrefabPath = "Assets/_Project/Intro/Prefabs/UI/Screens/LobbyScreen.prefab";
         private const string ButtonName = "GachaButton";
         private const string TemplateFeature = "펫 관리";
+        private const string TemplateName = "PetManageButton";
 
         [MenuItem("Tools/Gacha/로비에 가챠 버튼 넣기")]
         public static void Install()
@@ -33,19 +34,32 @@ namespace Gacha.EditorTools
                 }
 
                 var lobby = root.GetComponent<LobbyScreen>();
-                ComingSoonButton template = null;
-                foreach (var b in root.GetComponentsInChildren<ComingSoonButton>(true))
-                    if (b.FeatureName == TemplateFeature) template = b;
-                if (lobby == null || template == null)
+                if (lobby == null)
                 {
-                    Debug.LogError($"[GachaLobbyButtonInstaller] 로비 프리팹에서 LobbyScreen 또는 '{TemplateFeature}' 버튼을 찾지 못했어요.");
+                    Debug.LogError("[GachaLobbyButtonInstaller] 로비 프리팹 루트에서 LobbyScreen을 찾지 못했어요.");
                     return;
                 }
 
-                var copy = Object.Instantiate(template.gameObject, template.transform.parent);
+                // '준비 중' 상태의 펫 관리 버튼을 먼저 찾고, 이미 연결돼 '준비 중'이 떼어졌으면 이름으로 찾는다.
+                GameObject template = null;
+                foreach (var b in root.GetComponentsInChildren<ComingSoonButton>(true))
+                    if (b.FeatureName == TemplateFeature) template = b.gameObject;
+                if (template == null)
+                {
+                    var byName = FindChild(root.transform, TemplateName);
+                    if (byName != null) template = byName.gameObject;
+                }
+                if (template == null)
+                {
+                    Debug.LogError($"[GachaLobbyButtonInstaller] 로비 프리팹에서 '{TemplateFeature}' 버튼({TemplateName})을 찾지 못했어요.");
+                    return;
+                }
+
+                var copy = Object.Instantiate(template, template.transform.parent);
                 copy.name = ButtonName;
                 copy.transform.SetSiblingIndex(template.transform.GetSiblingIndex() + 1);
-                Object.DestroyImmediate(copy.GetComponent<ComingSoonButton>());
+                var comingSoon = copy.GetComponent<ComingSoonButton>();
+                if (comingSoon != null) Object.DestroyImmediate(comingSoon);
 
                 var button = copy.GetComponent<Button>();
                 if (button == null)
