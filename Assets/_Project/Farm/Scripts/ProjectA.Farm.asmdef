@@ -4,6 +4,7 @@
   "references": [
     "ProjectA",
     "Project.Gacha.Core",
+    "Project.Gacha",
     "Unity.TextMeshPro",
     "UnityEngine.UI"
   ],
