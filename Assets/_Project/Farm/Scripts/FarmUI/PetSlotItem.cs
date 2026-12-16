@@ -1,4 +1,5 @@
 using System;
+using Gacha.Core;
 using ProjectA.Data.Save;
 using TMPro;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace ProjectA.Farm
 {
     /// <summary>
     /// 펫 배치창 왼쪽 보유 펫 카드 한 칸 (공통 프리팹 PetSlot).
-    /// 펫이 있으면 별(희귀도)·초상화·이름·레벨·속성 아이콘·배치 상태를, 없으면 빈 칸 이미지(Empty Group)를 보여 준다.
+    /// 펫이 있으면 별(등급: 노멀 1·희귀 2·신화 3)·초상화·이름·레벨·속성 아이콘·배치 상태를, 없으면 빈 칸 이미지(Empty Group)를 보여 준다.
     /// 배경·선택 강조·체크·상태 띠 이미지는 각 Image에서 교체.
     /// </summary>
     public class PetSlotItem : MonoBehaviour
@@ -48,17 +49,17 @@ namespace ProjectA.Farm
             name = "PetSlot_" + pet.instanceId;
             Set(filledGroup, true);
             Set(emptyGroup, false);
-            var profile = ctx.Profile(pet);
-            if (portrait != null) portrait.sprite = profile != null && profile.Portrait != null ? profile.Portrait : fallbackPortrait;
-            if (nameText != null) nameText.text = profile != null ? profile.DisplayName : pet.petId;
+            var info = ctx.PetInfo(pet);
+            if (portrait != null) portrait.sprite = info != null && info.Portrait != null ? info.Portrait : fallbackPortrait;
+            if (nameText != null) nameText.text = info != null ? info.DisplayName : pet.petId;
             if (levelText != null) levelText.text = $"Lv.{pet.level}";
-            var el = elements != null && profile != null ? elements.Get(profile.Element) : null;
+            var el = elements != null && info != null ? elements.Get(FarmPetInfo.ToCropElement(info.MainElement)) : null;
             if (elementIcon != null)
             {
                 elementIcon.gameObject.SetActive(el != null && el.icon != null);
                 if (el != null) { elementIcon.sprite = el.icon; elementIcon.color = el.tint; }
             }
-            SetStars(stars, profile != null ? (int)profile.Rarity + 1 : 0);
+            SetStars(stars, info != null ? GradeStars(info.Grade) : 0);
             bool kitchen = FarmContext.IsAssignedElsewhere(pet);
             bool farm = !kitchen && ctx.Farm.FindByPet(pet.instanceId) != null;
             if (statusTag != null)
@@ -84,6 +85,9 @@ namespace ProjectA.Farm
             Set(selectedHighlight, on);
             Set(selectedCheck, on);
         }
+
+        /// <summary>등급별 별 수: 노멀 1, 희귀 2, 신화 3.</summary>
+        public static int GradeStars(PetGrade grade) => (int)grade + 1;
 
         /// <summary>별 이미지를 앞에서부터 count개만 켠다.</summary>
         public static void SetStars(Image[] stars, int count)

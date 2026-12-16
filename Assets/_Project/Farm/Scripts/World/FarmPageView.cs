@@ -88,7 +88,7 @@ namespace ProjectA.Farm
                     pv = Instantiate(petPrefab, petRoot);
                     pets[save.petInstanceId] = pv;
                 }
-                pv.Setup(save.petInstanceId, ctx.Profile(ctx.GetPet(save.petInstanceId)));
+                pv.Setup(save.petInstanceId, ctx.PetInfo(ctx.GetPet(save.petInstanceId)));
                 var p = view.PetPosition;
                 pv.transform.position = new Vector3(p.x, p.y, pv.transform.position.z);
             }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ProjectA.Farm
 {
-    /// <summary>농장 위에 서 있는 펫 (공통 프리팹 FarmPet: Shadow / Visual / NameLabel). 이미지는 펫 정보(FarmPetProfile)의 Farm Sprite.</summary>
+    /// <summary>농장 위에 서 있는 펫 (공통 프리팹 FarmPet: Shadow / Visual / NameLabel). 이미지는 펫 정보(FarmPetInfo)의 Farm Sprite (농장 프로필 그림, 없으면 가챠 대표 그림).</summary>
     public class FarmPetView : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer visual;
@@ -17,16 +17,16 @@ namespace ProjectA.Farm
 
         public string PetInstanceId { get; private set; }
 
-        public void Setup(string instanceId, FarmPetProfile profile)
+        public void Setup(string instanceId, FarmPetInfo info)
         {
             PetInstanceId = instanceId;
             name = "Pet_" + instanceId;
             if (visual != null)
             {
-                var s = profile != null && profile.FarmSprite != null ? profile.FarmSprite : fallbackSprite;
+                var s = info != null && info.FarmSprite != null ? info.FarmSprite : fallbackSprite;
                 if (s != null) visual.sprite = s;
             }
-            if (nameLabel != null) nameLabel.text = profile != null ? profile.DisplayName : instanceId;
+            if (nameLabel != null) nameLabel.text = info != null ? info.DisplayName : instanceId;
             FitBubble();
         }
 

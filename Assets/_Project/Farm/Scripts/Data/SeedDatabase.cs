@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Gacha.Core;
 using UnityEngine;
 
 namespace ProjectA.Farm
@@ -26,6 +27,15 @@ namespace ProjectA.Farm
             if (string.IsNullOrEmpty(id)) return null;
             if (lookup == null) BuildLookup();
             return lookup.TryGetValue(id, out var s) ? s : null;
+        }
+
+        /// <summary>이 펫 일(예: 감자 농사)로 키우는 씨앗. 없으면 null (조리처럼 농사가 아닌 일 포함).</summary>
+        public SeedData FindByWork(PetWork work)
+        {
+            if (work == PetWork.None) return null;
+            foreach (var s in seeds)
+                if (s != null && s.FarmWork == work) return s;
+            return null;
         }
 
         /// <summary>상점에 보여 줄 씨앗: 노출 켜짐 + 표시 순서대로. 빈 칸·ID 없는 항목·중복 ID는 뺀다.</summary>

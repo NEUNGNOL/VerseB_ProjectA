@@ -3,6 +3,7 @@
   "rootNamespace": "ProjectA.Farm",
   "references": [
     "ProjectA",
+    "Project.Gacha.Core",
     "Unity.TextMeshPro",
     "UnityEngine.UI"
   ],

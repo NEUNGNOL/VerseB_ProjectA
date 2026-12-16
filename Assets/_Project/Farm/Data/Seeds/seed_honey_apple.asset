@@ -26,6 +26,7 @@ MonoBehaviour:
   cropId: ing_honey_apple
   harvestAmount: 3
   cropElement: 4
+  farmWork: 7
   icon: {fileID: 0}
   cropIcon: {fileID: 0}
   growthStageSprites: []
