@@ -18,8 +18,8 @@ MonoBehaviour:
     \uC774\uC2AC \uB9FA\uD78C \uCC44\uC18C\uC640 \uAF43\uD5A5\uAE30\uAC00 \uB098\uB294
     \uC74C\uC2DD\uC744 \uC88B\uC544\uD574\uC694."
   raceIcon: {fileID: 21300000, guid: b775607c4012bcb4d8847a3a2039732a, type: 3}
-  tabBackgroundSprite: {fileID: 0}
-  selectedTabSprite: {fileID: 0}
+  tabBackgroundSprite: {fileID: 21300000, guid: 792801ce1ac28d0499538def62b75e07, type: 3}
+  selectedTabSprite: {fileID: 21300000, guid: 0ce98d10237a6464887a2c4a8ce74161, type: 3}
   stages:
   - {fileID: 11400000, guid: 0ebe00844d9032443aec4aa410df98c4, type: 2}
   - {fileID: 11400000, guid: 227abb0b638c60344a4d51aae498d002, type: 2}

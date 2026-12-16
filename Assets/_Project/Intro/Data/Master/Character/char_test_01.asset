@@ -17,7 +17,7 @@ MonoBehaviour:
   description: "\uD14C\uC2A4\uD2B8\uC6A9 \uC784\uC2DC \uCE90\uB9AD\uD130"
   cardSprite: {fileID: 21300000, guid: 93e5df025bf3cb04b8ad6225d9b65b33, type: 3}
   cardBackgroundSprite: {fileID: 21300000, guid: 789fc24f44186994fb43008ecb3061c6, type: 3}
-  lobbySprite: {fileID: 21300000, guid: d326697af5cb63c4485db8f1d205da13, type: 3}
+  lobbySprite: {fileID: 21300000, guid: 5230292379ad2d845b672fc8979cadeb, type: 3}
   lobbyScale: 1
   lobbyOffsetX: 0
   lobbyOffsetY: 0
