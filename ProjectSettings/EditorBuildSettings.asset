@@ -17,4 +17,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/RestaurantMain.unity
     guid: ddfffb2bf62c61348b2dec1337d4a9e1
+  - enabled: 1
+    path: Assets/_Project/Scenes/Gacha.unity
+    guid: 90346849859a3db40a03381cc5275ee4
+  - enabled: 1
+    path: Assets/_Project/Scenes/PetManage.unity
+    guid: 1dc83c826511f9d4bb7db2abab17e11b
   m_configObjects: {}
