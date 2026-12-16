@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Gacha.Core;
 using NUnit.Framework;
 using ProjectA.Data.Master;
 using ProjectA.Data.Save;
@@ -229,19 +230,85 @@ namespace ProjectA.Farm.Tests
             Assert.AreEqual(1, ctx.ItemCount("seed_potato"), "재배 취소 시 씨앗 반환");
         }
 
+        private static FarmPetInfo GachaPet(PetElement el, PetWork[] goodAt, PetWork likes, PetWork dislikes)
+        {
+            var d = ScriptableObject.CreateInstance<GachaPetData>();
+            d.Setup("pet_t", "테스트", PetGrade.Normal, new[] { el }, goodAt, likes, dislikes);
+            return FarmPetInfo.Create("pet_t", d, null);
+        }
+
         [Test]
-        public void Efficiency_ElementMatchAndSpecialty()
+        public void Efficiency_SumsPercents_ThenAppliesOnce()
         {
             var b = new FarmBalance();
-            var potato = seeds.Find("seed_potato");
-            var earth = Pet("x", CropElement.Earth, 0, PetWorkType.None, "seed_potato");
-            var fire = Pet("y", CropElement.Fire);
-            var e1 = FarmEfficiency.Compute(b, earth, potato);
-            var e2 = FarmEfficiency.Compute(b, fire, potato);
+            var potato = seeds.Find("seed_potato");   // 30분, 대지, 감자 농사
+            potato.EditorSetFarmWork(PetWork.PotatoFarming);
+
+            // 특기 15 + 속성 10 + 좋아함 10 = 35% → ×0.65
+            var best = GachaPet(PetElement.Earth, new[] { PetWork.PotatoFarming }, PetWork.PotatoFarming, PetWork.None);
+            var e1 = FarmEfficiency.Compute(b, best, 1, potato);
+            Assert.AreEqual(0.65f, e1.timeMultiplier, 0.0001f);
+            Assert.AreEqual(30 * 60 * 65 / 100, e1.durationSeconds);
+            Assert.AreEqual(3, e1.yieldAmount, "특기 작물 수확량 보너스 없음 (노션 3-3)");
+            Assert.AreEqual(35, e1.TotalPercent);
+
+            // 보정 없음 → ×1
+            var none = GachaPet(PetElement.Fire, new PetWork[0], PetWork.None, PetWork.None);
+            var e2 = FarmEfficiency.Compute(b, none, 1, potato);
+            Assert.AreEqual(1f, e2.timeMultiplier, 0.0001f);
             Assert.AreEqual(30 * 60, e2.durationSeconds);
-            Assert.AreEqual((long)(30 * 60 * b.elementMatchTimeMultiplier), e1.durationSeconds);
-            Assert.AreEqual(3 + b.specialtyBonusYield, e1.yieldAmount);
-            Assert.AreEqual(3, e2.yieldAmount);
+
+            // 싫어함만 −20% → ×1.2 (최대)
+            var hate = GachaPet(PetElement.Fire, new PetWork[0], PetWork.None, PetWork.PotatoFarming);
+            Assert.AreEqual(1.2f, FarmEfficiency.Compute(b, hate, 1, potato).timeMultiplier, 0.0001f);
+
+            // 빛 속성은 작물 속성과 일치하지 않음
+            var light = GachaPet(PetElement.Light, new PetWork[0], PetWork.None, PetWork.None);
+            Assert.AreEqual(1f, FarmEfficiency.Compute(b, light, 1, potato).timeMultiplier, 0.0001f);
+        }
+
+        [TestCase(1, 15)]
+        [TestCase(9, 15)]
+        [TestCase(10, 20)]
+        [TestCase(20, 25)]
+        [TestCase(30, 30)]
+        public void Efficiency_SpecialtyGrowsEveryTenLevels(int level, int expected)
+        {
+            Assert.AreEqual(expected, FarmEfficiency.SpecialtyPercent(new FarmBalance(), level));
+        }
+
+        [Test]
+        public void Efficiency_ClampedBetweenHalfAndOnePointTwo()
+        {
+            var b = new FarmBalance();
+            Assert.AreEqual(0.5f, FarmEfficiency.Multiplier(b, 70), 0.0001f);
+            Assert.AreEqual(1.2f, FarmEfficiency.Multiplier(b, -50), 0.0001f);
+            Assert.AreEqual(0.8f, FarmEfficiency.Multiplier(b, 20), 0.0001f);
+        }
+
+        [Test]
+        public void StartGrowth_SavesMultiplier_LevelUpAppliesFromNextGrowth()
+        {
+            var ctx = NewContext();
+            var b = Grant(ctx, "pet_b");    // 바람 → 밀(바람)과 속성 일치 10%
+            ctx.Commit(() => { ctx.AddItem("seed_wheat", 1); return true; });
+            placement.PlacePet(ctx, b.instanceId, "field_01", false);
+            placement.PlaceSeed(ctx, "field_01", "seed_wheat");
+            var f = ctx.Field("field_01");
+            Assert.AreEqual(0.9f, f.timeMultiplier, 0.0001f);
+            Assert.AreEqual(20 * 60 * 9 / 10, f.durationSeconds);
+            long before = f.durationSeconds;
+            ctx.Commit(() => { b.level = 30; return true; });
+            Assert.AreEqual(before, ctx.Field("field_01").durationSeconds, "재배 중 레벨업은 이번 재배 시간에 반영하지 않음");
+        }
+
+        [Test]
+        public void SavedMultiplier_OldSaveFallsBackToDuration()
+        {
+            var wheat = seeds.Find("seed_wheat");    // 20분
+            var old = new FieldSave { durationSeconds = 20 * 60 * 3 / 4 };
+            Assert.AreEqual(0.75f, FarmEfficiency.SavedMultiplier(old, wheat), 0.0001f);
+            Assert.AreEqual(0.9f, FarmEfficiency.SavedMultiplier(new FieldSave { timeMultiplier = 0.9f }, wheat), 0.0001f);
         }
 
         [Test]
@@ -270,10 +337,14 @@ namespace ProjectA.Farm.Tests
             Assert.AreEqual(FieldState.Growing, ctx.Field("field_01").state);
             Assert.AreEqual(FieldState.Empty, ctx.Field("field_10").state);
             Assert.IsTrue(ctx.Field("field_10").autoStopped);
+            Assert.AreEqual(30, a.exp, "수확 1개당 경험치 10 (감자 3개)");
+            Assert.AreEqual(40, b.exp, "밀 4개");
+            Assert.AreEqual(2, r.petExp.Count);
             // 두 번 눌러도 다시 지급되지 않음
             var again = production.CollectAll(ctx);
             Assert.AreEqual(0, again.FieldCount);
             Assert.AreEqual(3, ctx.ItemCount("ing_potato"));
+            Assert.AreEqual(30, a.exp);
         }
 
         [Test]
@@ -290,6 +361,8 @@ namespace ProjectA.Farm.Tests
             var r = production.CollectAll(ctx);
             Assert.IsFalse(r.saved);
             Assert.AreEqual(0, ctx.ItemCount("ing_potato"));
+            Assert.AreEqual(0, ctx.GetPet(a.instanceId).exp, "저장 실패 시 경험치도 되돌림");
+            Assert.AreEqual(0, r.petExp.Count);
             Assert.IsTrue(FarmProductionService.IsReady(ctx, ctx.Field("field_01")), "밭 상태도 되돌림");
             Assert.AreEqual(farmBefore, farmStore.Raw);
             mainStore.FailWrite = false;
