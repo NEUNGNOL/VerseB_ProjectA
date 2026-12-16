@@ -24,8 +24,18 @@ namespace Gacha.UI
         [SerializeField] private TMP_Text initialText;
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private Image elementDot;
+        [SerializeField] private Image elementDot2;
         [SerializeField] private TMP_Text elementText;
         [SerializeField] private Button detailButton;
+
+        // 속성 줄: 점(16) + 간격(4) + 이름. 두 속성이면 "● 물 · ● 빛"처럼 이름마다 점을 둔다.
+        private const float DotSize = 16f;
+        private const float DotGap = 4f;
+        // 속성 글자 오른쪽 끝 한계(상세보기 버튼 왼쪽 끝 6 - 여백 6)
+        private const float ElementRightLimit = 0f;
+        private const float MinElementFontSize = 13f;
+
+        private float baseElementFontSize;
 
         public string PetId { get; private set; }
 
@@ -59,6 +69,9 @@ namespace Gacha.UI
 
             card.elementDot = GachaUi.Box(inner.transform, "ElementDot", new Vector2(-90, -133), new Vector2(16, 16),
                 GachaUi.ElementColor(PetElement.None));
+            card.elementDot2 = GachaUi.Box(inner.transform, "ElementDot2", new Vector2(-50, -133), new Vector2(16, 16),
+                GachaUi.ElementColor(PetElement.None));
+            card.elementDot2.gameObject.SetActive(false);
             card.elementText = GachaUi.Label(inner.transform, "Element", "-", 19, new Vector2(-42, -133),
                 new Vector2(80, 30), GachaUi.SubInk, TextAlignmentOptions.Left);
             card.detailButton = GachaUi.Button(inner.transform, "DetailButton", "상세보기", 18, new Vector2(54, -133),
@@ -91,8 +104,7 @@ namespace Gacha.UI
             artPlaceholder.color = gradeColor;
             initialText.text = string.IsNullOrEmpty(pet.DisplayName) ? "?" : pet.DisplayName.Substring(0, 1);
 
-            elementDot.color = GachaUi.ElementColor(pet.MainElement);
-            elementText.text = ElementLine(pet.Elements);
+            BindElements(pet.Elements);
 
             GachaUi.OnClick(detailButton, () => onDetail?.Invoke(pet));
         }
@@ -108,12 +120,54 @@ namespace Gacha.UI
             }
         }
 
-        private static string ElementLine(IReadOnlyList<PetElement> elements)
+        private void BindElements(IReadOnlyList<PetElement> elements)
         {
-            if (elements == null || elements.Count == 0) return "-";
-            var names = new List<string>();
-            foreach (var e in elements) names.Add(PetText.Element(e));
-            return string.Join(" · ", names);
+            if (baseElementFontSize <= 0f) baseElementFontSize = elementText.fontSize;
+            elementText.fontSize = baseElementFontSize;
+            elementText.enableWordWrapping = false;
+            elementText.richText = true;
+
+            int count = elements != null ? elements.Count : 0;
+            elementDot.color = GachaUi.ElementColor(count > 0 ? elements[0] : PetElement.None);
+
+            if (count < 2)
+            {
+                // 속성 1개(또는 없음)는 전과 같다: 점 하나 + 이름
+                elementText.text = count == 1 ? PetText.Element(elements[0]) : "-";
+                if (elementDot2 != null) elementDot2.gameObject.SetActive(false);
+                return;
+            }
+
+            EnsureSecondDot();
+            // 두 번째 점이 들어갈 자리를 글자 사이에 비워 둔다
+            elementText.text = $"{PetText.Element(elements[0])} · <space={DotSize + DotGap}>{PetText.Element(elements[1])}";
+
+            var textRect = elementText.rectTransform;
+            float textLeft = textRect.anchoredPosition.x - textRect.rect.width * textRect.pivot.x;
+
+            // 칸을 넘으면 글자를 줄여 상세보기 버튼과 겹치지 않게 한다
+            float width = elementText.GetPreferredValues(elementText.text).x;
+            float room = ElementRightLimit - textLeft;
+            if (width > room && width > 0f)
+                elementText.fontSize = Mathf.Max(MinElementFontSize, baseElementFontSize * room / width);
+
+            // 끝 공백은 폭 계산에서 빠질 수 있어, 전체 폭에서 두 번째 이름 폭을 빼서 점 자리를 잡는다
+            float fullWidth = elementText.GetPreferredValues(elementText.text).x;
+            float tailWidth = elementText.GetPreferredValues(PetText.Element(elements[1])).x;
+            float dotX = textLeft + fullWidth - tailWidth - DotGap - DotSize * 0.5f;
+            var dotRect = elementDot2.rectTransform;
+            dotRect.anchoredPosition = new Vector2(dotX,
+                elementDot.rectTransform.anchoredPosition.y);
+            elementDot2.color = GachaUi.ElementColor(elements[1]);
+            elementDot2.gameObject.SetActive(true);
+        }
+
+        // 예전에 만든 씬에는 두 번째 점이 없으므로 첫 점을 복제해 쓴다
+        private void EnsureSecondDot()
+        {
+            if (elementDot2 != null) return;
+            elementDot2 = Instantiate(elementDot, elementDot.transform.parent);
+            elementDot2.name = "ElementDot2";
         }
     }
 }
