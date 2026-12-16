@@ -15,7 +15,8 @@ MonoBehaviour:
   id: sera
   displayName: "\uc138\ub77c"
   species: 0
-  portrait: {fileID: 0}
+  portrait: {fileID: 21300000, guid: a1dd3f826b8b401f98b9fac9233bec20, type: 3}
+  faceIcon: {fileID: 21300000, guid: 136d427e97104b678ba25734a1790d9a, type: 3}
   orderType: 2
   wantedIngredient: {fileID: 0}
   wantedTags: 10

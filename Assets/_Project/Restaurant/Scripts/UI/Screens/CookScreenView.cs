@@ -393,8 +393,9 @@ namespace Farm.UI
             trays.Changed += RefreshIngredients;
             panPet = panPetName;
             orderText.text = OrderTexts.Bubble(order);
-            var portrait = order.Customer.Portrait;
+            var portrait = order.Customer.FaceIcon;
             customerFace.sprite = portrait;
+            customerFace.preserveAspect = portrait != null;
             customerFace.color = portrait != null ? Color.white : UiTheme.Cream;
             customerInitial.text = portrait != null ? string.Empty : UiFactory.FirstLetter(order.Customer.DisplayName);
             BindTrays();

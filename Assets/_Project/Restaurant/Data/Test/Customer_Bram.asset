@@ -15,7 +15,8 @@ MonoBehaviour:
   id: bram
   displayName: "\ube0c\ub78c"
   species: 0
-  portrait: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 3a96b86fc29a4039a139a955e5e01b2f, type: 3}
+  faceIcon: {fileID: 21300000, guid: 1d6c9ac6ceba4b5e9c1827ea6ab6603f, type: 3}
   orderType: 0
   wantedIngredient: {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
   wantedTags: 0

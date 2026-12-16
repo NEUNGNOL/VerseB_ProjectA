@@ -15,7 +15,8 @@ MonoBehaviour:
   id: rine
   displayName: "\ub9ac\ub124"
   species: 0
-  portrait: {fileID: 0}
+  portrait: {fileID: 21300000, guid: e63dc03117b74fa1b4a96ee615f5f753, type: 3}
+  faceIcon: {fileID: 21300000, guid: 38edf913e51a4b6cb23990ae577d1778, type: 3}
   orderType: 0
   wantedIngredient: {fileID: 0}
   wantedTags: 0

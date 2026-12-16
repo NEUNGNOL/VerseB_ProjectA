@@ -14,6 +14,8 @@ namespace Farm.Data
         [SerializeField] private string displayName;
         [SerializeField] private Species species;
         [SerializeField] private Sprite portrait;
+        [Tooltip("조리 화면 등 작은 칸에 쓰는 얼굴 그림. 비우면 Portrait를 쓴다 (펫처럼 정사각형 그림이면 비워도 됨)")]
+        [SerializeField] private Sprite faceIcon;
 
         [Header("주문")]
         [SerializeField] private OrderType orderType;
@@ -35,6 +37,7 @@ namespace Farm.Data
         public string DisplayName => displayName;
         public Species Species => species;
         public Sprite Portrait => portrait;
+        public Sprite FaceIcon => faceIcon != null ? faceIcon : portrait;
         public OrderType OrderType => orderType;
         public IngredientData WantedIngredient => wantedIngredient;
         public DishTag WantedTags => wantedTags;
