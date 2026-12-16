@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Gacha.Core;
 using ProjectA.Data.Master;
 using UnityEngine;
 
@@ -35,6 +36,8 @@ namespace ProjectA.Farm
         [Min(1)] [SerializeField] private int harvestAmount = 1;
         [Tooltip("작물 속성. 씨앗 창고 카드에 속성 아이콘으로 표시 (펫 궁합 계산은 추후)")]
         [SerializeField] private CropElement cropElement = CropElement.None;
+        [Tooltip("이 작물을 키우는 펫 일 (예: 감자 농사). 펫의 잘하는 일·좋아하는 일·싫어하는 일과 비교한다. 기획서 8종이 아니면 None")]
+        [SerializeField] private PetWork farmWork = PetWork.None;
 
         [Header("이미지 (비워 두면 회색 임시 이미지가 표시됨)")]
         [Tooltip("상점 카드·구매 팝업·씨앗 창고에 쓰는 씨앗 아이콘")]
@@ -53,6 +56,7 @@ namespace ProjectA.Farm
         public string CropId => cropId;
         public int HarvestAmount => harvestAmount;
         public CropElement CropElement => cropElement;
+        public PetWork FarmWork => farmWork;
         public Sprite Icon => icon;
         public Sprite CropIcon => cropIcon;
         public IReadOnlyList<Sprite> GrowthStageSprites => growthStageSprites;
@@ -88,6 +92,9 @@ namespace ProjectA.Farm
 
         /// <summary>에디터 도구·테스트에서 임시 속성을 넣을 때만 사용한다.</summary>
         public void EditorSetElement(CropElement element) => cropElement = element;
+
+        /// <summary>에디터 도구·테스트에서 작물 일을 넣을 때만 사용한다.</summary>
+        public void EditorSetFarmWork(PetWork work) => farmWork = work;
 #endif
     }
 }

@@ -15,6 +15,7 @@ MonoBehaviour:
   pages:
   - {fileID: 11400000, guid: 3e90e393df4b2654fa2a0ffee87abe32, type: 2}
   - {fileID: 11400000, guid: 1a6ea886b3fd7d14db5272e2adf680d2, type: 2}
+  gachaPets: {fileID: 11400000, guid: 9029772e692cbd3459e22a0f35ca3baf, type: 2}
   pets:
   - {fileID: 11400000, guid: c6c1b5ce182e6dd44aae67e9cf1307cc, type: 2}
   - {fileID: 11400000, guid: 3ee05d6dc5a320b44acc7a25760c94c7, type: 2}

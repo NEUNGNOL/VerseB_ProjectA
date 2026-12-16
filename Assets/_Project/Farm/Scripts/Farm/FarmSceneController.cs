@@ -268,7 +268,7 @@ namespace ProjectA.Farm
             if (FarmContext.IsAssignedElsewhere(pet)) { ShowMessage("배치할 수 없어요", Describe(PlacementResult.AssignedElsewhere)); return; }
             PlacingPetId = petInstanceId;
             petPanel.Close();
-            hud.SetPlacementMode(true, Context.Profile(pet)?.DisplayName ?? pet.petId);
+            hud.SetPlacementMode(true, Context.PetName(pet));
             UpdateHighlights();
         }
 
@@ -291,8 +291,8 @@ namespace ProjectA.Farm
                     break;
                 case PlacementResult.Occupied:
                     var other = Context.GetPet(occupied.petInstanceId);
-                    string otherName = Context.Profile(other)?.DisplayName ?? other?.petId;
-                    string newName = Context.Profile(Context.GetPet(petId))?.DisplayName ?? petId;
+                    string otherName = Context.PetName(other);
+                    string newName = Context.PetName(Context.GetPet(petId)) ?? petId;
                     bool growing = FarmProductionService.EffectiveState(Context, occupied) == FieldState.Growing;
                     string msg = $"{FieldLabel(fieldId)}에 있는 {otherName}을(를) {newName}(으)로 바꿀까요?\n{otherName}은(는) 대기 상태가 돼요."
                                  + (growing ? "\n재배 중인 작물은 취소되고 씨앗 1개를 돌려받아요." : "");
@@ -318,7 +318,7 @@ namespace ProjectA.Farm
             var f = Context.Farm.FindByPet(petInstanceId);
             if (f == null) return;
             bool growing = FarmProductionService.EffectiveState(Context, f) == FieldState.Growing;
-            string name = Context.Profile(Context.GetPet(petInstanceId))?.DisplayName ?? petInstanceId;
+            string name = Context.PetName(Context.GetPet(petInstanceId)) ?? petInstanceId;
             string msg = $"{name}을(를) {FieldLabel(f.fieldId)}에서 배치 해제할까요?" + (growing ? "\n재배 중인 작물은 취소되고 씨앗 1개를 돌려받아요." : "");
             replacementPopup.Show("배치 해제", msg, "해제", "취소", () =>
             {
