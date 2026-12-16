@@ -13,6 +13,13 @@ namespace ProjectA.Farm
         public int amount;
     }
 
+    /// <summary>수확으로 펫이 받은 경험치 한 건.</summary>
+    public struct PetExpGain
+    {
+        public string petInstanceId;
+        public int amount;
+    }
+
     /// <summary>일괄 수령 결과.</summary>
     public class CollectResult
     {
@@ -20,6 +27,8 @@ namespace ProjectA.Farm
         public readonly List<string> replantedFieldIds = new List<string>();
         /// <summary>씨앗이 모자라 자동 재배가 멈춘 밭</summary>
         public readonly List<string> autoStoppedFieldIds = new List<string>();
+        /// <summary>펫별 수확 경험치 (수확할 때 그 밭에 배치된 펫, 펫마다 합산)</summary>
+        public readonly List<PetExpGain> petExp = new List<PetExpGain>();
         public bool saved;
         public int FieldCount;
     }
@@ -77,15 +86,22 @@ namespace ProjectA.Farm
         {
             if (f == null || !f.unlocked || !f.HasPet || !f.HasSeed) return false;
             var seed = ctx.Seeds != null ? ctx.Seeds.Find(f.seedId) : null;
-            var profile = ctx.Profile(ctx.GetPet(f.petInstanceId));
-            var eff = FarmEfficiency.Compute(ctx.Db != null ? ctx.Db.Balance : null, profile, seed);
+            var eff = ComputeFor(ctx, f.petInstanceId, seed);
             f.state = FieldState.Growing;
             f.startUnix = ctx.Now;
             f.durationSeconds = eff.durationSeconds;
+            f.timeMultiplier = eff.timeMultiplier;
             f.yieldCropId = seed != null ? seed.CropId : f.seedId;
             f.yieldAmount = eff.yieldAmount;
             f.autoStopped = false;
             return true;
+        }
+
+        /// <summary>그 펫이 이 씨앗을 지금 키우기 시작하면 받을 효율 (지금 레벨 기준).</summary>
+        public static FarmEfficiencyResult ComputeFor(FarmContext ctx, string petInstanceId, SeedData seed)
+        {
+            var pet = ctx.GetPet(petInstanceId);
+            return FarmEfficiency.Compute(ctx.Db != null ? ctx.Db.Balance : null, ctx.PetInfo(pet), pet != null ? pet.level : 1, seed);
         }
 
         /// <summary>재배 취소: 예약·재배 중이던 씨앗 1개를 돌려준다 (Commit 안에서 호출).</summary>
@@ -103,6 +119,7 @@ namespace ProjectA.Farm
             f.seedId = "";
             f.startUnix = 0;
             f.durationSeconds = 0;
+            f.timeMultiplier = 0f;
             f.yieldCropId = "";
             f.yieldAmount = 0;
         }
@@ -145,6 +162,7 @@ namespace ProjectA.Farm
                         int i = result.gained.FindIndex(x => x.cropId == f.yieldCropId);
                         if (i < 0) result.gained.Add(new HarvestEntry { cropId = f.yieldCropId, seedId = seedId, amount = f.yieldAmount });
                         else { var e = result.gained[i]; e.amount += f.yieldAmount; result.gained[i] = e; }
+                        AddHarvestExp(context, f, seedId, result);
                     }
                     ClearCrop(f);
                     if (!context.Farm.autoCultivation || !f.HasPet) continue;
@@ -163,9 +181,27 @@ namespace ProjectA.Farm
                 result.FieldCount = targets.Count;
                 return true;
             });
-            if (!result.saved) { result.gained.Clear(); result.replantedFieldIds.Clear(); result.autoStoppedFieldIds.Clear(); }
+            if (!result.saved) { result.gained.Clear(); result.replantedFieldIds.Clear(); result.autoStoppedFieldIds.Clear(); result.petExp.Clear(); }
             lastReadyCount = -1;
             return result;
+        }
+
+        /// <summary>
+        /// 수확 경험치 (노션 3-4·3-5): 수확할 때 그 밭에 배치된 펫이 받는다. 작물 1개당 10, 좋아하는 일 +20%, 싫어하는 일 −20%.
+        /// 최대 레벨 펫은 받지 않는다. 레벨업은 펫 관리 화면의 버튼으로 한다. Commit 안에서 호출되므로 저장 실패 시 같이 되돌아간다.
+        /// </summary>
+        private static void AddHarvestExp(FarmContext context, FieldSave f, string seedId, CollectResult result)
+        {
+            var pet = context.GetPet(f.petInstanceId);
+            if (pet == null) return;
+            var seed = context.Seeds != null ? context.Seeds.Find(seedId) : null;
+            int exp = FarmHarvestExp.For(f.yieldAmount, seed, context.PetInfo(pet), pet.level);
+            if (exp <= 0) return;
+            long total = (long)pet.exp + exp;
+            pet.exp = total > int.MaxValue ? int.MaxValue : (int)total;
+            int i = result.petExp.FindIndex(x => x.petInstanceId == pet.instanceId);
+            if (i < 0) result.petExp.Add(new PetExpGain { petInstanceId = pet.instanceId, amount = exp });
+            else { var e = result.petExp[i]; e.amount += exp; result.petExp[i] = e; }
         }
 
         public bool SetAutoCultivation(FarmContext context, bool on) =>
