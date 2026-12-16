@@ -28,6 +28,6 @@ MonoBehaviour:
   harvestAmount: 1
   cropElement: 2
   farmWork: 6
-  icon: {fileID: 21300000, guid: c823126897fc3f84cb7e87b746b357ac, type: 3}
+  icon: {fileID: 21300000, guid: 893886396e244d343bf3a837b5f19b10, type: 3}
   cropIcon: {fileID: 0}
   growthStageSprites: []

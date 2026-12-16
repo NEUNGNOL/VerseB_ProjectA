@@ -11,284 +11,379 @@ namespace Farm.UI
 {
     public enum CookStep
     {
-        Ingredients = 0, // 재료: 트레이 → 그릇
+        Ingredients = 0, // 재료 담기: 트레이 카드 → 볼
         Prep = 1,        // 손질: 도마
-        Fire = 2,        // 불 조리: 프라이팬
-        Plate = 3        // 완성: 접시 → 자동 서빙
+        Fire = 2,        // 굽기: 불 세기 + 온도계 + 익힘
+        Plate = 3        // 완성: [서빙하기] / [다시 만들기]
     }
 
     /// <summary>
-    /// B. 조리 화면 · 4단계 스테이션 (스케치 v7). [다음] 버튼 없이 단계가 끝나면 자동으로 넘어간다.
-    /// 주방 펫 규칙은 노션 1-6 기준: 트레이 펫 = 자동 보충, 프라이팬 펫 = 굽기 가속. 손질은 플레이어가 직접.
-    /// 불 조리: 다 익은 뒤 팬을 탭한 순간 타이밍 바 마커 위치로 완성도(100/70/40%)를 정한다.
+    /// B. 조리 화면 · 4단계 (디자인 목업 v2 기준: art/restaurant-cooking-ui.md).
+    /// 왼쪽은 탑뷰 조리대 위의 도구 그림(볼 · 도마 · 팬 · 접시)에 재료/요리 아이콘을 올린다.
+    /// 오른쪽 패널은 단계별 내용, 오른쪽 아래 금색 [다음] 버튼으로 단계를 넘긴다.
+    ///
+    /// 재료는 영업 준비에서 정한 주방 트레이에서 꺼낸다 (노션 1-6: 트레이 펫 = 자동 보충).
+    /// 굽기: 약불/중불/강불로 온도를 조절하고, 익힘이 목표 구간일 때 [꺼내기]를 누른다.
+    ///   완성도 = 꺼낸 순간의 익힘 (목표 구간 100 / 가까움 70 / 그 밖 40),
+    ///   너무 뜨거운 구간에 오래 두면(겉이 탐) 한 단계 내린다. 프라이팬 펫은 익는 속도를 높인다.
+    /// 화면 그림(스프라이트)은 씬에서 연결한다. 씬 빌더로 다시 만들면 그림 연결이 빠진다.
     /// </summary>
     public class CookScreenView : MonoBehaviour
     {
         [Serializable]
-        private class TrayItem
+        private class TrayCard
         {
             public Button button;
+            public Image background;
+            public Image icon;
             public TMP_Text nameText;
-            public TMP_Text countText;
-            public TMP_Text hintText; // 예전에 만든 씬에는 없을 수 있다 (씬 다시 만들기 권장)
-            public int trayIndex;
+            public GameObject badge;
+            public TMP_Text badgeText;
+            public TMP_Text hintText;
         }
 
-        [Header("상단 탭")]
-        [SerializeField] private Image[] tabs = new Image[4];
-        [SerializeField] private Button noteButton;
-        [SerializeField] private GameObject notePopup;
-        [SerializeField] private TMP_Text noteText;
+        [Header("공통")]
+        [SerializeField] private Image stepBar;
+        [SerializeField] private Sprite[] stepBarSprites = new Sprite[4];
+        [SerializeField] private TMP_Text[] stepLabels = new TMP_Text[4];
+        [SerializeField] private TMP_Text[] stepNumbers = new TMP_Text[4];
+        [SerializeField] private Image customerFace;
+        [SerializeField] private TMP_Text customerInitial;
+        [SerializeField] private TMP_Text orderText;
         [SerializeField] private GameObject[] stations = new GameObject[4];
+        [SerializeField] private TMP_Text panelTitle;
+        [SerializeField] private TMP_Text panelDesc;
+        [SerializeField] private Button nextButton;
+        [SerializeField] private TMP_Text nextLabel;
+        [SerializeField] private Button subButton;
+        [SerializeField] private TMP_Text subLabel;
+        [SerializeField] private TMP_Text hintText;
 
-        [Header("1. 재료")]
-        [SerializeField] private RectTransform trayRoot;
-        [SerializeField] private Button trayTemplate;
+        [Header("1. 재료 담기")]
+        [SerializeField] private TrayCard[] trayCards = new TrayCard[3];
+        [SerializeField] private Sprite cardNormal;
+        [SerializeField] private Sprite cardSelected;
+        [SerializeField] private Sprite cardEmpty;
         [SerializeField] private TMP_Text trayPetText;
+        [SerializeField] private Image[] bowlFood = new Image[2];
         [SerializeField] private Button[] bowlSlots = new Button[2];
-        [SerializeField] private Button cookNowButton;
+        [SerializeField] private Image[] bowlSlotIcons = new Image[2];
+        [SerializeField] private Sprite slotEmpty;
+        [SerializeField] private Sprite slotFilled;
+        [SerializeField] private TMP_Text bowlCountText;
 
         [Header("2. 손질")]
         [SerializeField] private Button boardButton;
-        [SerializeField] private RectTransform prepGauge;
+        [SerializeField] private Image[] boardFood = new Image[2];
+        [SerializeField] private Image[] prepIcons = new Image[2];
+        [SerializeField] private Image prepFill;
+        [SerializeField] private TMP_Text prepCountText;
+        [SerializeField] private GameObject prepDoneTag;
+        [SerializeField] private GameObject tapGuide;
 
-        [Header("3. 불 조리")]
-        [SerializeField] private Button panButton;
-        [SerializeField] private RectTransform timingTrack;
-        [SerializeField] private RectTransform timingMarker;
-        [SerializeField] private RectTransform donenessGauge;
-        [SerializeField] private TMP_Text firePetText;
+        [Header("3. 굽기")]
+        [SerializeField] private Image[] panFood = new Image[2];
+        [SerializeField] private TMP_Text fireStatusText;
+        [SerializeField] private RectTransform thermoNeedle;
+        [SerializeField] private Vector2 thermoRange = new Vector2(-97.5f, 240f); // 온도 0 → 1 바늘 y
+        [SerializeField] private Image donenessFill;
+        [SerializeField] private TMP_Text donenessText;
+        [SerializeField] private Button[] heatButtons = new Button[3];
+        [SerializeField] private RectTransform heatSelection;
 
         [Header("4. 완성")]
-        [SerializeField] private TMP_Text dishText;
-        [SerializeField] private TMP_Text statsText;
+        [SerializeField] private Image dishIcon;
         [SerializeField] private GameObject newBadge;
-        [SerializeField] private Button retryButton;
+        [SerializeField] private TMP_Text dishText;
+        [SerializeField] private Image[] stars = new Image[3];
+        [SerializeField] private Sprite starOn;
+        [SerializeField] private Sprite starOff;
+        [SerializeField] private TMP_Text qualityText;
+        [SerializeField] private RectTransform ingredientRow;
         [SerializeField] private TMP_Text plateReactionText;
 
-        [Header("임시 조작 값")]
-        [SerializeField, Range(0.1f, 1f)] private float prepPerTap = 0.34f;
-        [SerializeField] private float markerSpeed = 1.2f;
-        [SerializeField] private float stepDelay = 0.35f;
-        [Tooltip("펫 없이 익힘 게이지가 다 차는 시간(초). 플레이어가 기다린다.")]
-        [SerializeField] private float fireDuration = 4f;
+        [Header("손질")]
+        [SerializeField, Min(1)] private int prepTaps = 4;
+
+        [Header("굽기 (임시 값, 기획 확정 필요)")]
+        [Tooltip("약불 / 중불 / 강불이 향하는 온도 (0~1, 온도계 아래 → 위)")]
+        [SerializeField] private Vector3 heatTargets = new Vector3(0.35f, 0.61f, 0.88f);
+        [Tooltip("온도가 목표 온도로 움직이는 속도 (초당)")]
+        [SerializeField] private float tempSpeed = 0.35f;
+        [Tooltip("딱 좋은 온도(0.61)에서 초당 익는 양. 0.10이면 약 9초에 90%")]
+        [SerializeField] private float cookRate = 0.10f;
         [Tooltip("프라이팬에 펫이 있을 때 익는 속도 배수 (노션 1-6: 굽기·볶기 가속)")]
         [SerializeField] private float petFireSpeed = 2f;
-
-        [Header("완성도 (타이밍 바)")]
-        [Tooltip("마커가 초록 칸 밖이어도 이 거리(px) 안이면 '가까움'")]
-        [SerializeField] private float nearZoneMargin = 60f;
+        [SerializeField] private Vector2 greenZone = new Vector2(0.52f, 0.70f);
+        [Tooltip("이 온도를 넘으면 겉이 탄다")]
+        [SerializeField] private float scorchTemp = 0.78f;
+        [Tooltip("겉이 타는 온도에 이 시간(초) 넘게 있으면 완성도 한 단계 내림")]
+        [SerializeField] private float scorchLimit = 1.5f;
+        [Tooltip("익힘 목표 구간 (완성도 100)")]
+        [SerializeField] private Vector2 targetDoneness = new Vector2(0.78f, 0.95f);
+        [Tooltip("목표 밖이어도 이 범위면 '가까움' (완성도 70)")]
+        [SerializeField] private Vector2 nearDoneness = new Vector2(0.65f, 1.0f);
+        [Tooltip("[꺼내기]가 켜지는 익힘")]
+        [SerializeField, Range(0f, 1f)] private float minTakeOut = 0.3f;
+        [SerializeField] private float maxDoneness = 1.3f;
         [SerializeField, Range(0, 100)] private int qualityInZone = 100;
         [SerializeField, Range(0, 100)] private int qualityNear = 70;
         [SerializeField, Range(0, 100)] private int qualityFar = 40;
+        [SerializeField] private float stepDelay = 0.25f;
 
-        [Header("볶기 연출")]
-        [SerializeField] private float stirSwing = 32f;      // 앞뒤로 미는 거리(px)
-        [SerializeField] private float stirTilt = 5f;        // 앞뒤로 기울이는 각도
-        [SerializeField] private float stirSpeed = 1.6f;     // 초당 앞뒤 왕복 수
-        [SerializeField] private float tossInterval = 1.6f;  // 토스 간격(초)
-        [SerializeField] private float tossHeight = 46f;
-
-        /// <summary>[조리 시작]을 눌러 재료가 정해졌을 때.</summary>
+        /// <summary>[손질하기]를 눌러 재료가 정해졌을 때.</summary>
         public event Action<List<IngredientAmount>> IngredientsConfirmed;
         public event Action PrepFinished;
         public event Action FireFinished;
-        public event Action RetryPressed;
         /// <summary>손질 단계에서 도마를 탭할 때마다 (칼질 소리용).</summary>
         public event Action BoardTapped;
 
-        /// <summary>불 단계에서 팬이 흔들리는 중인지 (볶기 소리용). 다 익거나 팬을 꺼내면 false.</summary>
-        public bool IsStirring => Step == CookStep.Fire && fireRunning && doneness < 1f;
+        /// <summary>굽기 단계에서 불 위에 올라 있는지 (볶기 소리용). 꺼내면 false.</summary>
+        public bool IsStirring => Step == CookStep.Fire && fireRunning;
+        public event Action RetryPressed;
+        /// <summary>완성 단계에서 [서빙하기]를 눌렀을 때.</summary>
+        public event Action ServePressed;
 
         public CookStep Step { get; private set; }
 
-        /// <summary>마지막 불 조리의 완성도(0~100%). 팬을 탭할 때 정해진다.</summary>
+        /// <summary>마지막 굽기의 완성도(0~100%). [꺼내기]를 누를 때 정해진다.</summary>
         public int LastQuality { get; private set; } = CookingJudge.FullQuality;
 
-        private readonly List<TrayItem> trayItems = new List<TrayItem>();
+        private static readonly string[] StepNames = { "재료 담기", "손질", "굽기", "완성" };
+        private static readonly string[] HeatNames = { "약불", "중불", "강불" };
+        private static readonly Color Dark = new Color32(0x37, 0x46, 0x58, 255);
+        private static readonly Color Muted = new Color32(0x6E, 0x64, 0x5A, 255);
+        private static readonly Color Faint = new Color32(0xA5, 0x9C, 0x92, 255);
+
         private readonly IngredientData[] bowl = new IngredientData[2];
         private KitchenTrays trays;
-        private float prepProgress;
-        private bool fireRunning;
-        private float fireTime;
-        private float doneness;
         private string panPet;
-        private int assistChance;
-        private float specialtySpeed;
-        private bool panPetFire; // 프라이팬 펫이 불 속성일 때만 화르륵(불 1.5배·굽기 가속)
-        private FlameEffect flame;
-        private Vector2 panHome;
-        private bool panHomeSaved;
-        private float stirTime;
-        private float stirAmount;
-        private bool useWok;
+        private bool panPetFire; // 프라이팬 펫이 불 속성일 때만 굽기 가속
+        private int assistChance; // 펫 조리 정확도: 아쉬운 완성도를 한 단계 올려 줄 확률(%)
+        private float specialtySpeed = 1f; // 펫 조리 속도 보정
+        private int prepCount;
+        private bool fireRunning;
+        private int heat = 1;
+        private float temp;
+        private float doneness;
+        private float scorchTime;
+        private float animTime;
+        private bool served;
+        private bool busy;
+        private List<IngredientAmount> confirmed = new List<IngredientAmount>();
 
-        // ---------- 에디터 빌드 ----------
+        // ---------- 에디터 빌드 (씬 빌더용 뼈대. 그림은 씬에서 연결) ----------
 
         public void Build()
         {
             var bg = gameObject.AddComponent<Image>();
-            bg.color = UiTheme.Panel;
+            bg.color = UiTheme.Wood;
 
-            // 상단 탭바
-            var bar = UiFactory.Box(transform, "TabBar", new Vector2(0, 470), new Vector2(1920, 70), UiTheme.Header, false);
-            string[] names = { "재료", "손질", "불 조리", "완성" };
+            // 위: 주문 칩 · 단계 바
+            var chip = UiFactory.Box(transform, "OrderChip", new Vector2(-656, 445), new Vector2(538, 88), UiTheme.Panel);
+            chip.raycastTarget = false;
+            customerFace = UiFactory.Circle(chip.transform, "Face", new Vector2(-225, 0), 68, UiTheme.Cream);
+            customerInitial = UiFactory.Label(customerFace.transform, "Initial", "?", 30, Vector2.zero, new Vector2(68, 68), UiTheme.Text);
+            UiFactory.Label(chip.transform, "Caption", "주문", 17, new Vector2(10, 18), new Vector2(380, 26), Muted, TextAlignmentOptions.Left);
+            orderText = UiFactory.Label(chip.transform, "Order", "", 21, new Vector2(10, -12), new Vector2(380, 34), Dark, TextAlignmentOptions.Left);
+            stepBar = UiFactory.Box(transform, "StepBar", new Vector2(-10, 434), new Vector2(778, 170), Color.white, false);
+            stepBar.raycastTarget = false;
             for (int i = 0; i < 4; i++)
             {
-                tabs[i] = UiFactory.Box(bar.transform, $"Tab{i + 1}", new Vector2(-840 + i * 150, 0), new Vector2(130, 40), UiTheme.Grey);
-                UiFactory.Label(tabs[i].transform, "Text", names[i], 20, Vector2.zero, new Vector2(130, 40), UiTheme.TextLight);
+                stepLabels[i] = UiFactory.Label(stepBar.transform, $"Label{i + 1}", StepNames[i], 19,
+                    new Vector2(-281.25f + 187.5f * i, -30), new Vector2(150, 30), Muted);
+                stepNumbers[i] = UiFactory.Label(stepBar.transform, $"Number{i + 1}", (i + 1).ToString(), 18,
+                    new Vector2(-281.25f + 187.5f * i, 22.5f), new Vector2(40, 40), Muted);
             }
-            noteButton = UiFactory.CreateButton(bar.transform, "NoteButton", "손님 노트 +", new Vector2(820, 0), new Vector2(200, 50),
-                UiTheme.Header, UiTheme.TextLight, 22);
+
+            // 오른쪽 패널 · 버튼 · 힌트
+            var panel = UiFactory.Box(transform, "Panel", new Vector2(630, 60), new Vector2(590, 700), UiTheme.Panel);
+            panel.raycastTarget = false;
+            panelTitle = UiFactory.Label(transform, "PanelTitle", "", 34, new Vector2(630, 357), new Vector2(520, 50), Dark);
+            panelDesc = UiFactory.Label(transform, "PanelDesc", "", 20, new Vector2(630, 283), new Vector2(520, 34), Muted);
+            nextButton = UiFactory.CreateButton(transform, "NextButton", "", new Vector2(725, -380), new Vector2(400, 100),
+                UiTheme.Orange, Color.white, 32);
+            nextLabel = nextButton.GetComponentInChildren<TMP_Text>();
+            subButton = UiFactory.CreateButton(transform, "SubButton", "", new Vector2(420, -380), new Vector2(170, 80),
+                UiTheme.Panel, Dark, 22);
+            subLabel = subButton.GetComponentInChildren<TMP_Text>();
+            var hint = UiFactory.Box(transform, "Hint", new Vector2(-310, -445), new Vector2(475, 75), UiTheme.Panel);
+            hint.raycastTarget = false;
+            hintText = UiFactory.Label(hint.transform, "Text", "", 21, Vector2.zero, new Vector2(430, 60), Dark, TextAlignmentOptions.Left);
 
             for (int i = 0; i < 4; i++)
             {
-                stations[i] = UiFactory.Stretch(transform, $"Station{i + 1}_{names[i]}", 0, 0, 70, 0).gameObject;
+                stations[i] = UiFactory.Stretch(transform, $"Station{i + 1}_{StepNames[i]}").gameObject;
+                stations[i].transform.SetSiblingIndex(1 + i); // 배경 바로 위, UI 아래
             }
             BuildIngredientStation(stations[0].transform);
             BuildPrepStation(stations[1].transform);
             BuildFireStation(stations[2].transform);
             BuildPlateStation(stations[3].transform);
+        }
 
-            // 손님 노트 팝업 (맨 위에 그려지도록 마지막에 만든다)
-            var popup = UiFactory.Box(transform, "NotePopup", new Vector2(620, 300), new Vector2(560, 220), Color.white, true, true);
-            noteText = UiFactory.Label(popup.transform, "Text", "", 26, Vector2.zero, new Vector2(520, 200), UiTheme.Text);
-            notePopup = popup.gameObject;
-            notePopup.SetActive(false);
+        private Image Tool(Transform root, string name, Vector2 pos, Vector2 size)
+        {
+            var img = UiFactory.Box(root, name, pos, size, Color.white, false);
+            img.raycastTarget = false;
+            img.preserveAspect = true;
+            return img;
+        }
+
+        private static Image Food(Transform parent, string name, Vector2 pos, float size)
+        {
+            var img = UiFactory.Rect(parent, name, pos, new Vector2(size, size)).gameObject.AddComponent<Image>();
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            return img;
         }
 
         private void BuildIngredientStation(Transform root)
         {
-            trayRoot = UiFactory.Rect(root, "Tray", new Vector2(-440, 40), new Vector2(760, 220));
-            var layout = trayRoot.gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.spacing = 24;
-            layout.childAlignment = TextAnchor.MiddleLeft;
-            layout.childControlWidth = false;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = false;
-
-            trayTemplate = UiFactory.CreateButton(trayRoot, "TrayItemTemplate", "", Vector2.zero, new Vector2(180, 200),
-                Color.white, UiTheme.Text, 26, false, true);
-            var label = trayTemplate.GetComponentInChildren<TMP_Text>();
-            label.rectTransform.anchoredPosition = new Vector2(0, 60);
-            label.alignment = TextAlignmentOptions.Center;
-            UiFactory.Label(trayTemplate.transform, "Count", "×0", 22, new Vector2(0, -40), new Vector2(160, 40), UiTheme.Header);
-            UiFactory.Label(trayTemplate.transform, "Hint", "", 16, new Vector2(0, -78), new Vector2(170, 30), UiTheme.Grey);
-
-            var locked = UiFactory.Box(trayRoot, "TrayLocked", Vector2.zero, new Vector2(180, 200), UiTheme.Locked, true, true);
-            UiFactory.Label(locked.transform, "Text", "잠김", 26, Vector2.zero, new Vector2(160, 40), UiTheme.Grey);
-
-            trayPetText = UiFactory.Tag(root, "TrayPet", "펫: 비면 창고에서 자동 보충", new Vector2(-600, -180), 420);
-
-            // 그릇
-            var bowlImg = UiFactory.Box(root, "Bowl", new Vector2(420, 40), new Vector2(520, 320), Color.white, true, true);
-            UiFactory.Label(bowlImg.transform, "Title", "그릇", 30, new Vector2(0, 120), new Vector2(200, 50), UiTheme.Text);
+            Tool(root, "Bowl", new Vector2(-310, 50), new Vector2(660, 656));
+            bowlFood[0] = Food(root, "BowlFood1", new Vector2(-310, 60), 260);
+            bowlFood[1] = Food(root, "BowlFood2", new Vector2(-220, 60), 210);
             for (int i = 0; i < 2; i++)
             {
-                bowlSlots[i] = UiFactory.CreateButton(bowlImg.transform, $"BowlSlot{i + 1}", "+", new Vector2(-110 + i * 220, -20),
-                    new Vector2(170, 170), UiTheme.Panel, UiTheme.Text, 30, true, true);
+                bowlSlots[i] = UiFactory.CreateButton(root, $"BowlSlot{i + 1}", "", new Vector2(-372.5f + 100 * i, -300),
+                    new Vector2(80, 80), UiTheme.Panel, Dark, 20, true);
+                bowlSlotIcons[i] = Food(bowlSlots[i].transform, "Icon", Vector2.zero, 52);
             }
-            cookNowButton = UiFactory.CreateButton(root, "CookStartButton", "조리 시작", new Vector2(420, -250),
-                new Vector2(300, 70), UiTheme.Green, UiTheme.TextLight, 28);
+            bowlCountText = UiFactory.Label(root, "BowlCount", "담은 재료 0 / 2", 24, new Vector2(-60, -300),
+                new Vector2(260, 40), Dark, TextAlignmentOptions.Left);
+
+            float[] xs = { 450f, 633.75f, 817.5f };
+            for (int i = 0; i < 3; i++)
+            {
+                var b = UiFactory.CreateButton(root, $"TrayCard{i + 1}", "", new Vector2(xs[i], 150), new Vector2(165, 160),
+                    UiTheme.Panel, Dark, 19);
+                var card = new TrayCard { button = b, background = (Image)b.targetGraphic };
+                card.icon = Food(b.transform, "Icon", new Vector2(0, 12.5f), 78);
+                card.nameText = b.GetComponentInChildren<TMP_Text>();
+                card.nameText.rectTransform.anchoredPosition = new Vector2(0, -52.5f);
+                card.nameText.rectTransform.sizeDelta = new Vector2(160, 30);
+                var badge = UiFactory.Box(b.transform, "Badge", new Vector2(41, 54), new Vector2(68, 33), UiTheme.Header);
+                badge.raycastTarget = false;
+                card.badge = badge.gameObject;
+                card.badgeText = UiFactory.Label(badge.transform, "Text", "×0", 18, Vector2.zero, new Vector2(68, 33), Color.white);
+                card.hintText = UiFactory.Label(root, $"TrayHint{i + 1}", "", 17, new Vector2(xs[i], 48), new Vector2(170, 28), Muted);
+                trayCards[i] = card;
+            }
+            trayPetText = UiFactory.Label(root, "TrayPet", "", 19, new Vector2(630, -40), new Vector2(520, 60), Muted);
         }
 
         private void BuildPrepStation(Transform root)
         {
-            var board = UiFactory.Box(root, "CuttingBoard", new Vector2(-120, 60), new Vector2(900, 440), UiTheme.Wood, true, true);
+            var board = Tool(root, "Board", new Vector2(-310, 25), new Vector2(1060, 691));
+            board.raycastTarget = true;
             boardButton = board.gameObject.AddComponent<Button>();
-            boardButton.targetGraphic = board;
-            for (int i = 0; i < 3; i++)
-            {
-                UiFactory.Circle(board.transform, $"Piece{i + 1}", new Vector2(-220 + i * 220, -10), 160, Color.white, true).raycastTarget = false;
-            }
-            var knife = UiFactory.Box(root, "Knife", new Vector2(520, 60), new Vector2(50, 440), UiTheme.Grey, true, true);
-            knife.raycastTarget = false;
-            prepGauge = UiFactory.Gauge(root, "PrepGauge", new Vector2(-120, -250), new Vector2(900, 30), UiTheme.Green);
+            boardButton.transition = Selectable.Transition.None;
+            boardFood[0] = Food(root, "BoardFood1", new Vector2(-310, -20), 230);
+            boardFood[1] = Food(root, "BoardFood2", new Vector2(-140, -20), 200);
+            tapGuide = UiFactory.Rect(root, "TapGuide", new Vector2(137.5f, -87.5f), new Vector2(215, 215)).gameObject;
+            tapGuide.AddComponent<Image>().raycastTarget = false;
+            UiFactory.Label(tapGuide.transform, "Text", "탭! 탭!", 26, new Vector2(0, -100), new Vector2(200, 40), Dark);
+
+            prepIcons[0] = Food(root, "PrepIcon1", new Vector2(630, 135), 137);
+            prepIcons[1] = Food(root, "PrepIcon2", new Vector2(700, 135), 120);
+            UiFactory.Label(root, "PrepLabel", "칼질", 22, new Vector2(485, -3), new Vector2(200, 34), Dark, TextAlignmentOptions.Left);
+            prepCountText = UiFactory.Label(root, "PrepCount", "0 / 4", 22, new Vector2(775, -3), new Vector2(200, 34), Dark,
+                TextAlignmentOptions.Right);
+            var barBg = UiFactory.Box(root, "PrepBar", new Vector2(630, -46), new Vector2(510, 52.5f), UiTheme.Grey, false);
+            barBg.raycastTarget = false;
+            prepFill = UiFactory.Box(barBg.transform, "Fill", Vector2.zero, new Vector2(510, 52.5f), UiTheme.Orange, false);
+            prepFill.type = Image.Type.Filled;
+            prepFill.fillMethod = Image.FillMethod.Horizontal;
+            prepFill.raycastTarget = false;
+            var tag = UiFactory.Box(root, "PrepDoneTag", new Vector2(630, -144), new Vector2(440, 122), UiTheme.Green, false);
+            tag.raycastTarget = false;
+            UiFactory.Label(tag.transform, "Text", "손질 완료! 깔끔하게 잘렸어요", 21, Vector2.zero, new Vector2(400, 50), Color.white);
+            prepDoneTag = tag.gameObject;
         }
 
         private void BuildFireStation(Transform root)
         {
-            var pan = UiFactory.Circle(root, "Pan", new Vector2(-420, 40), 440, UiTheme.Pan, true);
-            panButton = pan.gameObject.AddComponent<Button>();
-            panButton.targetGraphic = pan;
-            var handle = UiFactory.Box(root, "Handle", new Vector2(-90, 40), new Vector2(260, 50), UiTheme.Header, true);
-            handle.raycastTarget = false;
+            Tool(root, "Pan", new Vector2(-260, 17.5f), new Vector2(985, 745));
+            panFood[0] = Food(root, "PanFood1", new Vector2(-394, 27), 200);
+            panFood[1] = Food(root, "PanFood2", new Vector2(-314, -20), 180);
+            var tag = UiFactory.Box(root, "FireStatus", new Vector2(-310, 345), new Vector2(520, 122), UiTheme.Green, false);
+            tag.raycastTarget = false;
+            fireStatusText = UiFactory.Label(tag.transform, "Text", "", 21, Vector2.zero, new Vector2(480, 50), Color.white);
 
-            var panel = UiFactory.Box(root, "TimingPanel", new Vector2(480, 60), new Vector2(560, 440), Color.white, true, true);
-            timingTrack = UiFactory.Box(panel.transform, "TimingTrack", new Vector2(-40, 130), new Vector2(400, 34), UiTheme.Grey).rectTransform;
-            UiFactory.Box(timingTrack, "GoodZone", new Vector2(60, 0), new Vector2(90, 34), UiTheme.Green);
-            timingMarker = UiFactory.Box(timingTrack, "Marker", Vector2.zero, new Vector2(10, 56), UiTheme.Line, false).rectTransform;
+            UiFactory.Box(root, "Thermometer", new Vector2(433.75f, 52.5f), new Vector2(122.5f, 440), Color.white, false).raycastTarget = false;
+            var needle = UiFactory.Box(root, "Needle", new Vector2(446.25f, 0), new Vector2(87.5f, 30), Dark, false);
+            needle.raycastTarget = false;
+            thermoNeedle = needle.rectTransform;
+            UiFactory.Label(root, "TempLabel", "온도", 17, new Vector2(433.75f, -182), new Vector2(100, 26), Muted);
 
-            var gaugeBg = UiFactory.Box(panel.transform, "Doneness", new Vector2(220, -20), new Vector2(40, 320), UiTheme.Grey);
-            var fill = UiFactory.Box(gaugeBg.transform, "Fill", Vector2.zero, Vector2.zero, new Color(0.85f, 0.2f, 0.2f));
-            donenessGauge = fill.rectTransform;
-            donenessGauge.anchorMin = Vector2.zero;
-            donenessGauge.anchorMax = Vector2.one;
-            donenessGauge.offsetMin = donenessGauge.offsetMax = Vector2.zero;
-            donenessGauge.pivot = new Vector2(0.5f, 0f);
-            donenessGauge.localScale = new Vector3(1f, 0f, 1f);
+            UiFactory.Box(root, "RingBg", new Vector2(690, 142.5f), new Vector2(225, 225), Color.white, false).raycastTarget = false;
+            donenessFill = UiFactory.Box(root, "RingFill", new Vector2(690, 142.5f), new Vector2(225, 225), UiTheme.Orange, false);
+            donenessFill.type = Image.Type.Filled;
+            donenessFill.fillMethod = Image.FillMethod.Radial360;
+            donenessFill.fillOrigin = (int)Image.Origin360.Top;
+            donenessFill.fillClockwise = true;
+            donenessFill.raycastTarget = false;
+            donenessText = UiFactory.Label(root, "RingValue", "0%", 34, new Vector2(690, 152.5f), new Vector2(160, 44), Dark);
+            UiFactory.Label(root, "RingLabel", "익힘", 18, new Vector2(690, 115), new Vector2(120, 26), Muted);
+            UiFactory.Label(root, "Target", "목표 80~95%", 19, new Vector2(690, 40), new Vector2(240, 28), Muted);
+            UiFactory.Label(root, "BurnNote", "타기 시작: 100%", 16, new Vector2(690, 10), new Vector2(240, 26), Faint);
 
-            firePetText = UiFactory.Label(root, "PetText", "", 40, new Vector2(620, 340), new Vector2(400, 80), UiTheme.Pink);
+            UiFactory.Box(root, "HeatBar", new Vector2(630, -225), new Vector2(555, 135), UiTheme.Panel, false).raycastTarget = false;
+            var sel = UiFactory.Box(root, "HeatSelection", new Vector2(630, -225), new Vector2(158.3f, 65), UiTheme.Orange, false);
+            sel.raycastTarget = false;
+            heatSelection = sel.rectTransform;
+            for (int i = 0; i < 3; i++)
+            {
+                heatButtons[i] = UiFactory.CreateButton(root, $"Heat{i + 1}", HeatNames[i], new Vector2(630 + (i - 1) * 163.3f, -225),
+                    new Vector2(163.3f, 70), Color.clear, Dark, 22, false);
+                heatButtons[i].transition = Selectable.Transition.None;
+            }
         }
 
         private void BuildPlateStation(Transform root)
         {
-            var plate = UiFactory.Circle(root, "Plate", new Vector2(-380, 40), 460, Color.white, true);
-            plate.raycastTarget = false;
-            var food = UiFactory.Circle(plate.transform, "Food", Vector2.zero, 300, new Color(0.97f, 0.82f, 0.7f), true);
-            food.raycastTarget = false;
-            dishText = UiFactory.Label(plate.transform, "DishName", "", 30, Vector2.zero, new Vector2(280, 120), UiTheme.Text);
+            var glow = UiFactory.Box(root, "Glow", new Vector2(-310, 25), new Vector2(800, 800), new Color(1f, 0.9f, 0.67f, 0.59f), false);
+            glow.raycastTarget = false;
+            Tool(root, "Plate", new Vector2(-310, 37.5f), new Vector2(735, 733));
+            dishIcon = Food(root, "DishIcon", new Vector2(-310, 45), 420);
 
-            var stats = UiFactory.Box(root, "StatsBox", new Vector2(420, 180), new Vector2(440, 160), Color.white, true, true);
-            statsText = UiFactory.Label(stats.transform, "Text", "", 30, Vector2.zero, new Vector2(420, 150), UiTheme.Text);
-            var badge = UiFactory.Box(root, "NewBadge", new Vector2(420, 50), new Vector2(440, 64), UiTheme.Pink);
-            UiFactory.Label(badge.transform, "Text", "도감 NEW", 28, Vector2.zero, new Vector2(440, 64), UiTheme.TextLight);
+            var badge = UiFactory.Box(root, "NewBadge", new Vector2(630, 265), new Vector2(332.5f, 115), UiTheme.Orange, false);
+            badge.raycastTarget = false;
+            UiFactory.Label(badge.transform, "Text", "NEW  레시피 도감 등록", 19, Vector2.zero, new Vector2(300, 40), Color.white);
             newBadge = badge.gameObject;
-            plateReactionText = UiFactory.Label(root, "Reaction", "", 28, new Vector2(420, -140), new Vector2(560, 120), UiTheme.Header);
-            retryButton = UiFactory.CreateButton(root, "RetryButton", "다시 조리", new Vector2(-380, -280), new Vector2(240, 64),
-                UiTheme.Panel, UiTheme.Text, 26, false, true);
+            dishText = UiFactory.Label(root, "DishName", "", 42, new Vector2(630, 165), new Vector2(520, 56), Dark);
+            for (int i = 0; i < 3; i++)
+            {
+                stars[i] = UiFactory.Box(root, $"Star{i + 1}", new Vector2(567.5f + 62.5f * i, 86), new Vector2(67.5f, 67.5f), UiTheme.Orange, false);
+                stars[i].raycastTarget = false;
+            }
+            qualityText = UiFactory.Label(root, "Quality", "", 24, new Vector2(630, 15), new Vector2(400, 34), Dark);
+            ingredientRow = UiFactory.Rect(root, "IngredientRow", new Vector2(630, -70), new Vector2(520, 60));
+            plateReactionText = UiFactory.Label(root, "Reaction", "", 20, new Vector2(630, -165), new Vector2(520, 80), Muted);
         }
 
         // ---------- 런타임 ----------
 
-        /// <summary>
-        /// 상단 바가 디자인 그림(일차·만족도·코인 칸)이면 예전 바(70)보다 아래까지 내려온다.
-        /// 그만큼 탭 바와 조리 화면을 내려서 겹치지 않게 한다 (씬을 다시 만들 필요 없음).
-        /// </summary>
-        private void MoveBelowHeaderArt()
-        {
-            float shift = HeaderBarView.ArtBottom - HeaderBarView.ClassicHeight;
-            if (shift <= 0f || RestaurantHudArt.Load() == null) return;
-
-            // 탭 바(손님 노트 버튼 포함)와 손님 노트 팝업은 그대로 내린다
-            foreach (var name in new[] { "TabBar", "NotePopup" })
-            {
-                if (transform.Find(name) is RectTransform rt) rt.anchoredPosition -= new Vector2(0, shift);
-            }
-            // 조리 단계 화면은 위쪽만 줄인다 (아래 끝은 그대로)
-            foreach (var station in stations)
-            {
-                if (station != null && station.transform is RectTransform st) st.offsetMax -= new Vector2(0, shift);
-            }
-        }
-
         private void Awake()
         {
-            UiFactory.HideByName(transform, "TrayNote", "BowlNote", "HowTo", "GaugeNote", "PanNote",
-                "TimingNote", "DonenessNote", "ServeNote");
-            MoveBelowHeaderArt();
-            trayTemplate.gameObject.SetActive(false);
-            noteButton.onClick.AddListener(() => notePopup.SetActive(!notePopup.activeSelf));
+            nextButton.onClick.AddListener(OnNext);
+            subButton.onClick.AddListener(OnSub);
+            for (int i = 0; i < trayCards.Length; i++)
+            {
+                int captured = i;
+                trayCards[i].button.onClick.AddListener(() => TapTray(captured));
+            }
             for (int i = 0; i < bowlSlots.Length; i++)
             {
                 int captured = i;
                 bowlSlots[i].onClick.AddListener(() => RemoveFromBowl(captured));
             }
-            cookNowButton.onClick.AddListener(ConfirmIngredients);
-            cookNowButton.GetComponentInChildren<TMP_Text>().text = "조리 시작"; // 예전에 만든 씬도 이름이 바뀌도록
             boardButton.onClick.AddListener(TapBoard);
-            panButton.onClick.AddListener(TapPan);
-            retryButton.onClick.AddListener(() => RetryPressed?.Invoke());
+            for (int i = 0; i < heatButtons.Length; i++)
+            {
+                int captured = i;
+                heatButtons[i].onClick.AddListener(() => SetHeat(captured));
+            }
         }
 
         /// <summary>조리 화면 진입. 재료는 주방 트레이에서 꺼낸다.</summary>
@@ -301,12 +396,15 @@ namespace Farm.UI
             trays = kitchenTrays;
             trays.Changed += RefreshIngredients;
             panPet = panPetName;
+            panPetFire = panPetName != null && panPetIsFire;
             assistChance = panPet == null ? 0 : cookingAccuracy;
             specialtySpeed = panPet == null ? 1f : 1f + cookingSpeedPercent / 100f;
-            panPetFire = panPetName != null && panPetIsFire;
-            noteText.text = $"{order.Customer.DisplayName}\n{OrderTexts.Bubble(order)}";
-            notePopup.SetActive(false);
-            BuildTray();
+            orderText.text = OrderTexts.Bubble(order);
+            var portrait = order.Customer.Portrait;
+            customerFace.sprite = portrait;
+            customerFace.color = portrait != null ? Color.white : UiTheme.Cream;
+            customerInitial.text = portrait != null ? string.Empty : UiFactory.FirstLetter(order.Customer.DisplayName);
+            BindTrays();
             ShowStep(CookStep.Ingredients);
         }
 
@@ -319,169 +417,180 @@ namespace Farm.UI
         public void ShowStep(CookStep step)
         {
             Step = step;
+            busy = false;
             for (int i = 0; i < stations.Length; i++) stations[i].SetActive(i == (int)step);
-            for (int i = 0; i < tabs.Length; i++)
+            if (stepBarSprites != null && (int)step < stepBarSprites.Length && stepBarSprites[(int)step] != null)
+                stepBar.sprite = stepBarSprites[(int)step];
+            for (int i = 0; i < stepLabels.Length; i++)
             {
-                tabs[i].color = i < (int)step ? UiTheme.Green : (i == (int)step ? UiTheme.Orange : UiTheme.Grey);
+                stepLabels[i].fontStyle = i == (int)step ? FontStyles.Bold : FontStyles.Normal;
+                stepLabels[i].color = i <= (int)step ? Dark : Muted;
+                if (stepNumbers != null && i < stepNumbers.Length && stepNumbers[i] != null)
+                {
+                    stepNumbers[i].text = (i + 1).ToString();
+                    stepNumbers[i].color = i == (int)step ? Color.white : Muted;
+                    stepNumbers[i].gameObject.SetActive(i >= (int)step); // 지난 단계는 체크 표시(그림)
+                }
             }
+            subButton.gameObject.SetActive(step == CookStep.Ingredients || step == CookStep.Plate);
+            nextButton.gameObject.SetActive(true);
 
             switch (step)
             {
                 case CookStep.Ingredients:
+                    SetPanel("재료 담기", "트레이를 탭해서 볼에 담아요");
+                    nextLabel.text = "손질하기 ›";
+                    subLabel.text = "비우기";
+                    hintText.text = "같은 재료를 2개 담으면 다른 요리가 돼요";
                     bowl[0] = bowl[1] = null;
                     RefreshIngredients();
                     break;
                 case CookStep.Prep:
-                    prepProgress = 0f;
-                    SetScaleX(prepGauge, 0f);
+                    SetPanel("재료 손질", "도마를 탭해서 썰어요");
+                    nextLabel.text = "굽기 ›";
+                    hintText.text = "도마를 톡톡 탭해서 썰어요";
+                    prepCount = 0;
+                    ShowFood(boardFood, confirmed);
+                    Place(boardFood, new Vector2(-330, -30), FoodCount(), 150f, 240f, 200f);
+                    ShowFood(prepIcons, confirmed);
+                    Place(prepIcons, new Vector2(630, 135), FoodCount(), 70f, 137f, 115f);
+                    RefreshPrep();
                     break;
                 case CookStep.Fire:
-                    fireTime = 0f;
+                    SetPanel("불 조절", "온도를 초록 구간에 맞춰요");
+                    nextLabel.text = "꺼내기";
+                    hintText.text = panPetFire ? $"{panPet} 화르륵! 불을 봐 줘서 빨리 익어요"
+                        : panPet != null ? $"{panPet}이(가) 지켜보고 있어요"
+                        : "너무 오래 두면 타요! 80% 넘으면 꺼내세요";
+                    ShowFood(panFood, confirmed);
+                    Place(panFood, new Vector2(-394, 25), FoodCount(), 75f, 210f, 175f);
+                    temp = 0.15f;
                     doneness = 0f;
+                    scorchTime = 0f;
                     fireRunning = true;
-                    stirTime = 0f;
                     LastQuality = CookingJudge.FullQuality;
-                    donenessGauge.localScale = new Vector3(1f, 0f, 1f);
-                    firePetText.text = panPetFire ? $"{panPet} 화르륵! 굽기 가속"
-                        : panPet != null ? $"{panPet} 조리 보정 {assistChance}%"
-                        : "익을 때까지 기다려요";
-                    ApplyCookware();
+                    SetHeat(1);
+                    RefreshFire();
+                    break;
+                case CookStep.Plate:
+                    SetPanel("완성!", string.Empty);
+                    nextLabel.text = "서빙하기";
+                    subLabel.text = "다시 만들기";
+                    hintText.text = "서빙하면 손님 반응을 볼 수 있어요";
                     break;
             }
         }
 
-
-        /// <summary>불 조리 도구 선택: 국물 요리는 웍, 나머지는 프라이팬.</summary>
-        public void SetCookware(bool wok) => useWok = wok;
-
-        /// <summary>도형 팬(원 + 손잡이)을 숨기고 도구 그림을 올린다. 그림이 없으면 도형 그대로.</summary>
-        private void ApplyCookware()
-        {
-            var sprite = useWok ? KitchenArt.Wok : KitchenArt.FryingPan;
-            var panShape = panButton.targetGraphic as Image;
-            if (panShape != null)
-            {
-                panShape.color = sprite != null ? Color.clear : UiTheme.Pan; // 투명해도 탭은 받는다
-                var outline = panShape.GetComponent<Outline>();
-                if (outline != null) outline.enabled = sprite == null;
-            }
-            var handle = panButton.transform.parent.Find("Handle");
-            if (handle != null) handle.gameObject.SetActive(sprite == null);
-            UiFactory.SetIcon(panButton.transform, "CookwareIcon", sprite, new Vector2(70, -10), 600);
-            ApplyHand(sprite != null);
-            EnsureFlame();
-            UpdateFlame();
-        }
-
-        /// <summary>
-        /// 손잡이를 잡은 손. 팬의 자식이라 볶을 때 같이 움직인다.
-        /// 팬과 웍은 손잡이 끝 위치가 달라서 따로 맞춘다 (도구 그림 600px 기준 좌표).
-        /// </summary>
-        private void ApplyHand(bool hasCookwareArt)
-        {
-            var handSprite = hasCookwareArt ? KitchenArt.Hand : null;
-            var pos = useWok ? new Vector2(305, -205) : new Vector2(285, -165);
-            var hand = UiFactory.SetIcon(panButton.transform, "Hand", handSprite, pos, 150);
-            if (hand == null) return;
-            hand.rectTransform.anchoredPosition = pos;
-            hand.rectTransform.localRotation = Quaternion.Euler(0, 0, useWok ? -28f : -32f);
-            hand.transform.SetAsLastSibling(); // 도구 그림 위에
-        }
-
-        /// <summary>팬·웍 밑 가스불. 팬보다 먼저 그려서 팬 뒤로 불꽃이 올라오게 한다.</summary>
-        private void EnsureFlame()
-        {
-            if (flame != null) return;
-            var station = panButton.transform.parent;
-            // 도구 그림의 몸통 가운데(x≈-400) 아래, 몸통 밑면보다 조금 낮은 곳에 밑동을 둔다
-            flame = FlameEffect.Create(station, "Flame", new Vector2(-400, -120), 300);
-            if (flame != null) flame.transform.SetSiblingIndex(panButton.transform.GetSiblingIndex());
-        }
-
-        /// <summary>불 세기: 꺼짐(조리 끝) / 약불(다 익음) / 화르륵(펫) / 보통.</summary>
-        private void UpdateFlame()
-        {
-            if (flame == null) return;
-            float intensity = !fireRunning ? 0f : doneness >= 1f ? 0.45f : panPetFire ? 1.5f : 1f;
-            flame.SetIntensity(intensity);
-        }
+        /// <summary>예전 호환용. 지금은 굽기 도구가 하나(팬 그림)라 쓰지 않는다.</summary>
+        public void SetCookware(bool wok) { }
 
         /// <summary>완성 단계 표시. reaction은 서빙 후 채운다.</summary>
         public void ShowPlate(RecipeData recipe, float seconds, bool isNew)
         {
             ShowStep(CookStep.Plate);
+            served = false;
             dishText.text = recipe != null ? recipe.DisplayName : "정체불명의 요리";
-            // 요리 그림이 있으면 접시 위에 올리고 이름은 아래로 내린다
-            var dishIcon = recipe != null ? recipe.Icon : null;
-            UiFactory.SetIcon(dishText.transform.parent, "DishIcon", dishIcon, new Vector2(0, 30), 320);
-            dishText.transform.SetAsLastSibling();
-            dishText.rectTransform.anchoredPosition = dishIcon != null ? new Vector2(0, -175) : Vector2.zero;
-            int s = Mathf.FloorToInt(seconds);
-            statsText.text = $"조리 {s / 60}:{s % 60:00}\n완성도 {LastQuality}%";
+            var icon = recipe != null ? recipe.Icon : null;
+            dishIcon.sprite = icon;
+            dishIcon.gameObject.SetActive(icon != null);
             newBadge.SetActive(isNew);
-            plateReactionText.text = string.Empty;
-            retryButton.interactable = true;
+            int starCount = recipe == null ? 0 : LastQuality >= qualityInZone ? 3 : LastQuality >= qualityNear ? 2 : 1;
+            for (int i = 0; i < stars.Length; i++) stars[i].sprite = i < starCount ? starOn : starOff;
+            qualityText.text = $"완성도 {LastQuality}%";
+            BuildIngredientRow();
+            plateReactionText.color = Muted;
+            plateReactionText.fontSize = 20;
+            plateReactionText.text = "손님이 원한 요리가 맞을까요?";
+            nextButton.interactable = true;
+            subButton.interactable = true;
         }
 
         public void ShowServed(string reaction)
         {
+            served = true;
+            plateReactionText.color = Dark;
+            plateReactionText.fontSize = 28;
             plateReactionText.text = reaction;
-            retryButton.interactable = false;
+            nextButton.interactable = false;
+            subButton.interactable = false;
+        }
+
+        private void SetPanel(string title, string desc)
+        {
+            panelTitle.text = title;
+            panelDesc.text = desc;
+        }
+
+        private void OnNext()
+        {
+            if (busy) return;
+            switch (Step)
+            {
+                case CookStep.Ingredients: ConfirmIngredients(); break;
+                case CookStep.Prep:
+                    if (prepCount < prepTaps) return;
+                    busy = true;
+                    StartCoroutine(AfterDelay(() => PrepFinished?.Invoke()));
+                    break;
+                case CookStep.Fire: TakeOut(); break;
+                case CookStep.Plate:
+                    if (served) return;
+                    busy = true;
+                    nextButton.interactable = false;
+                    subButton.interactable = false;
+                    ServePressed?.Invoke();
+                    break;
+            }
+        }
+
+        private void OnSub()
+        {
+            if (busy) return;
+            if (Step == CookStep.Ingredients)
+            {
+                bowl[0] = bowl[1] = null;
+                RefreshIngredients();
+            }
+            else if (Step == CookStep.Plate && !served)
+            {
+                RetryPressed?.Invoke();
+            }
         }
 
         private void Update()
         {
-            UpdateFlame();
-            UpdateStir();
-            if (Step != CookStep.Fire || !fireRunning) return;
-            fireTime += Time.deltaTime;
-
-            // 타이밍 바는 움직이기만 한다 (판정은 다음 단계)
-            float half = timingTrack.rect.width * 0.5f;
-            float x = Mathf.PingPong(fireTime * markerSpeed, 1f) * 2f * half - half;
-            timingMarker.anchoredPosition = new Vector2(x, 0f);
-
-            // 익힘: 보통은 fireDuration초, 불 속성 펫이 있으면 petFireSpeed배 빠르게
-            float speed = (panPetFire ? petFireSpeed : 1f) * specialtySpeed;
-            doneness = Mathf.Clamp01(doneness + Time.deltaTime * speed / Mathf.Max(0.1f, fireDuration));
-            donenessGauge.localScale = new Vector3(1f, doneness, 1f);
-            if (doneness >= 1f && panPet == null) firePetText.text = "다 익었어요! 팬을 탭하세요";
-            if (doneness >= 1f && panPet != null) firePetText.text = $"{panPet}: 다 익었어! 팬을 탭해";
-        }
-
-        // ----- 1. 재료 -----
-
-        private void BuildTray()
-        {
-            var lockedSlot = trayRoot.Find("TrayLocked");
-            if (lockedSlot != null) lockedSlot.gameObject.SetActive(trays.Trays.Count < 3);
-            foreach (var item in trayItems) Destroy(item.button.gameObject);
-            trayItems.Clear();
-
-            for (int i = 0; i < trays.Trays.Count; i++)
+            animTime += Time.deltaTime;
+            if (Step == CookStep.Fire) UpdateFire();
+            if (Step == CookStep.Prep && tapGuide != null)
             {
-                var button = Instantiate(trayTemplate, trayRoot);
-                button.gameObject.SetActive(true);
-                button.transform.SetSiblingIndex(trayItems.Count + 1); // 템플릿(0) 다음, 잠김 칸 앞
-                var texts = button.GetComponentsInChildren<TMP_Text>(true);
-                var item = new TrayItem { button = button, trayIndex = i, nameText = texts[0], countText = texts[1],
-                    hintText = texts.Length > 2 ? texts[2] : null };
-                item.nameText.text = trays.Trays[i].Ingredient.DisplayName;
-                UiFactory.SetIcon(button.transform, "Icon", trays.Trays[i].Ingredient.Icon, new Vector2(0, 12), 96);
-                int captured = i;
-                button.onClick.AddListener(() => TapTray(captured));
-                trayItems.Add(item);
+                float s = 1f + Mathf.Sin(animTime * 6f) * 0.06f;
+                tapGuide.transform.localScale = new Vector3(s, s, 1f);
             }
-
-            int pets = 0;
-            foreach (var t in trays.Trays) if (t.HasPet) pets++;
-            trayPetText.text = pets > 0 ? "자동 보충 실패 시 빈 트레이를 탭하세요" : "펫 없음: 비면 탭해서 직접 채우기";
         }
 
-        /// <summary>트레이 탭: 재료가 있으면 그릇에 담고, 비었으면 창고에서 채운다.</summary>
+        // ----- 1. 재료 담기 -----
+
+        private void BindTrays()
+        {
+            int pets = 0;
+            for (int i = 0; i < trayCards.Length; i++)
+            {
+                bool has = trays != null && i < trays.Trays.Count;
+                var card = trayCards[i];
+                card.icon.sprite = has ? trays.Trays[i].Ingredient.Icon : null;
+                card.icon.gameObject.SetActive(has && card.icon.sprite != null);
+                card.nameText.text = has ? trays.Trays[i].Ingredient.DisplayName : "잠김";
+                card.badge.SetActive(has);
+                if (has && trays.Trays[i].HasPet) pets++;
+            }
+            trayPetText.text = pets > 0
+                ? "펫이 있는 트레이는 비면 창고에서 자동으로 채워요"
+                : "트레이가 비면 탭해서 창고에서 채워요";
+        }
+
         private void TapTray(int index)
         {
-            if (Step != CookStep.Ingredients) return;
+            if (Step != CookStep.Ingredients || trays == null || index >= trays.Trays.Count) return;
             var tray = trays.Trays[index];
             if (Available(index) > 0)
             {
@@ -497,7 +606,7 @@ namespace Farm.UI
             {
                 if (bowl[i] != null) continue;
                 bowl[i] = ingredient;
-                RefreshIngredients(); // 다 차도 자동으로 넘어가지 않는다. [조리 시작]을 눌러야 넘어간다.
+                RefreshIngredients();
                 return;
             }
         }
@@ -512,10 +621,10 @@ namespace Farm.UI
 
         private void ConfirmIngredients()
         {
-            if (Step != CookStep.Ingredients) return;
             var picked = PickedFromBowl();
             if (picked.Count == 0) return;
-            cookNowButton.gameObject.SetActive(false); // 연타 방지
+            busy = true;
+            confirmed = picked;
             StartCoroutine(AfterDelay(() => IngredientsConfirmed?.Invoke(picked)));
         }
 
@@ -529,7 +638,7 @@ namespace Farm.UI
             return picked;
         }
 
-        /// <summary>트레이에 남은 것 중 아직 그릇에 담지 않은 개수.</summary>
+        /// <summary>트레이에 남은 것 중 아직 볼에 담지 않은 개수.</summary>
         private int Available(int trayIndex)
         {
             var tray = trays.Trays[trayIndex];
@@ -541,113 +650,233 @@ namespace Farm.UI
         private void RefreshIngredients()
         {
             if (trays == null) return;
-            foreach (var item in trayItems)
+            for (int i = 0; i < trayCards.Length; i++)
             {
-                var tray = trays.Trays[item.trayIndex];
-                int left = Available(item.trayIndex);
-                int inWarehouse = trays.Warehouse.GetCount(tray.Ingredient);
-                item.countText.text = $"×{left} / {trays.Capacity}";
-                if (item.hintText != null)
+                var card = trayCards[i];
+                if (i >= trays.Trays.Count)
                 {
-                    item.hintText.text = tray.Amount == 0
-                        ? (inWarehouse > 0 ? "탭해서 채우기" : "창고 비었음")
-                        : $"창고 {inWarehouse}";
+                    card.background.sprite = cardEmpty;
+                    card.button.interactable = false;
+                    card.nameText.color = Faint;
+                    card.hintText.text = string.Empty;
+                    continue;
                 }
-                item.button.interactable = left > 0 || (tray.Amount == 0 && inWarehouse > 0);
+                var tray = trays.Trays[i];
+                int left = Available(i);
+                int inBowl = tray.Amount - left;
+                int inWarehouse = trays.Warehouse.GetCount(tray.Ingredient);
+                card.badgeText.text = $"×{left}";
+                card.background.sprite = inBowl > 0 ? cardSelected : left > 0 ? cardNormal : cardEmpty;
+                card.nameText.color = left > 0 || inBowl > 0 ? Dark : Faint;
+                card.icon.color = left > 0 || inBowl > 0 ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+                card.hintText.text = tray.Amount == 0
+                    ? (inWarehouse > 0 ? (tray.HasPet ? "펫이 채우는 중" : "탭해서 채우기") : "창고 비었음")
+                    : $"창고 {inWarehouse}";
+                card.button.interactable = left > 0 || (tray.Amount == 0 && inWarehouse > 0);
             }
-            for (int i = 0; i < bowlSlots.Length; i++)
+
+            int count = 0;
+            for (int i = 0; i < bowl.Length; i++)
             {
-                var label = bowlSlots[i].GetComponentInChildren<TMP_Text>();
-                var icon = bowl[i] != null ? bowl[i].Icon : null;
-                UiFactory.SetIcon(bowlSlots[i].transform, "Icon", icon, new Vector2(0, 10), 120);
-                label.text = bowl[i] == null ? "+" : (icon != null ? string.Empty : bowl[i].DisplayName);
-                ((Image)bowlSlots[i].targetGraphic).color = bowl[i] != null ? UiTheme.Cream : UiTheme.Panel;
+                bool has = bowl[i] != null;
+                if (has) count++;
+                var icon = has ? bowl[i].Icon : null;
+                bowlSlotIcons[i].sprite = icon;
+                bowlSlotIcons[i].gameObject.SetActive(icon != null);
+                ((Image)bowlSlots[i].targetGraphic).sprite = has ? slotFilled : slotEmpty;
+                var label = bowlSlots[i].GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.text = has && icon == null ? UiFactory.FirstLetter(bowl[i].DisplayName) : string.Empty;
             }
-            // 재료를 1개 이상 담으면 [조리 시작] 표시. 레시피에 없는 조합도 조리할 수 있다 (판정에서 실패).
-            if (Step == CookStep.Ingredients) cookNowButton.gameObject.SetActive(PickedFromBowl().Count > 0);
+            // 볼 안 그림: 1개면 가운데 크게, 2개면 나란히
+            for (int i = 0; i < bowlFood.Length; i++)
+            {
+                var icon = bowl[i] != null ? bowl[i].Icon : null;
+                bowlFood[i].sprite = icon;
+                bowlFood[i].gameObject.SetActive(icon != null);
+            }
+            Place(bowlFood, new Vector2(-310, 60), count, 95f, 260f, 210f);
+            bowlCountText.text = $"담은 재료 {count} / {bowl.Length}";
+            if (Step == CookStep.Ingredients) nextButton.interactable = count > 0;
         }
 
-        // ----- 2. 손질 (플레이어가 직접) -----
+        // ----- 2. 손질 -----
 
         private void TapBoard()
         {
-            if (Step != CookStep.Prep || prepProgress >= 1f) return;
-            prepProgress = Mathf.Min(1f, prepProgress + prepPerTap);
+            if (Step != CookStep.Prep || prepCount >= prepTaps) return;
+            prepCount++;
             BoardTapped?.Invoke();
-            SetScaleX(prepGauge, prepProgress);
-            if (prepProgress >= 1f) StartCoroutine(AfterDelay(() => PrepFinished?.Invoke()));
+            foreach (var f in boardFood) if (f.gameObject.activeSelf) f.transform.localScale = new Vector3(1.08f, 0.94f, 1f);
+            StartCoroutine(Settle(boardFood));
+            RefreshPrep();
         }
 
-        // ----- 3. 불 조리 -----
+        private void RefreshPrep()
+        {
+            prepFill.fillAmount = (float)prepCount / prepTaps;
+            prepCountText.text = $"{prepCount} / {prepTaps}";
+            bool done = prepCount >= prepTaps;
+            prepDoneTag.SetActive(done);
+            tapGuide.SetActive(!done);
+            nextButton.interactable = done;
+        }
 
-        private void TapPan()
+        // ----- 3. 굽기 -----
+
+        private void SetHeat(int index)
         {
             if (Step != CookStep.Fire || !fireRunning) return;
-            if (doneness < 1f) return; // 덜 익었으면 아직 못 꺼낸다
-            fireRunning = false;
-            LastQuality = MeasureQuality();
-            if (LastQuality < qualityInZone && assistChance > 0 && UnityEngine.Random.Range(0, 100) < assistChance)
+            heat = Mathf.Clamp(index, 0, 2);
+            var p = heatSelection.anchoredPosition;
+            heatSelection.anchoredPosition = new Vector2(((RectTransform)heatButtons[heat].transform).anchoredPosition.x, p.y);
+            for (int i = 0; i < heatButtons.Length; i++)
             {
-                LastQuality = LastQuality < qualityNear ? qualityNear : qualityInZone;
-                firePetText.text = $"{panPet} 도움! 완성도 {LastQuality}%";
+                var t = heatButtons[i].GetComponentInChildren<TMP_Text>();
+                if (t != null) t.fontStyle = i == heat ? FontStyles.Bold : FontStyles.Normal;
             }
-            else firePetText.text = LastQuality >= qualityInZone ? "딱 좋은 타이밍!" : LastQuality >= qualityNear ? "조금 아쉬워요" : "타이밍을 놓쳤어요";
+        }
+
+        private void UpdateFire()
+        {
+            if (!fireRunning) return;
+            float dt = Time.deltaTime;
+            temp = Mathf.MoveTowards(temp, heatTargets[heat], tempSpeed * dt);
+            float speed = cookRate * (temp / 0.61f) * (panPetFire ? petFireSpeed : 1f) * specialtySpeed;
+            doneness = Mathf.Min(maxDoneness, doneness + speed * dt);
+            if (temp > scorchTemp) scorchTime += dt;
+
+            // 팬 위 재료: 지글지글 살짝 들썩
+            for (int i = 0; i < panFood.Length; i++)
+            {
+                if (!panFood[i].gameObject.activeSelf) continue;
+                float wob = Mathf.Sin(animTime * (6f + temp * 8f) + i * 1.7f) * (1.5f + temp * 4f);
+                panFood[i].rectTransform.localRotation = Quaternion.Euler(0, 0, wob);
+                // 익을수록 노릇하게, 타면 거뭇하게
+                float d = Mathf.Clamp01(doneness);
+                var cooked = Color.Lerp(Color.white, new Color(0.86f, 0.66f, 0.52f), d);
+                if (doneness > 1f) cooked = Color.Lerp(cooked, new Color(0.45f, 0.32f, 0.26f), Mathf.Clamp01((doneness - 1f) / (maxDoneness - 1f)));
+                panFood[i].color = cooked;
+            }
+            RefreshFire();
+        }
+
+        private void RefreshFire()
+        {
+            if (thermoNeedle != null)
+                thermoNeedle.anchoredPosition = new Vector2(thermoNeedle.anchoredPosition.x, Mathf.Lerp(thermoRange.x, thermoRange.y, temp));
+            donenessFill.fillAmount = Mathf.Clamp01(doneness);
+            donenessFill.color = doneness > 1f ? new Color(0.85f, 0.35f, 0.25f) : Color.white;
+            donenessText.text = $"{Mathf.RoundToInt(doneness * 100)}%";
+            nextButton.interactable = fireRunning && doneness >= minTakeOut;
+
+            string status;
+            if (doneness > 1f) status = "타기 시작했어요! 얼른 꺼내요";
+            else if (doneness >= targetDoneness.x && doneness <= targetDoneness.y) status = "지금이에요! 꺼내세요";
+            else if (temp > scorchTemp) status = "너무 뜨거워요! 겉이 탈 수 있어요";
+            else if (temp > greenZone.y) status = "조금 뜨거워요";
+            else if (temp >= greenZone.x) status = "지글지글… 딱 좋은 온도예요!";
+            else status = "온도가 낮아요… 천천히 익어요";
+            fireStatusText.text = status;
+        }
+
+        private void TakeOut()
+        {
+            if (!fireRunning || doneness < minTakeOut) return;
+            fireRunning = false;
+            busy = true;
+            int q;
+            if (doneness >= targetDoneness.x && doneness <= targetDoneness.y) q = qualityInZone;
+            else if (doneness >= nearDoneness.x && doneness <= nearDoneness.y) q = qualityNear;
+            else q = qualityFar;
+            if (scorchTime > scorchLimit) q = q >= qualityInZone ? qualityNear : qualityFar; // 겉이 탐 → 한 단계 내림
+            if (q < qualityInZone && assistChance > 0 && UnityEngine.Random.Range(0, 100) < assistChance)
+            {
+                q = q < qualityNear ? qualityNear : qualityInZone; // 펫 도움: 한 단계 올림
+                LastQuality = q;
+                fireStatusText.text = $"{panPet} 도움! 완성도 {q}%";
+            }
+            else
+            {
+                LastQuality = q;
+                fireStatusText.text = q >= qualityInZone ? "딱 알맞게 구웠어요!" : q >= qualityNear ? "조금 아쉬워요" : "아쉽게 됐어요";
+            }
+            nextButton.interactable = false;
             StartCoroutine(AfterDelay(() => FireFinished?.Invoke()));
         }
 
-        /// <summary>마커와 초록 칸(GoodZone) 사이 거리로 완성도를 정한다. 씬에서 칸을 옮겨도 그대로 따라간다.</summary>
-        private int MeasureQuality()
+        // ----- 4. 완성 -----
+
+        private void BuildIngredientRow()
         {
-            var zone = timingTrack.Find("GoodZone") as RectTransform;
-            if (zone == null) return CookingJudge.FullQuality;
-            float x = timingMarker.anchoredPosition.x;
-            float gap = Mathf.Abs(x - zone.anchoredPosition.x) - zone.rect.width * 0.5f;
-            if (gap <= 0f) return qualityInZone;
-            return gap <= nearZoneMargin ? qualityNear : qualityFar;
-        }
-
-        /// <summary>
-        /// 볶기: 팬을 앞뒤로 밀고 당기며 살짝 기울이고, tossInterval마다 위로 톡 튀긴다.
-        /// 펫이 있으면 빨라지고, 다 익으면 잦아들어 멈춘다. 불 단계가 아니면 제자리.
-        /// </summary>
-        private void UpdateStir()
-        {
-            var rt = (RectTransform)panButton.transform;
-            if (!panHomeSaved)
+            for (int i = ingredientRow.childCount - 1; i >= 0; i--) Destroy(ingredientRow.GetChild(i).gameObject);
+            var counts = new List<IngredientAmount>();
+            foreach (var a in confirmed)
             {
-                panHome = rt.anchoredPosition;
-                panHomeSaved = true;
+                int k = counts.FindIndex(c => c.Ingredient == a.Ingredient);
+                if (k >= 0) counts[k] = new IngredientAmount(a.Ingredient, counts[k].Count + a.Count);
+                else counts.Add(a);
             }
-
-            bool stirring = IsStirring;
-            stirAmount = Mathf.MoveTowards(stirAmount, stirring ? 1f : 0f, Time.deltaTime * 2f);
-            if (stirAmount <= 0f)
+            var font = dishText.font;
+            float x = -(counts.Count * 100f + 150f) * 0.5f;
+            foreach (var c in counts)
             {
-                rt.anchoredPosition = panHome;
-                rt.localRotation = Quaternion.identity;
-                return;
+                var icon = Food(ingredientRow, "Icon", new Vector2(x + 27, 0), 55);
+                icon.sprite = c.Ingredient.Icon;
+                var t = UiFactory.Label(ingredientRow, "Count", $"× {c.Count}", 20, new Vector2(x + 85, 0), new Vector2(60, 34), Dark,
+                    TextAlignmentOptions.Left);
+                t.font = font;
+                x += 100f;
             }
-
-            float speed = panPetFire ? 1.6f : 1f; // 불 펫이 도우면 팬을 더 빨리 흔든다
-            stirTime += Time.deltaTime * speed;
-            float wave = Mathf.Sin(stirTime * stirSpeed * Mathf.PI * 2f);
-
-            // 토스: 간격의 앞 30% 동안 위로 들렸다 내려온다 (손목을 꺾듯 더 기울인다)
-            float tossPhase = Mathf.Repeat(stirTime, tossInterval) / tossInterval;
-            float toss = tossPhase < 0.3f ? Mathf.Sin(tossPhase / 0.3f * Mathf.PI) : 0f;
-
-            rt.anchoredPosition = panHome + new Vector2(wave * stirSwing, toss * tossHeight) * stirAmount;
-            rt.localRotation = Quaternion.Euler(0, 0, (wave * stirTilt + toss * 8f) * stirAmount);
+            var steps = UiFactory.Label(ingredientRow, "Steps", "· 손질 · 굽기", 20, new Vector2(x + 75, 0), new Vector2(150, 34), Muted,
+                TextAlignmentOptions.Left);
+            steps.font = font;
         }
 
         // ----- 공통 -----
+
+        private void ShowFood(Image[] slots, List<IngredientAmount> picked)
+        {
+            var list = new List<Sprite>();
+            foreach (var a in picked) for (int k = 0; k < a.Count; k++) list.Add(a.Ingredient.Icon);
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var sp = i < list.Count ? list[i] : null;
+                slots[i].sprite = sp;
+                slots[i].gameObject.SetActive(sp != null);
+                slots[i].transform.localScale = Vector3.one;
+                slots[i].rectTransform.localRotation = Quaternion.identity;
+                slots[i].color = Color.white;
+            }
+        }
+
+        private int FoodCount()
+        {
+            int n = 0;
+            foreach (var a in confirmed) n += a.Count;
+            return n;
+        }
+
+        /// <summary>아이콘 1개면 가운데, 2개면 좌우로 나란히 놓는다.</summary>
+        private static void Place(Image[] items, Vector2 center, int count, float gap, float sizeOne, float sizeTwo)
+        {
+            for (int i = 0; i < items.Length; i++)
+            {
+                var rt = items[i].rectTransform;
+                if (count <= 1) { rt.anchoredPosition = center; rt.sizeDelta = new Vector2(sizeOne, sizeOne); }
+                else { rt.anchoredPosition = center + new Vector2(i == 0 ? -gap : gap, 0); rt.sizeDelta = new Vector2(sizeTwo, sizeTwo); }
+            }
+        }
+
+        private IEnumerator Settle(Image[] items)
+        {
+            yield return new WaitForSeconds(0.08f);
+            foreach (var f in items) f.transform.localScale = Vector3.one;
+        }
 
         private IEnumerator AfterDelay(Action action)
         {
             yield return new WaitForSeconds(stepDelay);
             action();
         }
-
-        private static void SetScaleX(RectTransform rt, float x) => rt.localScale = new Vector3(x, 1f, 1f);
     }
 }
