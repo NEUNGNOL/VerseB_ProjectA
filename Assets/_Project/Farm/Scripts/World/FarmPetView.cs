@@ -14,6 +14,10 @@ namespace ProjectA.Farm
         [SerializeField] private Vector2 bubblePadding = new Vector2(0.28f, 0.16f);
         [Tooltip("펫 정보에 이미지가 없을 때 쓰는 이미지")]
         [SerializeField] private Sprite fallbackSprite;
+        [Tooltip("밭 위 펫 그림 높이 (월드 단위). 그림 해상도와 상관없이 이 높이로 맞춘다. 0이면 원래 크기")]
+        [SerializeField] private float visualHeight = 1.06f;
+        [Tooltip("그림 아래쪽(발)이 놓일 높이 (Visual 기준 로컬 y)")]
+        [SerializeField] private float visualFootY = -0.04f;
 
         public string PetInstanceId { get; private set; }
 
@@ -25,9 +29,25 @@ namespace ProjectA.Farm
             {
                 var s = info != null && info.FarmSprite != null ? info.FarmSprite : fallbackSprite;
                 if (s != null) visual.sprite = s;
+                FitVisual();
             }
             if (nameLabel != null) nameLabel.text = info != null ? info.DisplayName : instanceId;
             FitBubble();
+        }
+
+        /// <summary>
+        /// 그림을 정해진 높이로 맞추고 발 위치를 맞춘다.
+        /// 가챠 그림(가운데 기준, 큰 해상도)과 농장 임시 그림(아래 기준, 작은 해상도)이 같은 크기로 서게 한다.
+        /// </summary>
+        private void FitVisual()
+        {
+            if (visual == null || visual.sprite == null) return;
+            var b = visual.sprite.bounds; // 스프라이트 자체 단위 (스케일 1 기준)
+            float scale = visualHeight > 0f && b.size.y > 0.0001f ? visualHeight / b.size.y : 1f;
+            var t = visual.transform;
+            t.localScale = new Vector3(scale, scale, 1f);
+            var p = t.localPosition;
+            t.localPosition = new Vector3(p.x, visualFootY - b.min.y * scale, p.z);
         }
 
         private void FitBubble()
