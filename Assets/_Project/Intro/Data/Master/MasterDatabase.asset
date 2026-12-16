@@ -30,6 +30,8 @@ MonoBehaviour:
   stations:
   - {fileID: 11400000, guid: 3356e49f3ad9ff54abc26d20d8fd88de, type: 2}
   characters:
+  - {fileID: 11400000, guid: 6b827ad66e414654a3490bfb3210fc6a, type: 2}
+  - {fileID: 11400000, guid: e5321e3616f742b2807dd9a161ed82e5, type: 2}
   - {fileID: 11400000, guid: bda3bca63abf9ab418ce022150691100, type: 2}
   - {fileID: 11400000, guid: 6bb2cbed982041449a6d279045112ae2, type: 2}
   - {fileID: 11400000, guid: 12e71664c611d8c4090c6c42cf3fa3fe, type: 2}
