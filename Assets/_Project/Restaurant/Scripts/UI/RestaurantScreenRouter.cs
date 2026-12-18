@@ -519,7 +519,8 @@ namespace Farm.UI
 
             // 카운터로 돌아와 손님 반응 → 퇴장 → 다음 손님 등장 (또는 정산)
             Go(UiScreen.Order);
-            orderScreen.PlayReaction(customer, record.Grade, headline, line, () =>
+            // 손님 반응 화면: 결과 카드 + [다음 손님]을 눌러야 퇴장 (그림이 없으면 예전처럼 자동)
+            orderScreen.PlayResult(customer, record, line, () =>
             {
                 SetCurrentGuest(null);
                 if (session.IsFinished) ShowSettlement();
@@ -540,7 +541,38 @@ namespace Farm.UI
         {
             ReturnTraysToWarehouse();
             Go(UiScreen.Settlement);
-            settlementScreen.Show(day, pendingSummary ?? session.GetSummary());
+            var summary = pendingSummary ?? session.GetSummary();
+            settlementScreen.Show(day, summary);
+            ShowRumor(summary);
+        }
+
+        /// <summary>
+        /// 정산 '마을 소문' 칸: 오늘 가장 많이 판 요리 중 아직 이름이 안 퍼진 요리의 소문 진행(누적 판매 / 필요 판매).
+        /// 오늘 판매는 [다음 날]에서 반영되므로 여기서는 미리 더해서 보여 준다. 다 퍼진 요리만 팔았으면 그 요리를 '퍼졌어요'로.
+        /// </summary>
+        private void ShowRumor(DaySummary summary)
+        {
+            if (fame == null) { settlementScreen.SetRumor(null, 0, 0, false); return; }
+            var today = new Dictionary<RecipeData, int>();
+            foreach (var r in summary.Records)
+            {
+                if (r.Recipe == null) continue;
+                today.TryGetValue(r.Recipe, out var n);
+                today[r.Recipe] = n + 1;
+            }
+            RecipeData pick = null, knownPick = null;
+            int best = -1;
+            foreach (var pair in today)
+            {
+                if (fame.IsNameKnown(pair.Key)) { if (knownPick == null) knownPick = pair.Key; continue; }
+                if (pair.Value > best) { best = pair.Value; pick = pair.Key; }
+            }
+            if (pick != null)
+            {
+                int sales = fame.GetSales(pick) + today[pick];
+                settlementScreen.SetRumor(pick, sales, fame.NameKnownSales, sales >= fame.NameKnownSales);
+            }
+            else settlementScreen.SetRumor(knownPick, 0, 0, knownPick != null);
         }
 
         private void LogDayStart(DayPlan plan, ICustomerSource source)

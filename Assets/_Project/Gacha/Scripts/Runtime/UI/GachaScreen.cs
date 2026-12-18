@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace Gacha.UI
 {
@@ -34,11 +35,26 @@ namespace Gacha.UI
         [SerializeField] private GachaNoticePopup noticePopup;
         [SerializeField] private GameObject toastRoot;
         [SerializeField] private TMP_Text toastText;
+        [Tooltip("티켓 바 왼쪽 상점 버튼 (없으면 무시)")]
+        [SerializeField] private Button shopButton;
+
+        [Header("뽑기 영상 (뽑은 펫 중 가장 높은 등급 영상을 튼다)")]
+        [SerializeField] private VideoClip normalVideo;
+        [SerializeField] private VideoClip rareVideo;
+        [SerializeField] private VideoClip mythVideo;
+        [Tooltip("영상 준비가 이 시간(초)보다 오래 걸리면 영상 없이 결과를 보여 준다")]
+        [SerializeField] private float videoPrepareTimeout = 3f;
 
         private SaveServiceGachaStore store;
         private GachaService service;
         private bool busy;
         private Coroutine toastRoutine;
+
+        private GameObject videoRoot;
+        private RawImage videoImage;
+        private VideoPlayer videoPlayer;
+        private RenderTexture videoTexture;
+        private bool videoDone;
 
         /// <summary>에디터 씬 빌더에서만 부른다. Canvas 아래 전체 화면을 만든다.</summary>
         public void Build(GachaDatabase db)
@@ -139,6 +155,7 @@ namespace Gacha.UI
             GachaUi.OnClick(myPetsButton, OnClickMyPets);
             GachaUi.OnClick(singleButton, () => OnClickDraw(GachaService.SingleCount));
             GachaUi.OnClick(multiButton, () => OnClickDraw(GachaService.MultiCount));
+            GachaUi.OnClick(shopButton, () => ShowToast("상점은 준비 중이에요"));
         }
 
         private void Start()
@@ -205,11 +222,109 @@ namespace Gacha.UI
                 return;
             }
 
-            resultPopup.Show(result.Pets, OnClickDetail, () =>
+            var pets = result.Pets;
+            StartCoroutine(PlayDrawVideo(PickVideo(pets), () =>
+                resultPopup.Show(pets, OnClickDetail, () =>
+                {
+                    busy = false;
+                    SetDrawButtons(true);
+                })));
+        }
+
+        // 뽑은 펫 중 가장 높은 등급의 영상 (예: 노멀 9 + 희귀 1 → 희귀 영상)
+        private VideoClip PickVideo(System.Collections.Generic.IReadOnlyList<GachaPetData> pets)
+        {
+            var best = PetGrade.Normal;
+            if (pets != null)
+                foreach (var p in pets)
+                    if (p != null && p.Grade > best) best = p.Grade;
+            switch (best)
             {
-                busy = false;
-                SetDrawButtons(true);
-            });
+                case PetGrade.Mythic: return mythVideo != null ? mythVideo : (rareVideo != null ? rareVideo : normalVideo);
+                case PetGrade.Rare: return rareVideo != null ? rareVideo : normalVideo;
+                default: return normalVideo;
+            }
+        }
+
+        // 전체 화면 영상. 화면을 탭하면 건너뛴다. 영상이 없거나 준비에 실패하면 바로 결과로 간다.
+        private IEnumerator PlayDrawVideo(VideoClip clip, System.Action done)
+        {
+            if (clip == null) { done(); yield break; }
+            EnsureVideoOverlay();
+
+            videoDone = false;
+            videoPlayer.clip = clip;
+            videoImage.enabled = false;
+            videoRoot.SetActive(true);
+            videoRoot.transform.SetAsLastSibling();
+            videoPlayer.Prepare();
+
+            float wait = 0f;
+            while (!videoPlayer.isPrepared && !videoDone && wait < videoPrepareTimeout)
+            {
+                wait += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            if (videoPlayer.isPrepared && !videoDone)
+            {
+                videoImage.enabled = true;
+                videoPlayer.Play();
+                while (!videoDone) yield return null;
+            }
+
+            videoPlayer.Stop();
+            videoRoot.SetActive(false);
+            done();
+        }
+
+        private void EnsureVideoOverlay()
+        {
+            if (videoRoot != null) return;
+
+            var bg = GachaUi.Stretch(transform, "DrawVideo");
+            var black = bg.gameObject.AddComponent<Image>();
+            black.color = Color.black;
+            var skip = bg.gameObject.AddComponent<Button>();
+            skip.transition = Selectable.Transition.None;
+            skip.onClick.AddListener(() => videoDone = true);
+            videoRoot = bg.gameObject;
+
+            var imgRt = GachaUi.Stretch(bg, "Video");
+            videoImage = imgRt.gameObject.AddComponent<RawImage>();
+            videoImage.raycastTarget = false;
+            var fit = imgRt.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = 16f / 9f;
+
+            var hint = GachaUi.Label(bg, "SkipHint", "화면을 누르면 건너뛰어요", 28, Vector2.zero,
+                new Vector2(600, 60), GachaUi.WithAlpha(Color.white, 0.7f), TextAlignmentOptions.Right);
+            GachaUi.Anchor((RectTransform)hint.transform, new Vector2(1, 0), new Vector2(-40, 30));
+            hint.raycastTarget = false;
+            if (ticketText != null) hint.font = ticketText.font; // 한글 폰트
+
+            videoTexture = new RenderTexture(1280, 720, 0);
+            videoImage.texture = videoTexture;
+
+            videoPlayer = videoRoot.AddComponent<VideoPlayer>();
+            videoPlayer.playOnAwake = false;
+            videoPlayer.isLooping = false;
+            videoPlayer.renderMode = VideoRenderMode.RenderTexture;
+            videoPlayer.targetTexture = videoTexture;
+            videoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
+            videoPlayer.loopPointReached += vp => videoDone = true;
+            videoPlayer.errorReceived += (vp, msg) =>
+            {
+                Debug.LogWarning($"[Gacha] 뽑기 영상 오류: {msg}");
+                videoDone = true;
+            };
+
+            videoRoot.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (videoTexture != null) videoTexture.Release();
         }
 
         // 상세보기: 펫 관리 화면에서 방금 얻은 그 펫을 골라 둔다 (노션 가챠 1. 시스템 플로우)
@@ -239,7 +354,7 @@ namespace Gacha.UI
 
         private void RefreshTickets()
         {
-            if (ticketText != null) ticketText.text = store != null ? store.TicketCount.ToString("N0") : "-";
+            if (ticketText != null) ticketText.text = store != null ? "× " + store.TicketCount.ToString("N0") : "× -";
             if (myPetsButton != null)
                 GachaUi.SetButtonText(myPetsButton,
                     store != null ? $"내 펫 {store.OwnedPets.Count} / {store.PetSlots}" : "내 펫 -");

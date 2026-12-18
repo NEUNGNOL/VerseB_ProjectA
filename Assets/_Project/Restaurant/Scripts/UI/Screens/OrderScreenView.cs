@@ -12,7 +12,7 @@ namespace Farm.UI
     /// 말풍선으로 주문한 뒤 [오케이]. 서빙 후에는 같은 자리에서 반응하고 오른쪽으로 나간다.
     /// 손님 그림은 CustomerData.Portrait가 있으면 그것을, 없으면 도형 캐릭터를 쓴다.
     /// </summary>
-    public class OrderScreenView : MonoBehaviour
+    public partial class OrderScreenView : MonoBehaviour
     {
         [SerializeField] private CustomerView customer;
         [SerializeField] private TMP_Text nameText;

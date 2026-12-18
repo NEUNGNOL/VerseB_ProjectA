@@ -34,6 +34,13 @@ namespace PetManage
         [SerializeField] private GameObject toastRoot;
         [SerializeField] private TMP_Text toastText;
 
+        [Header("새 UI (펫 관리 그림)")]
+        [SerializeField] private PetManageArt art = new PetManageArt();
+        [Tooltip("목록 패널 제목 ('펫 관리' / '펫 도감')")]
+        [SerializeField] private TMP_Text titleText;
+        [Tooltip("다음 페이지가 잠겨 있을 때 오른쪽 화살표 위 자물쇠")]
+        [SerializeField] private GameObject nextLock;
+
         private SaveServiceGachaStore store;
         private PetGrowthService growth;
         private PetReleaseService release;
@@ -113,6 +120,7 @@ namespace PetManage
 
         private void Awake()
         {
+            PetManageArt.Current = art;
             GachaUi.OnClick(backButton, OnClickBack);
             GachaUi.OnClick(prevButton, () => ShowPage(page - 1));
             GachaUi.OnClick(nextButton, () => ShowPage(page + 1));
@@ -146,6 +154,23 @@ namespace PetManage
                 catalogButton.GetComponentInChildren<TMP_Text>().font = slotCountText.font;
                 ((Image)catalogButton.targetGraphic).sprite = backButton.image.sprite;
                 ((Image)catalogButton.targetGraphic).type = backButton.image.type;
+                if (art != null && art.glassButton != null)
+                {
+                    // 새 UI: 뒤로 가기 옆 유리 알약 버튼
+                    var img = (Image)catalogButton.targetGraphic;
+                    img.sprite = art.glassButton;
+                    img.type = Image.Type.Simple;
+                    img.color = Color.white;
+                    foreach (var sh in catalogButton.GetComponents<Shadow>()) sh.enabled = false;
+                    var crt = (RectTransform)catalogButton.transform;
+                    crt.pivot = new Vector2(0.5f, 0.5f);
+                    crt.anchoredPosition = new Vector2(260, -76);
+                    crt.sizeDelta = new Vector2(200, 70);
+                    var label = catalogButton.GetComponentInChildren<TMP_Text>();
+                    label.fontSize = 26;
+                    label.fontStyle = FontStyles.Bold;
+                    ((RectTransform)label.transform).sizeDelta = new Vector2(200, 60);
+                }
                 catalogButton.transform.SetSiblingIndex(noticePopup.transform.GetSiblingIndex());
                 GachaUi.OnClick(catalogButton, ToggleCatalog);
             }
@@ -183,11 +208,15 @@ namespace PetManage
                         (pet.Level == best.Level && pet.Exp > best.Exp))
                         highest[pet.PetId] = pet;
                 }
-                slotCountText.text = $"펫 도감   ·   현재 보유 {highest.Count} / {species.Count}종";
+                if (titleText != null) titleText.text = "펫 도감";
+                slotCountText.text = titleText != null
+                    ? $"{highest.Count} / {species.Count}종"
+                    : $"펫 도감   ·   현재 보유 {highest.Count} / {species.Count}종";
                 ShowPage(page);
                 return;
             }
-            slotCountText.text = $"칸 {pets.Count} / {store.PetSlots}";
+            if (titleText != null) titleText.text = "펫 관리";
+            slotCountText.text = titleText != null ? $"{pets.Count} / {store.PetSlots}" : $"칸 {pets.Count} / {store.PetSlots}";
             ShowPage(page);
             ShowDetail();
         }
@@ -210,6 +239,9 @@ namespace PetManage
             pageText.text = $"{page + 1} / {pageCount}";
             prevButton.interactable = page > 0;
             nextButton.interactable = page < pageCount - 1;
+            // 다음 페이지 첫 칸이 아직 잠긴 칸이면 오른쪽 화살표에 자물쇠
+            if (nextLock != null)
+                nextLock.SetActive(page < pageCount - 1 && (page + 1) * PetSlotRules.SlotsPerPage >= slots);
 
             for (int i = 0; i < cells.Count; i++)
             {
@@ -252,6 +284,7 @@ namespace PetManage
             pageText.text = $"{page + 1} / {last + 1}";
             prevButton.interactable = page > 0;
             nextButton.interactable = page < last;
+            if (nextLock != null) nextLock.SetActive(false);
             for (int i = 0; i < cells.Count; i++)
             {
                 int index = page * cells.Count + i;
@@ -307,13 +340,15 @@ namespace PetManage
             switch (release.Check(pet.InstanceId))
             {
                 case ReleaseFail.None:
+                    var data = database != null ? database.Get(pet.PetId) : null;
                     noticePopup.Show("숲으로 돌려보낼까요?",
-                        $"{name}{PetText.Josa(name, "을", "를")} 숲으로 돌려보내요.\n돌려보낸 펫은 다시 데려올 수 없어요.",
+                        $"{name}{PetText.Josa(name, "이", "가")} 숲으로 돌아가고 칸이 비워져요.\n" +
+                        "<size=80%><color=#9A8578>돌려보낸 펫은 되찾을 수 없어요.</color></size>",
                         "돌려보내기", () =>
                         {
                             noticePopup.Close();
                             DoRelease(pet, name);
-                        }, "취소");
+                        }, "취소", data != null ? data.Icon : null, true);
                     return;
                 case ReleaseFail.Working:
                     noticePopup.Show("안내", $"{name}{PetText.Josa(name, "은", "는")} 지금 일하는 중이에요.\n배치를 먼저 빼 주세요.");
@@ -352,13 +387,14 @@ namespace PetManage
             switch (growth.CheckUnlock())
             {
                 case UnlockFail.None:
-                    noticePopup.Show("칸을 열까요?",
-                        $"{PetSlotRules.UnlockCost:N0}코인으로 펫 관리 칸을 1칸 열어요.\n지금 코인 {store.Gold:N0}",
-                        "열기", () =>
+                    noticePopup.Show("펫 슬롯 해금",
+                        "펫 관리 칸 1칸을 열까요?\n" +
+                        $"<size=85%><b>{PetSlotRules.UnlockCost:N0}코인 사용</b>  <color=#9A8578>(지금 {store.Gold:N0})</color></size>",
+                        "해금", () =>
                         {
                             noticePopup.Close();
                             DoUnlock();
-                        }, "취소");
+                        }, "취소", art != null ? art.lockBig : null);
                     return;
                 case UnlockFail.NotEnoughGold:
                     noticePopup.Show("코인이 부족해요",

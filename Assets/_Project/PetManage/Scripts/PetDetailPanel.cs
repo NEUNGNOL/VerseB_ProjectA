@@ -38,6 +38,19 @@ namespace PetManage
         [SerializeField] private Button releaseButton;
         private TMP_Text milestones;
 
+        [Header("새 UI (펫 관리 그림, 없어도 된다)")]
+        [SerializeField] private Image portraitFrame;
+        [SerializeField] private Image elementIcon;
+        [SerializeField] private TMP_Text levelUpHint;
+        [Tooltip("잘하는 일 칩 (2개까지), 좋아하는 일, 싫어하는 일. 칩 아래 Icon(Image)과 Text(TMP)")]
+        [SerializeField] private Image goodAtChip;
+        [SerializeField] private Image goodAtChip2;
+        [SerializeField] private Image likesChip;
+        [SerializeField] private Image dislikesChip;
+
+        private static PetManageArt Art => PetManageArt.Current != null && PetManageArt.Current.Ready ? PetManageArt.Current : null;
+        private bool UseChips => Art != null && goodAtChip != null && likesChip != null && dislikesChip != null;
+
         /// <summary>에디터 씬 빌더에서만 부른다. parent 가운데에 패널을 만든다.</summary>
         public static PetDetailPanel Build(Transform parent, Vector2 position)
         {
@@ -120,6 +133,23 @@ namespace PetManage
             gradeChip.color = gradeColor;
             gradeText.color = GachaUi.GradeInk(grade);
             gradeText.text = PetText.Grade(grade);
+            if (Art != null)
+            {
+                var chipSprite = Art.Grade(grade);
+                if (chipSprite != null)
+                {
+                    gradeChip.sprite = chipSprite;
+                    gradeChip.type = Image.Type.Simple;
+                    gradeChip.color = Color.white;
+                    gradeText.color = Color.white;
+                }
+                if (portraitFrame != null)
+                {
+                    portraitFrame.sprite = Art.Portrait(grade);
+                    portraitFrame.gameObject.SetActive(portraitFrame.sprite != null);
+                }
+                if (glow != null) glow.gameObject.SetActive(false);
+            }
 
             string displayName = data != null ? data.DisplayName : pet.PetId;
             nameText.text = displayName;
@@ -131,21 +161,47 @@ namespace PetManage
             initialText.text = string.IsNullOrEmpty(displayName) ? "?" : displayName.Substring(0, 1);
 
             string elements = data != null ? ElementLine(data.Elements) : "-";
+            if (elementIcon != null)
+            {
+                var first = data != null && data.Elements != null && data.Elements.Count > 0 ? data.Elements[0] : PetElement.None;
+                var icon = Art != null ? Art.ElementIcon(first) : null;
+                elementIcon.sprite = icon;
+                elementIcon.gameObject.SetActive(icon != null);
+            }
             elementText.text = !catalog && pet.IsWorking ? $"{elements} · {WorkPlace(pet.Assignment)}에서 일하는 중" : elements;
-            goodAtText.text = "잘하는 일    " + (data != null ? WorkLine(data.GoodAt) : "-");
-            likesText.text = "좋아하는 일  " + (data != null ? PetText.Work(data.Likes) : "-");
-            dislikesText.text = "싫어하는 일  " + (data != null ? PetText.Work(data.Dislikes) : "-");
+            if (UseChips)
+            {
+                goodAtText.text = "잘하는 일";
+                likesText.text = "좋아하는 일";
+                dislikesText.text = "싫어하는 일";
+                var good = data != null ? data.GoodAt : null;
+                BindChip(goodAtChip, good != null && good.Count > 0 ? good[0] : PetWork.None);
+                BindChip(goodAtChip2, good != null && good.Count > 1 ? good[1] : PetWork.None);
+                BindChip(likesChip, data != null ? data.Likes : PetWork.None);
+                BindChip(dislikesChip, data != null ? data.Dislikes : PetWork.None);
+            }
+            else
+            {
+                goodAtText.text = "잘하는 일    " + (data != null ? WorkLine(data.GoodAt) : "-");
+                likesText.text = "좋아하는 일  " + (data != null ? PetText.Work(data.Likes) : "-");
+                dislikesText.text = "싫어하는 일  " + (data != null ? PetText.Work(data.Dislikes) : "-");
+            }
 
             bool max = pet.Level >= PetLevelTable.MaxLevel;
             int need = PetLevelTable.ExpToNext(pet.Level);
-            levelText.text = max ? $"Lv.{pet.Level} (MAX)" : $"Lv.{pet.Level} / {PetLevelTable.MaxLevel}";
+            levelText.text = Art != null
+                ? (max ? $"Lv. {pet.Level} MAX" : $"Lv. {pet.Level}")
+                : (max ? $"Lv.{pet.Level} (MAX)" : $"Lv.{pet.Level} / {PetLevelTable.MaxLevel}");
             expText.text = max ? "-" : $"{pet.Exp:N0} / {need:N0}";
             float ratio = max ? 1f : need > 0 ? Mathf.Clamp01((float)pet.Exp / need) : 0f;
-            expFill.sizeDelta = new Vector2(ExpBarWidth * ratio, expFill.sizeDelta.y);
+            var fillImage = expFill.GetComponent<Image>();
+            if (fillImage != null && fillImage.type == Image.Type.Filled) fillImage.fillAmount = ratio; // 새 경험치 바
+            else expFill.sizeDelta = new Vector2(ExpBarWidth * ratio, expFill.sizeDelta.y);
             expFill.gameObject.SetActive(ratio > 0f);
 
             levelUpButton.gameObject.SetActive(!catalog);
             releaseButton.gameObject.SetActive(!catalog);
+            if (levelUpHint != null) levelUpHint.gameObject.SetActive(false);
             if (milestones != null) milestones.gameObject.SetActive(catalog);
             if (catalog)
             {
@@ -155,7 +211,7 @@ namespace PetManage
                 if (milestones == null)
                 {
                     milestones = GachaUi.Label(content.transform, "Milestones", "", 27,
-                        new Vector2(0, -338), new Vector2(680, 150), GachaUi.Ink);
+                        new Vector2(0, Art != null ? -365 : -338), new Vector2(680, 150), GachaUi.Ink);
                     milestones.font = levelText.font;
                 }
                 int tier = PetWorkProgress.Tier(pet.Level);
@@ -176,10 +232,36 @@ namespace PetManage
             }
 
             // 노션: 경험치가 다 찼을 때만 누를 수 있다
-            levelUpButton.interactable = PetGrowthService.CanLevelUp(pet);
+            bool canLevelUp = PetGrowthService.CanLevelUp(pet);
+            levelUpButton.interactable = canLevelUp;
             GachaUi.SetButtonText(levelUpButton, max ? "최대 레벨" : "레벨업");
+            if (Art != null)
+            {
+                var label = levelUpButton.GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.color = canLevelUp ? Color.white : new Color32(0xA8, 0xA1, 0x96, 0xFF);
+            }
+            if (levelUpHint != null) levelUpHint.gameObject.SetActive(!canLevelUp && !max);
             GachaUi.OnClick(levelUpButton, () => onLevelUp?.Invoke());
             GachaUi.OnClick(releaseButton, () => onRelease?.Invoke());
+        }
+
+        /// <summary>일 칩: 일에 어울리는 속성색 판 + 속성 아이콘 + 일 이름. 일이 없으면 숨긴다.</summary>
+        private static void BindChip(Image chip, PetWork work)
+        {
+            if (chip == null) return;
+            chip.gameObject.SetActive(work != PetWork.None);
+            if (work == PetWork.None) return;
+            var element = PetManageArt.WorkElement(work);
+            chip.sprite = Art.ElementChip(element);
+            var icon = chip.transform.Find("Icon");
+            if (icon != null)
+            {
+                var img = icon.GetComponent<Image>();
+                img.sprite = Art.ElementIcon(element);
+                img.enabled = img.sprite != null;
+            }
+            var text = chip.GetComponentInChildren<TMP_Text>(true);
+            if (text != null) text.text = PetText.Work(work);
         }
 
         private static string ElementLine(IReadOnlyList<PetElement> elements)

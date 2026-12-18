@@ -14,33 +14,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   heart: {fileID: 21300000, guid: d6761af7a2497284d87b8567d1955ff8, type: 3}
   heartCrop:
-    m_XMin: 298
-    m_YMin: 318
-    m_Width: 172
-    m_Height: 158
+    x: 0
+    y: 0
+    width: 0
+    height: 0
   warmSymbol: "\u2668"
   warmSymbolColor: {r: 0.91, g: 0.36, b: 0.2, a: 1}
   warm: {fileID: 21300000, guid: ce96583c18789f34ea8beb63a19cce9f, type: 3}
   warmCrop:
-    m_XMin: 102
-    m_YMin: 102
-    m_Width: 116
-    m_Height: 116
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  symbolFont: {fileID: 11400000, guid: e269e74900a9b78418e1ff5f18adc268, type: 2}
   red: {fileID: 0}
   redCrop:
-    m_XMin: 0
-    m_YMin: 0
-    m_Width: 0
-    m_Height: 0
+    x: 0
+    y: 0
+    width: 0
+    height: 0
   redColor: {r: 0.86, g: 0.25, b: 0.22, a: 1}
   soup: {fileID: 21300000, guid: c6d81830104ac4c4391ea7383dd178a3, type: 3}
   soupCrop:
-    m_XMin: 34
-    m_YMin: 58
-    m_Width: 980
-    m_Height: 908
-  symbolFont: {fileID: 11400000, guid: e269e74900a9b78418e1ff5f18adc268, type: 2}
-  background: {fileID: 21300000, guid: 2aa4f75a3ff2c8f4b959101a3a453c90, type: 3}
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  background: {fileID: 21300000, guid: 61ab0681d199d644fa09c7e16957b60f, type: 3}
   counterTopY: 657
   showMenuBoard: 0
   bubble: {fileID: 21300000, guid: 3a79d1c05ba67d544a7d33706d0a252b, type: 3}

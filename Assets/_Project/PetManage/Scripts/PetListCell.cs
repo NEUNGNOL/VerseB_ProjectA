@@ -15,9 +15,9 @@ namespace PetManage
     public class PetListCell : MonoBehaviour
     {
         public static readonly Vector2 Size = new Vector2(290, 218);
-        private const float DotX = 122f;
-        private const float SecondDotX = 98f;
-        private const float DotY = 86f;
+        private const float DotX = 92f;
+        private const float SecondDotX = 58f;
+        private const float DotY = 81f;
 
         [SerializeField] private Button button;
         [SerializeField] private Image frame;
@@ -33,6 +33,10 @@ namespace PetManage
         [SerializeField] private GameObject upBadge;
         [SerializeField] private GameObject workBadge;
         [SerializeField] private TMP_Text stateText;
+        [Tooltip("잠긴 칸 · 열 수 있는 칸에 보이는 자물쇠 (없어도 된다)")]
+        [SerializeField] private Image lockIcon;
+
+        private static PetManageArt Art => PetManageArt.Current != null && PetManageArt.Current.Ready ? PetManageArt.Current : null;
 
         /// <summary>에디터 씬 빌더에서만 부른다.</summary>
         public static PetListCell Build(Transform parent, string name)
@@ -92,8 +96,18 @@ namespace PetManage
 
             var grade = data != null ? data.Grade : PetGrade.Normal;
             var gradeColor = GachaUi.GradeColor(grade);
-            frame.color = selected ? GachaUi.AccentDark : gradeColor;
-            inner.color = selected ? GachaUi.Banner : GachaUi.Panel;
+            if (Art != null)
+            {
+                frame.sprite = selected ? Art.slotSelected : Art.slotNormal;
+                frame.color = Color.white;
+                inner.enabled = false;
+            }
+            else
+            {
+                frame.color = selected ? GachaUi.AccentDark : gradeColor;
+                inner.color = selected ? GachaUi.Banner : GachaUi.Panel;
+            }
+            if (lockIcon != null) lockIcon.gameObject.SetActive(false);
 
             string displayName = data != null ? data.DisplayName : pet.PetId;
             nameText.text = displayName;
@@ -134,7 +148,15 @@ namespace PetManage
         private static void SetDot(Image dot, PetElement element, float x)
         {
             dot.gameObject.SetActive(true);
-            dot.color = GachaUi.ElementColor(element);
+            var icon = Art != null ? Art.ElementIcon(element) : null;
+            if (icon != null)
+            {
+                dot.sprite = icon;
+                dot.type = Image.Type.Simple;
+                dot.preserveAspect = true;
+                dot.color = Color.white;
+            }
+            else dot.color = GachaUi.ElementColor(element);
             var rect = (RectTransform)dot.transform;
             rect.anchoredPosition = new Vector2(x, rect.anchoredPosition.y);
         }
@@ -149,30 +171,46 @@ namespace PetManage
 
         public void BindEmpty()
         {
-            BindState("빈 칸", GachaUi.PanelEdge, GachaUi.Panel, null);
+            BindState(Art != null ? "" : "빈 칸", GachaUi.PanelEdge, GachaUi.Panel, null);
         }
 
         /// <summary>다음에 열 수 있는 잠긴 칸 (누르면 코인으로 해금을 묻는다).</summary>
         public void BindUnlockable(int cost, Action onClick)
         {
-            BindState($"잠긴 칸\n{cost:N0}코인으로 열기", GachaUi.Accent, GachaUi.Banner, onClick);
+            BindState(Art != null ? $"{cost:N0}코인으로 열기" : $"잠긴 칸\n{cost:N0}코인으로 열기",
+                GachaUi.Accent, GachaUi.Banner, onClick, true);
         }
 
         public void BindLocked()
         {
-            BindState("잠긴 칸", GachaUi.Disabled, GachaUi.Disabled, null);
+            BindState(Art != null ? "" : "잠긴 칸", GachaUi.Disabled, GachaUi.Disabled, null, true);
         }
 
         public void Hide() => gameObject.SetActive(false);
 
-        private void BindState(string text, Color frameColor, Color innerColor, Action onClick)
+        private void BindState(string text, Color frameColor, Color innerColor, Action onClick, bool locked = false)
         {
             gameObject.SetActive(true);
             petContent.SetActive(false);
-            stateText.gameObject.SetActive(true);
+            stateText.gameObject.SetActive(!string.IsNullOrEmpty(text));
             stateText.text = text;
-            frame.color = frameColor;
-            inner.color = innerColor;
+            if (Art != null)
+            {
+                // 빈 칸 그림(점선 + 발자국) 위에 잠긴 칸은 자물쇠를 올리고 흐리게
+                frame.sprite = Art.slotEmpty;
+                frame.color = locked && onClick == null ? new Color(1f, 1f, 1f, 0.55f) : Color.white;
+                inner.enabled = false;
+                if (lockIcon != null)
+                {
+                    lockIcon.gameObject.SetActive(locked);
+                    lockIcon.color = onClick != null ? Color.white : new Color(1f, 1f, 1f, 0.6f);
+                }
+            }
+            else
+            {
+                frame.color = frameColor;
+                inner.color = innerColor;
+            }
             button.interactable = onClick != null;
             GachaUi.OnClick(button, () => onClick?.Invoke());
         }
