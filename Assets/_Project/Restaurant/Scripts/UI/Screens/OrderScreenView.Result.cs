@@ -70,10 +70,11 @@ namespace Farm.UI
                 PlayReaction(who, record.Grade, $"{ReactionText.GradeName(record.Grade)}!  +{total}G", line, done);
                 return;
             }
+            // 화면을 먼저 켜야 결과 UI의 TextMeshPro가 재질을 갖는다 (꺼진 상태에서 outlineWidth를 넣으면 NullReferenceException)
+            gameObject.SetActive(true);
             EnsureResultUi();
             int g = GradeIndex(record.Grade);
 
-            gameObject.SetActive(true);
             nameText.text = who.DisplayName;
             customer.StandAt(who);
             UpdateCounterFront(who);
