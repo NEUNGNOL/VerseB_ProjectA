@@ -16,13 +16,14 @@ namespace Gacha.Integration
     /// - 펫 관리 칸 수: SaveData.player.slots.petSlots
     /// - 숲으로 돌려보내기: SaveData.pets 에서 1마리 제거 (IPetRoster)
     /// - 펫 관리: PetState.level · exp, SaveData.player.gold(코인), 칸 해금 (IPetManageStore)
+    /// - 광고 보상 하루 횟수: SaveData.adRewards (IAdRewardStore)
     ///
     /// SaveService에는 아이템 빼기·펫 추가 함수가 없어서 여기서 직접 바꾼다:
     /// 값 변경 → SaveService.Save() → 실패하면 바꾸기 전으로 되돌림 (레스토랑 SaveServiceInventoryStore와 같은 방식).
     /// 알려진 한계: SaveService의 변경 알림(Notify)이 private이라 부를 수 없다.
     /// 가챠는 별도 씬이라 로비는 돌아올 때 새로 읽으므로 문제없다.
     /// </summary>
-    public class SaveServiceGachaStore : IGachaStore, IPetManageStore, IPetWorkStore
+    public class SaveServiceGachaStore : IGachaStore, IPetManageStore, IPetWorkStore, IAdRewardStore
     {
         private readonly SaveService save;
         private readonly Func<string> newInstanceId;
@@ -103,6 +104,83 @@ namespace Gacha.Integration
             if (created) items.Remove(ticket);
             else ticket.count = before;
             return false;
+        }
+
+        public int AdRewardsToday(string placementId, int today)
+        {
+            var state = FindAdState(placementId);
+            return state != null ? AdRewardRules.CountToday(state.dayKey, state.count, today) : 0;
+        }
+
+        /// <summary>
+        /// 광고 보상: 티켓 +tickets, 오늘 횟수 +1을 한 번의 Save()로 저장한다.
+        /// 저장에 실패하면 티켓 · 횟수를 모두 바꾸기 전으로 되돌린다.
+        /// </summary>
+        public bool TryClaimAdReward(string placementId, int today, int tickets, int dailyLimit)
+        {
+            if (!IsAvailable || string.IsNullOrEmpty(placementId) || today <= 0 || tickets <= 0 || dailyLimit <= 0)
+                return false;
+
+            var data = save.Data;
+            if (data.adRewards == null) data.adRewards = new List<AdRewardState>();
+            var state = FindAdState(placementId);
+            int watched = state != null ? AdRewardRules.CountToday(state.dayKey, state.count, today) : 0;
+            if (watched >= dailyLimit) return false;
+
+            var items = data.inventory.items;
+            var ticket = items.Find(s => s != null && s.itemId == GachaIds.TicketItemId);
+
+            // 되돌리기용 백업
+            bool stateCreated = state == null;
+            int dayBefore = stateCreated ? 0 : state.dayKey;
+            int countBefore = stateCreated ? 0 : state.count;
+            bool ticketCreated = ticket == null;
+            int ticketBefore = ticketCreated ? 0 : ticket.count;
+
+            if (stateCreated)
+            {
+                state = new AdRewardState { placementId = placementId };
+                data.adRewards.Add(state);
+            }
+            if (ticketCreated)
+            {
+                ticket = new ItemStack { itemId = GachaIds.TicketItemId, count = 0 };
+                items.Add(ticket);
+            }
+            ticket.count = (int)Math.Min((long)ticketBefore + tickets, int.MaxValue);
+            state.dayKey = AdRewardRules.NextStoredDay(dayBefore, today);
+            state.count = watched + 1;
+
+            if (save.Save()) return true;
+
+            if (stateCreated) data.adRewards.Remove(state);
+            else
+            {
+                state.dayKey = dayBefore;
+                state.count = countBefore;
+            }
+            if (ticketCreated) items.Remove(ticket);
+            else ticket.count = ticketBefore;
+            return false;
+        }
+
+        /// <summary>개발용: 광고 보상 하루 횟수를 모두 지운다 (에디터 메뉴).</summary>
+        public bool TryResetAdRewards()
+        {
+            if (!IsAvailable) return false;
+            var data = save.Data;
+            if (data.adRewards == null) data.adRewards = new List<AdRewardState>();
+            var before = new List<AdRewardState>(data.adRewards);
+            data.adRewards.Clear();
+            if (save.Save()) return true;
+            data.adRewards.AddRange(before);
+            return false;
+        }
+
+        private AdRewardState FindAdState(string placementId)
+        {
+            if (!IsAvailable || string.IsNullOrEmpty(placementId) || save.Data.adRewards == null) return null;
+            return save.Data.adRewards.Find(a => a != null && a.placementId == placementId);
         }
 
         public int PetSlots

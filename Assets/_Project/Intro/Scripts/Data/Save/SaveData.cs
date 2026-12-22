@@ -35,6 +35,8 @@ namespace ProjectA.Data.Save
         public List<string> ownedCharacterIds = new List<string>();
         /// <summary>로비에 세운 캐릭터 ID. 비어 있으면 기본 캐릭터.</summary>
         public string lobbyCharacterId = "";
+        /// <summary>보상형 광고 하루 횟수 (광고 자리별 1개). 가챠 티켓 광고는 placementId "gacha_ticket".</summary>
+        public List<AdRewardState> adRewards = new List<AdRewardState>();
 
         /// <summary>
         /// 새 게임 때 펫 관리 칸에 넣어 주는 시작 펫 (노션 '컨텐츠 리스트 - 펫': 화롱 · 포포 · 모찌).
@@ -75,6 +77,8 @@ namespace ProjectA.Data.Save
             residents ??= new List<ResidentState>();
             ownedCharacterIds ??= new List<string>();
             lobbyCharacterId ??= "";
+            adRewards ??= new List<AdRewardState>();
+            adRewards.RemoveAll(a => a == null || string.IsNullOrEmpty(a.placementId));
             if (currentDay < 1) currentDay = 1;
             if (player.masteryLevel < 1) player.masteryLevel = 1;
             // 처음 열려 있는 펫 칸은 9칸 (노션 '시스템 디자인 - 펫 관리'). 8칸이던 예전 세이브도 9칸으로 맞춘다.
@@ -131,6 +135,15 @@ namespace ProjectA.Data.Save
         public int progress;
         /// <summary>지식 팩토리 단계 보상을 받았는지.</summary>
         public bool rewardClaimed;
+    }
+
+    /// <summary>보상형 광고 하루 횟수. dayKey는 기기 현지 날짜 yyyyMMdd, count는 그날 받은 횟수.</summary>
+    [Serializable]
+    public class AdRewardState
+    {
+        public string placementId;
+        public int dayKey;
+        public int count;
     }
 
     [Serializable]

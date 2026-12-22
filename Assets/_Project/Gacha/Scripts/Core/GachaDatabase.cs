@@ -26,7 +26,7 @@ namespace Gacha.Core
         [SerializeField] private int rareAccuracy = 70;
         [SerializeField] private int mythicAccuracy = 85;
 
-        [Header("보상형 광고 (광고 SDK 연결 전이라 값만 둔다)")]
+        [Header("보상형 광고 (광고 1번 = 티켓 adTicketReward장, 하루 adDailyLimit번)")]
         [SerializeField] private int adTicketReward = 3;
         [SerializeField] private int adDailyLimit = 10;
 
@@ -110,6 +110,13 @@ namespace Gacha.Core
             rareRate = rare;
             mythicRate = mythic;
             lookup = null;
+        }
+
+        /// <summary>에디터 도구와 테스트에서만 쓴다: 광고 보상 값.</summary>
+        public void SetupAdReward(int ticketReward, int dailyLimit)
+        {
+            adTicketReward = ticketReward;
+            adDailyLimit = dailyLimit;
         }
 
         private void OnEnable() => lookup = null;

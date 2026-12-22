@@ -12,7 +12,8 @@
    로비 프리팹의 '펫 관리' 버튼을 복제해 '가챠' 버튼을 만듭니다. 위치·아이콘은 프리팹에서 다듬어 주세요.
 3. Entry 씬에서 Play → 캐릭터 생성 → 로비 → 가챠.
 
-개발 메뉴 (`Tools > Gacha > 개발: …`): 티켓 +10, 보유 펫 모두 비우기, 시작 펫 넣기(예전 세이브용), 확률 시뮬레이션 1만 회.
+개발 메뉴 (`Tools > Gacha > 개발: …`): 티켓 +10, 보유 펫 모두 비우기, 시작 펫 넣기(예전 세이브용), 확률 시뮬레이션 1만 회,
+오늘 광고 횟수 초기화, 에디터 가짜 광고 결과(끝까지 봄 · 건너뜀 · 광고 없음 · 오류).
 
 ## 규칙
 
@@ -22,7 +23,7 @@
 | 확률 | 등급 먼저: 노멀 80% · 희귀 17% · 신화 3% → 그 등급 안에서 균등하게 1마리 |
 | 확인 순서 | 티켓 부족 → 펫 관리 빈 칸 부족 (10회는 빈 칸 10칸 필요) |
 | 천장 | 없음 (기획 미정) |
-| 광고 보상 | 1회 3장, 하루 10번 (값만 `GachaDatabase`에 있음, 버튼은 '준비 중') |
+| 광고 보상 | 끝까지 보면 티켓 3장, 하루 10번 (값은 `GachaDatabase`). 기기 현지 날짜 자정에 초기화. 아래 '광고 보고 티켓 받기' |
 | 상세보기 · 내 펫 | 펫 관리 씬으로 이동 (`PetManage/README_PetManage.md`) |
 | 시작 펫 | 새 게임 때 화롱 · 포포 · 모찌 (팀 `SaveData.CreateNew`) |
 | 펫 관리 칸 | 처음 9칸 (`PlayerSlots.DefaultPetSlots`). 8칸이던 예전 세이브도 불러올 때 9칸 |
@@ -38,6 +39,7 @@
 | 보유 펫 | `SaveData.pets` (`PetState`: instanceId, petId, level 1) |
 | 펫 관리 칸 수 | `SaveData.player.slots.petSlots` |
 | 돌려보내기 | `SaveData.pets`에서 그 `PetState` 1개를 뺌 (`IPetRoster.TryRemovePet`) |
+| 광고 하루 횟수 | `SaveData.adRewards` (`placementId` `gacha_ticket`, `dayKey` yyyyMMdd, `count`) |
 
 레스토랑 주방이 펫을 읽을 때: `SaveData.pets`의 petId로 `GachaDatabase.Get(petId)`를 찾으면 이름·속성·잘하는 일이 나오고,
 `GachaDatabase.RestaurantAccuracyOf(grade)`가 기본 정확도(60 / 70 / 85%)입니다. `PetElement` 번호는 레스토랑 `Element`와 같습니다.
@@ -62,8 +64,29 @@ Gacha/
 손댄 팀 파일: `Intro/Scripts/UI/LobbyScreen.cs` (가챠 · 펫 관리 씬 이동), `Intro/Scripts/Data/Save/SaveData.cs` (시작 펫, 펫 칸 9칸).
 로비 프리팹과 Build Settings는 위 메뉴를 실행할 때 바뀝니다.
 
+## 광고 보고 티켓 받기
+
+흐름: 광고 버튼 → `AdRewardService.Check()` (세이브 · 하루 횟수) → `RewardedAds.Show()` → **끝까지 봤을 때만** `Claim()`
+→ 티켓 +3 · 오늘 횟수 +1을 한 번의 `Save()`로 저장 (실패하면 둘 다 되돌리고 한 번 더 시도).
+
+| 파일 | 하는 일 |
+| --- | --- |
+| `Scripts/Core/AdReward.cs` | 하루 횟수 규칙 · `AdRewardService` (팀 코드 참조 없음, 테스트 있음) |
+| `Scripts/Runtime/Ads/RewardedAds.cs` | 광고 띄우기. 에디터는 가짜 광고, WebGL은 jslib, 그 밖은 '광고 없음' |
+| `Plugins/WebGL/RewardedAds.jslib` | 웹 페이지의 `window.ProjectARewardedAd.show(placementId)`를 부른다 |
+| `WebBridge/RewardedAdBridge.js` | 페이지 쪽 광고 자리. 지금은 '광고 연동 대기 중' → Verse8에서 광고를 붙인다 (`WebBridge/README.md`) |
+
+안정성:
+- 광고 1개씩만. 요청 번호가 다른 결과 · 두 번째 결과는 버린다 → 보상이 두 번 나가지 않는다.
+- 90초 동안 결과가 없으면 실패로 끝내고 버튼을 다시 연다. 보는 동안 소리를 끈다.
+- 보는 동안 뽑기 · 뒤로 가기 · 내 펫 · 광고 버튼이 막힌다.
+- 기기 시계를 되돌려도 횟수가 다시 차지 않는다 (더 늦은 날짜를 남김). 세이브가 기기에 있어서 서버 검증은 없다.
+- 페이지에 광고 함수가 없거나 '광고 없음'이면 티켓을 주지 않고 "지금 볼 수 있는 광고가 없어요".
+
+씬의 광고 버튼이 그림 버튼(글자 꺼짐)이면 남은 횟수는 받은 뒤 토스트로 나온다. 버튼에 보이려면 AdButton 아래 `Text`를 켠다.
+
 ## 나중에 붙일 곳
 
-- 광고: `GachaScreen.OnClickAd` 에서 시청 완료 시 `store.TryAddTickets(database.AdTicketReward)` (하루 `AdDailyLimit`번).
+- 다른 광고 자리 (부활 · 무료 아이템 등): `RewardedAds.Show("자리이름", …)` + `AdRewardService`(placementId를 다르게) — 하루 횟수가 자리별로 따로 저장된다.
 - 주민 호감도 · 지식 팩토리 보상: `IGachaStore.TryAddTickets`.
 - 천장: `GachaService.Draw` 안에서 뽑기 결과를 고칩니다.

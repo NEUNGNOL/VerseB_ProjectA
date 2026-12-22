@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using Gacha.Ads;
 using Gacha.Core;
 using Gacha.Integration;
 using Gacha.UI;
@@ -8,7 +9,7 @@ using UnityEngine;
 
 namespace Gacha.EditorTools
 {
-    /// <summary>개발용 메뉴: 티켓 지급, 펫 비우기, 시작 펫 넣기, 확률 시뮬레이션.</summary>
+    /// <summary>개발용 메뉴: 티켓 지급, 펫 비우기, 시작 펫 넣기, 확률 시뮬레이션, 광고 횟수 초기화 · 가짜 광고 결과.</summary>
     public static class GachaDevTools
     {
         [MenuItem("Tools/Gacha/개발: 티켓 +10")]
@@ -38,6 +39,33 @@ namespace Gacha.EditorTools
             if (store.TryGrantStarterPets()) Debug.Log($"[Gacha] 시작 펫 3마리를 넣었어요. 빈 칸 {store.FreePetSlots}칸");
             else Debug.LogWarning("[Gacha] 넣지 않았어요 (이미 펫이 있거나 저장 실패).");
             RefreshScreen();
+        }
+
+        [MenuItem("Tools/Gacha/개발: 오늘 광고 횟수 초기화")]
+        public static void ResetAdRewards()
+        {
+            if (!Open(out var store)) return;
+            if (store.TryResetAdRewards()) Debug.Log("[Gacha] 광고 보상 횟수를 초기화했어요.");
+            else Debug.LogWarning($"[Gacha] 초기화하지 못했어요: {GachaStoreFactory.LastError}");
+            RefreshScreen();
+        }
+
+        private const string FakeAdMenu = "Tools/Gacha/개발: 에디터 가짜 광고 결과/";
+
+        [MenuItem(FakeAdMenu + "끝까지 봄 (보상)")] private static void FakeCompleted() => RewardedAds.EditorFakeResult = AdShowResult.Completed;
+        [MenuItem(FakeAdMenu + "건너뜀")] private static void FakeSkipped() => RewardedAds.EditorFakeResult = AdShowResult.Skipped;
+        [MenuItem(FakeAdMenu + "광고 없음")] private static void FakeNotReady() => RewardedAds.EditorFakeResult = AdShowResult.NotReady;
+        [MenuItem(FakeAdMenu + "오류")] private static void FakeFailed() => RewardedAds.EditorFakeResult = AdShowResult.Failed;
+
+        [MenuItem(FakeAdMenu + "끝까지 봄 (보상)", true)] private static bool FakeCompletedCheck() => Mark(FakeAdMenu + "끝까지 봄 (보상)", AdShowResult.Completed);
+        [MenuItem(FakeAdMenu + "건너뜀", true)] private static bool FakeSkippedCheck() => Mark(FakeAdMenu + "건너뜀", AdShowResult.Skipped);
+        [MenuItem(FakeAdMenu + "광고 없음", true)] private static bool FakeNotReadyCheck() => Mark(FakeAdMenu + "광고 없음", AdShowResult.NotReady);
+        [MenuItem(FakeAdMenu + "오류", true)] private static bool FakeFailedCheck() => Mark(FakeAdMenu + "오류", AdShowResult.Failed);
+
+        private static bool Mark(string path, AdShowResult result)
+        {
+            Menu.SetChecked(path, RewardedAds.EditorFakeResult == result);
+            return true;
         }
 
         [MenuItem("Tools/Gacha/개발: 확률 시뮬레이션 1만 회 (저장 안 함)")]

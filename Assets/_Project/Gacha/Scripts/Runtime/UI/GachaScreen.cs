@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using Gacha.Ads;
 using Gacha.Core;
 using Gacha.Integration;
 using TMPro;
@@ -38,6 +40,10 @@ namespace Gacha.UI
         [Tooltip("티켓 바 왼쪽 상점 버튼 (없으면 무시)")]
         [SerializeField] private Button shopButton;
 
+        [Header("광고 보고 티켓 받기")]
+        [Tooltip("웹 페이지 window.ProjectARewardedAd.show()에 넘기는 광고 자리 이름 (하루 횟수도 이 이름으로 센다)")]
+        [SerializeField] private string adPlacementId = AdRewardRules.GachaTicketPlacement;
+
         [Header("뽑기 영상 (뽑은 펫 중 가장 높은 등급 영상을 튼다)")]
         [SerializeField] private VideoClip normalVideo;
         [SerializeField] private VideoClip rareVideo;
@@ -47,6 +53,7 @@ namespace Gacha.UI
 
         private SaveServiceGachaStore store;
         private GachaService service;
+        private AdRewardService adService;
         private bool busy;
         private Coroutine toastRoutine;
 
@@ -170,6 +177,7 @@ namespace Gacha.UI
             }
 
             service = new GachaService(database, store, new SystemRandomSource());
+            adService = new AdRewardService(database, store, () => DateTime.Now, adPlacementId);
             if (service.DataError != null)
             {
                 SetDrawButtons(false);
@@ -188,10 +196,13 @@ namespace Gacha.UI
                 case DrawFail.None:
                     break;
                 case DrawFail.NotEnoughTickets:
+                    bool canWatch = adService != null && adService.Check() == AdClaimFail.None;
                     noticePopup.Show("티켓이 부족해요",
                         $"{count}회 뽑기에는 티켓 {GachaService.TicketCost(count)}장이 필요해요.\n" +
-                        $"지금 티켓 {store.TicketCount}장 · 광고를 보면 티켓을 받을 수 있어요.",
-                        "광고 보기", OnClickAd);
+                        (canWatch
+                            ? $"지금 티켓 {store.TicketCount}장 · 광고를 보면 티켓 {adService.Reward}장을 받아요."
+                            : $"지금 티켓 {store.TicketCount}장"),
+                        canWatch ? "광고 보기" : null, canWatch ? OnClickAd : (Action)null);
                     return;
                 case DrawFail.NotEnoughSlots:
                     noticePopup.Show("펫 관리 칸이 부족해요",
@@ -334,9 +345,85 @@ namespace Gacha.UI
             PetScreenRoute.Open(SceneManager.GetActiveScene().name, pet.Id);
         }
 
-        // 광고 SDK 연결 전. 연결하면 시청 완료 콜백에서 store.TryAddTickets(database.AdTicketReward)를 부른다
-        // (하루 database.AdDailyLimit번까지).
-        private void OnClickAd() => ShowToast("광고 보기는 준비 중이에요");
+        // 광고 보고 티켓 받기: 확인 → 광고 → 끝까지 봤을 때만 티켓 + 오늘 횟수를 한 번에 저장.
+        // 광고를 보는 동안에는 뽑기 · 뒤로 가기 · 내 펫 · 광고 버튼이 모두 막힌다 (busy).
+        private void OnClickAd()
+        {
+            if (busy || resultPopup.IsOpen) return;
+            if (noticePopup.IsOpen) noticePopup.Close(); // '티켓이 부족해요' 팝업의 '광고 보기'
+            if (adService == null)
+            {
+                ShowToast("지금은 광고를 볼 수 없어요");
+                return;
+            }
+
+            switch (adService.Check())
+            {
+                case AdClaimFail.None:
+                    break;
+                case AdClaimFail.DailyLimitReached:
+                    ShowToast($"오늘 광고 보상을 다 받았어요 (하루 {adService.DailyLimit}번)");
+                    return;
+                default:
+                    ShowToast("지금은 광고를 볼 수 없어요");
+                    return;
+            }
+
+            busy = true;
+            SetDrawButtons(false);
+            if (adButton != null) adButton.interactable = false;
+            RewardedAds.Show(adPlacementId, OnAdFinished);
+        }
+
+        private void OnAdFinished(AdShowResult result)
+        {
+            if (this == null) // 광고를 보는 동안 씬이 바뀜
+            {
+                Debug.LogWarning($"[Gacha] 광고가 끝났지만 가챠 화면이 이미 닫혀 보상을 주지 않았어요: {result}");
+                return;
+            }
+
+            busy = false;
+            if (adButton != null) adButton.interactable = true;
+            switch (result)
+            {
+                case AdShowResult.Completed:
+                    GiveAdReward();
+                    break;
+                case AdShowResult.Skipped:
+                    ShowToast("광고를 끝까지 보면 티켓을 받아요");
+                    break;
+                case AdShowResult.NotReady:
+                    ShowToast("지금 볼 수 있는 광고가 없어요");
+                    break;
+                default:
+                    ShowToast("광고를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요");
+                    break;
+            }
+
+            SetDrawButtons(service != null && service.DataError == null);
+            RefreshTickets();
+        }
+
+        private void GiveAdReward()
+        {
+            var fail = adService.Claim();
+            if (fail == AdClaimFail.SaveFailed) fail = adService.Claim(); // 저장 실패는 한 번 더 (실패하면 되돌려져 있어 안전)
+
+            switch (fail)
+            {
+                case AdClaimFail.None:
+                    ShowToast($"티켓 {adService.Reward}장을 받았어요 · 오늘 남은 광고 {adService.Remaining}번");
+                    break;
+                case AdClaimFail.DailyLimitReached:
+                    ShowToast($"오늘 광고 보상을 다 받았어요 (하루 {adService.DailyLimit}번)");
+                    break;
+                default:
+                    noticePopup.Show("저장하지 못했어요", "광고 보상을 저장하지 못했어요.\n티켓은 그대로예요. 잠시 뒤 다시 시도해 주세요.");
+                    Debug.LogWarning($"[Gacha] 광고 보상 실패: {fail} {GachaStoreFactory.LastError}");
+                    break;
+            }
+        }
 
         // 내 펫: 펫 관리 화면 (칸 목록 · 레벨업 · 숲으로 돌려보내기)
         private void OnClickMyPets()
@@ -355,6 +442,14 @@ namespace Gacha.UI
         private void RefreshTickets()
         {
             if (ticketText != null) ticketText.text = store != null ? "× " + store.TicketCount.ToString("N0") : "× -";
+            if (adButton != null)
+            {
+                // 남은 횟수 / 하루 횟수 (예: 광고 7/10). 세이브 · 데이터 문제면 숫자 없이.
+                // 씬에서 광고 버튼을 그림 버튼으로 바꿔 Text를 꺼 두었다면 보이지 않는다 (받은 뒤 토스트에도 남은 횟수가 나온다).
+                var check = adService != null ? adService.Check() : AdClaimFail.StoreUnavailable;
+                bool counted = check == AdClaimFail.None || check == AdClaimFail.DailyLimitReached;
+                GachaUi.SetButtonText(adButton, counted ? $"광고\n{adService.Remaining}/{adService.DailyLimit}" : "광고");
+            }
             if (myPetsButton != null)
                 GachaUi.SetButtonText(myPetsButton,
                     store != null ? $"내 펫 {store.OwnedPets.Count} / {store.PetSlots}" : "내 펫 -");
