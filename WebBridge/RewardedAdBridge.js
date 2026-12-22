@@ -8,7 +8,7 @@
 //   "failed"      오류
 // 보상 지급 · 하루 횟수 · 저장은 유니티가 한다. 여기서는 광고만 보여 주고 결과만 돌려준다.
 //
-// placementId: "gacha_ticket" = 가챠 화면 '광고 보고 티켓 받기' (티켓 3장, 하루 10번)
+// placementId: "gacha_ticket" = 가챠 화면 '광고 보고 티켓 받기' (티켓 1장, 하루 10번)
 //
 // ── 지금은 "광고 연동 대기 중(Ad Placeholder)" 상태 ──
 // Verse8에 올린 뒤 편집창에서 아래 show 안에 Verse8 보상형 광고를 붙인다 (WebBridge/README.md의 지시문).

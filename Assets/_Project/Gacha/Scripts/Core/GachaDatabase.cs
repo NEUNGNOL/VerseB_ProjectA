@@ -27,7 +27,7 @@ namespace Gacha.Core
         [SerializeField] private int mythicAccuracy = 85;
 
         [Header("보상형 광고 (광고 1번 = 티켓 adTicketReward장, 하루 adDailyLimit번)")]
-        [SerializeField] private int adTicketReward = 3;
+        [SerializeField] private int adTicketReward = 1;
         [SerializeField] private int adDailyLimit = 10;
 
         private Dictionary<string, GachaPetData> lookup;

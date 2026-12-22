@@ -44,5 +44,5 @@ MonoBehaviour:
   normalAccuracy: 60
   rareAccuracy: 70
   mythicAccuracy: 85
-  adTicketReward: 3
+  adTicketReward: 1
   adDailyLimit: 10
