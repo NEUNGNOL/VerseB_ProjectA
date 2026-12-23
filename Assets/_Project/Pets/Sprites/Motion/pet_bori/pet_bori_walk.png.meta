@@ -1,0 +1,532 @@
+fileFormatVersion: 2
+guid: 4d374798333ef7042a1dcec78305c84c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_bori_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00aec2418890c2d0800000000000000
+      internalID: -3260438449277198322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_01
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9a78d02c305ae80800000000000000
+      internalID: -8168118217180993059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_02
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd91416dbf87c2a50800000000000000
+      internalID: 6497701385412549083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_03
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e07ad0fae258d8f90800000000000000
+      internalID: -6949752214410909938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a94f1472fc489d50800000000000000
+      internalID: 6744225046201321891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603aa3cf4e15b9bd0800000000000000
+      internalID: -2622412314087087354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44bf1cdddb5739190800000000000000
+      internalID: -7956886658303788220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 406
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90346cc3b4e299b20800000000000000
+      internalID: 3141593115744682761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf060e1f3d5c8910800000000000000
+      internalID: 1840948873355726793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_09
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c2641f52e12c090800000000000000
+      internalID: -8015811238455530400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_10
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa10e42393694c2e0800000000000000
+      internalID: -2106393553301274198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_11
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11edf5794ec9668d0800000000000000
+      internalID: -2853420808286511599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c555d23b04d23f0800000000000000
+      internalID: -924011210237191066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af69bfd4f2ed0f9f0800000000000000
+      internalID: -436604869101775110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3755d1c9a4ee650800000000000000
+      internalID: 6264026166086431686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 204
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed369b3b20c083130800000000000000
+      internalID: 3546597912299004894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81bc9219e0c9e4b70800000000000000
+      internalID: 8885210701227477784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_17
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 2
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecaeb902713119430800000000000000
+      internalID: 3787829751647562446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_bori_walk_18
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 2
+        width: 270
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3742d3955c18ce0800000000000000
+      internalID: -1404624621694323721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_bori_walk_00: -3260438449277198322
+      pet_bori_walk_01: -8168118217180993059
+      pet_bori_walk_02: 6497701385412549083
+      pet_bori_walk_03: -6949752214410909938
+      pet_bori_walk_04: 6744225046201321891
+      pet_bori_walk_05: -2622412314087087354
+      pet_bori_walk_06: -7956886658303788220
+      pet_bori_walk_07: 3141593115744682761
+      pet_bori_walk_08: 1840948873355726793
+      pet_bori_walk_09: -8015811238455530400
+      pet_bori_walk_10: -2106393553301274198
+      pet_bori_walk_11: -2853420808286511599
+      pet_bori_walk_12: -924011210237191066
+      pet_bori_walk_13: -436604869101775110
+      pet_bori_walk_14: 6264026166086431686
+      pet_bori_walk_15: 3546597912299004894
+      pet_bori_walk_16: 8885210701227477784
+      pet_bori_walk_17: 3787829751647562446
+      pet_bori_walk_18: -1404624621694323721
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

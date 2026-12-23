@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: f39eb93f6d297974898facaef42eb3e9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_myo_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe463400202105d0800000000000000
+      internalID: -3098159746772480321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_01
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb9dc65d5ab1ee90800000000000000
+      internalID: -6998107435905999879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_02
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65243dfc18050bc80800000000000000
+      internalID: -8309052794030833066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_03
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5beb5f8d45f9f01d0800000000000000
+      internalID: -3382309608365900107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a66ea27c115e010800000000000000
+      internalID: 1217398821389494928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be09cf24e174daea0800000000000000
+      internalID: -5859949344840707861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_06
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ab9a1d198949360800000000000000
+      internalID: 7175527858363284097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2548
+        y: 705
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5dd376c6a44ab40800000000000000
+      internalID: 5450563278474171849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35829c5af422b2240800000000000000
+      internalID: 4767942355980986451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_09
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735db7c22fe25f050800000000000000
+      internalID: 5833620509991621943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_10
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208836d150c28bea0800000000000000
+      internalID: -5856882914915809278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_11
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223632f1134f78860800000000000000
+      internalID: 7532257393613431586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fff60c8c736c3520800000000000000
+      internalID: 2683128864582336497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0068ba08b48f83770800000000000000
+      internalID: 8590889292374181376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_14
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbf4acf915deeca0800000000000000
+      internalID: -5985612547139241010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_15
+      rect:
+        serializedVersion: 2
+        x: 2548
+        y: 470
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f01ec4449176f9c70800000000000000
+      internalID: 8980009540217790735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8483175cefa88310800000000000000
+      internalID: 1407568313161319566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_17
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec3a2d75c6281180800000000000000
+      internalID: -9144516413725459225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_18
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8699c171b1301cea0800000000000000
+      internalID: -5854394625718183576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbd5ad7a3b0117d0800000000000000
+      internalID: -2949563935106933807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688fc93260d7b0720800000000000000
+      internalID: 2813479857543772294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18cc99a6d4b3f57b0800000000000000
+      internalID: -5233399038294242175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_22
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda0c6cbb16f08960800000000000000
+      internalID: 7602346769987144413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_23
+      rect:
+        serializedVersion: 2
+        x: 2548
+        y: 235
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4a5cf1c69847b00800000000000000
+      internalID: 825435729198163169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ce15ce3a4219900800000000000000
+      internalID: 689372504427457654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_25
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 0
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49047a7d794180ed0800000000000000
+      internalID: -2447683755085184876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_26
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4018103d42b44d6d0800000000000000
+      internalID: -2966663632999317244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_27
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 0
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0c474d9454e20a0800000000000000
+      internalID: -6904504995313041155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_28
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 0
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b4153a9273a2ca0800000000000000
+      internalID: -6040955298190898383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_myo_walk_29
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 0
+        width: 364
+        height: 235
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0799}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90cfd51d852e75810800000000000000
+      internalID: 1754119450981694473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_myo_walk_00: -3098159746772480321
+      pet_myo_walk_01: -6998107435905999879
+      pet_myo_walk_02: -8309052794030833066
+      pet_myo_walk_03: -3382309608365900107
+      pet_myo_walk_04: 1217398821389494928
+      pet_myo_walk_05: -5859949344840707861
+      pet_myo_walk_06: 7175527858363284097
+      pet_myo_walk_07: 5450563278474171849
+      pet_myo_walk_08: 4767942355980986451
+      pet_myo_walk_09: 5833620509991621943
+      pet_myo_walk_10: -5856882914915809278
+      pet_myo_walk_11: 7532257393613431586
+      pet_myo_walk_12: 2683128864582336497
+      pet_myo_walk_13: 8590889292374181376
+      pet_myo_walk_14: -5985612547139241010
+      pet_myo_walk_15: 8980009540217790735
+      pet_myo_walk_16: 1407568313161319566
+      pet_myo_walk_17: -9144516413725459225
+      pet_myo_walk_18: -5854394625718183576
+      pet_myo_walk_19: -2949563935106933807
+      pet_myo_walk_20: 2813479857543772294
+      pet_myo_walk_21: -5233399038294242175
+      pet_myo_walk_22: 7602346769987144413
+      pet_myo_walk_23: 825435729198163169
+      pet_myo_walk_24: 689372504427457654
+      pet_myo_walk_25: -2447683755085184876
+      pet_myo_walk_26: -2966663632999317244
+      pet_myo_walk_27: -6904504995313041155
+      pet_myo_walk_28: -6040955298190898383
+      pet_myo_walk_29: 1754119450981694473
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

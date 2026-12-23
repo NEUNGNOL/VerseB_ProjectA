@@ -1,0 +1,620 @@
+fileFormatVersion: 2
+guid: 6c6953eafc42f1c44a65cf430471fdda
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_tato_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48eb38f5744ed3340800000000000000
+      internalID: 4845279769316802180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_01
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbdc19e1007350e0800000000000000
+      internalID: -2282357432638448654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_02
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2988017d4466636a0800000000000000
+      internalID: -6469871368819144558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_03
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb81cc889d0b8b40800000000000000
+      internalID: 5443459523455060917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65cef2c1db90a4810800000000000000
+      internalID: 1750222113013230678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec45a49dac6c686b0800000000000000
+      internalID: -5294325737396218674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_06
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f933401947c7fdfd0800000000000000
+      internalID: -2314994843354123361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 433
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf91ad2e250121d80800000000000000
+      internalID: -8281538816601613829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa3439320522f8660800000000000000
+      internalID: 7390163241127855023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_09
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6141393f4766840800000000000000
+      internalID: 5216985807848740540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_10
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75aa79b326f8ab430800000000000000
+      internalID: 3799506887709796951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_11
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 638b232fec597b2f0800000000000000
+      internalID: -957131679733729226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a0bdbf2a9792520800000000000000
+      internalID: 2677805194365569644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d290e2f65c71e5fc0800000000000000
+      internalID: -3504337323306383059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_14
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ee03c3c80526140800000000000000
+      internalID: 4711416723418443329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_15
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 218
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91155511a6dee9020800000000000000
+      internalID: 2350577095347097881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148d2195570dbe000800000000000000
+      internalID: 66375821951162433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_17
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 3
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751110e4f2b1c2ce0800000000000000
+      internalID: -1428737091797184169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_18
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 3
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ad36b187a79d2a0800000000000000
+      internalID: -6712199113344820695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 3
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b72333234ccd510800000000000000
+      internalID: 1575349689559186188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 3
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf2f250fc9d01920800000000000000
+      internalID: 2959104438350852059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 3
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1906f0e3c287ca980800000000000000
+      internalID: -8526307863104102255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_walk_22
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 3
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e4ff2e9c76d5b20800000000000000
+      internalID: 3124767833259462262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_tato_walk_00: 4845279769316802180
+      pet_tato_walk_01: -2282357432638448654
+      pet_tato_walk_02: -6469871368819144558
+      pet_tato_walk_03: 5443459523455060917
+      pet_tato_walk_04: 1750222113013230678
+      pet_tato_walk_05: -5294325737396218674
+      pet_tato_walk_06: -2314994843354123361
+      pet_tato_walk_07: -8281538816601613829
+      pet_tato_walk_08: 7390163241127855023
+      pet_tato_walk_09: 5216985807848740540
+      pet_tato_walk_10: 3799506887709796951
+      pet_tato_walk_11: -957131679733729226
+      pet_tato_walk_12: 2677805194365569644
+      pet_tato_walk_13: -3504337323306383059
+      pet_tato_walk_14: 4711416723418443329
+      pet_tato_walk_15: 2350577095347097881
+      pet_tato_walk_16: 66375821951162433
+      pet_tato_walk_17: -1428737091797184169
+      pet_tato_walk_18: -6712199113344820695
+      pet_tato_walk_19: 1575349689559186188
+      pet_tato_walk_20: 2959104438350852059
+      pet_tato_walk_21: -8526307863104102255
+      pet_tato_walk_22: 3124767833259462262
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: da2e3219ae2ebd74083dd140ef2e56b7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1799
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306fdbf563c19c440800000000000000
+      internalID: 4956523884758038019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_01
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 1799
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1e664f01f466f40800000000000000
+      internalID: 5721347310859248096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_02
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 1799
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773d325e540ae2f30800000000000000
+      internalID: 4552752495375668087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_03
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 1799
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb1a65aec1569b90800000000000000
+      internalID: -7235505803343815753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_04
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 1799
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ca740d6a6fe7460800000000000000
+      internalID: 7241496447177698336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_05
+      rect:
+        serializedVersion: 2
+        x: 2245
+        y: 1799
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70718e9ad0f6b40c0800000000000000
+      internalID: -4590453290698270969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1350
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3915a7d9c083047d0800000000000000
+      internalID: -2936285330212761197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_07
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 1350
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5edb4138685ab380800000000000000
+      internalID: -8954747704545911205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_08
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 1350
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1185cd5c9a94270800000000000000
+      internalID: 8235300060894073282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_09
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 1350
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e2e92b0d8313e30800000000000000
+      internalID: 4481425573211418154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_10
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 1350
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f904c3b07b65cc1a0800000000000000
+      internalID: -6787955194186678113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_11
+      rect:
+        serializedVersion: 2
+        x: 2245
+        y: 1350
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2588e875604fb40800000000000000
+      internalID: 5473006420285215462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 901
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cca98a69d8fe1b10800000000000000
+      internalID: 1954272901004373186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_13
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 901
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae494764d60f80c10800000000000000
+      internalID: 2020128784999814378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_14
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 901
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d099826fee55a0c40800000000000000
+      internalID: 5479286381470062861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_15
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 901
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c183b233f68e8b50800000000000000
+      internalID: 6597358883230155205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_16
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 901
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36245a90e42a24240800000000000000
+      internalID: 4774557011019121251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_17
+      rect:
+        serializedVersion: 2
+        x: 2245
+        y: 901
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9575ba6a2f7f37ef0800000000000000
+      internalID: -111472944203737255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 452
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c27523557037140800000000000000
+      internalID: 4716121297285229664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_19
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 452
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0237ec61e9e52a0800000000000000
+      internalID: -6746781370964303636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_20
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 452
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5875dbef8b5ed6f0800000000000000
+      internalID: -657987821854427044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_21
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 452
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b802cd149fb35a50800000000000000
+      internalID: 6508756529355819193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_22
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 452
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e1c66a6b61ccfc40800000000000000
+      internalID: 5547521508104389096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_23
+      rect:
+        serializedVersion: 2
+        x: 2245
+        y: 452
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5d89cb3bdcdf9f0800000000000000
+      internalID: -432963817310726677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670cda3d32d6ed350800000000000000
+      internalID: 6043387750620446838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_25
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 3
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f4531d7a5879280800000000000000
+      internalID: -9036607171479646408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_26
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 3
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762f7d1e63f0cc110800000000000000
+      internalID: 1282416722285425255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_27
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 3
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aae58d946aa39590800000000000000
+      internalID: -7668598391365571928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_28
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 3
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fdb6f998790e0310800000000000000
+      internalID: 1373045349978390006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_haerang_fx_back_29
+      rect:
+        serializedVersion: 2
+        x: 2245
+        y: 3
+        width: 449
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5748, y: 0.1391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc288dd835514bc0800000000000000
+      internalID: -3800662907800769351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_haerang_fx_back_00: 4956523884758038019
+      pet_haerang_fx_back_01: 5721347310859248096
+      pet_haerang_fx_back_02: 4552752495375668087
+      pet_haerang_fx_back_03: -7235505803343815753
+      pet_haerang_fx_back_04: 7241496447177698336
+      pet_haerang_fx_back_05: -4590453290698270969
+      pet_haerang_fx_back_06: -2936285330212761197
+      pet_haerang_fx_back_07: -8954747704545911205
+      pet_haerang_fx_back_08: 8235300060894073282
+      pet_haerang_fx_back_09: 4481425573211418154
+      pet_haerang_fx_back_10: -6787955194186678113
+      pet_haerang_fx_back_11: 5473006420285215462
+      pet_haerang_fx_back_12: 1954272901004373186
+      pet_haerang_fx_back_13: 2020128784999814378
+      pet_haerang_fx_back_14: 5479286381470062861
+      pet_haerang_fx_back_15: 6597358883230155205
+      pet_haerang_fx_back_16: 4774557011019121251
+      pet_haerang_fx_back_17: -111472944203737255
+      pet_haerang_fx_back_18: 4716121297285229664
+      pet_haerang_fx_back_19: -6746781370964303636
+      pet_haerang_fx_back_20: -657987821854427044
+      pet_haerang_fx_back_21: 6508756529355819193
+      pet_haerang_fx_back_22: 5547521508104389096
+      pet_haerang_fx_back_23: -432963817310726677
+      pet_haerang_fx_back_24: 6043387750620446838
+      pet_haerang_fx_back_25: -9036607171479646408
+      pet_haerang_fx_back_26: 1282416722285425255
+      pet_haerang_fx_back_27: -7668598391365571928
+      pet_haerang_fx_back_28: 1373045349978390006
+      pet_haerang_fx_back_29: -3800662907800769351
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

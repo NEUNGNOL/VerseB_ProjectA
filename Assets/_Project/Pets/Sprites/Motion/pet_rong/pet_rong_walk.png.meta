@@ -1,0 +1,752 @@
+fileFormatVersion: 2
+guid: a80a5d763929c544f89f42eaaa7b451b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_rong_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e416f42cbbc42ff0800000000000000
+      internalID: -61700485941947167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_01
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06361c21d46ba97b0800000000000000
+      internalID: -5216656776211897504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_02
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b152dedda3bf2d0800000000000000
+      internalID: -3243934381749494936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_03
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70870fb2ac4b789d0800000000000000
+      internalID: -2772048265209677817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_04
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c781349aa9578f0800000000000000
+      internalID: -543358128262448016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_05
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f663800fdb2ccaee0800000000000000
+      internalID: -1248408875656792465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_06
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33658915dea05850800000000000000
+      internalID: 6363778503753950014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 657
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1602c2df247c8d0800000000000000
+      internalID: -2826216586017218064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1261a8d99dc3c6cd0800000000000000
+      internalID: -2563607182532012511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_09
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaada21794e719a80800000000000000
+      internalID: -8461843370956105042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_10
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465b2a24825c72590800000000000000
+      internalID: -7698968261259250332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_11
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379bcbd320b5a0ea0800000000000000
+      internalID: -5905807896159143565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_12
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdbb05753685b2130800000000000000
+      internalID: 3543022715546942428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_13
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8981b4dd1992c6d0800000000000000
+      internalID: -2971644450709599860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_14
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eeab88f5ff604910800000000000000
+      internalID: 1819577351685254880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 438
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382d6834eaee28a60800000000000000
+      internalID: 7674959147217375875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc8950a4e3060290800000000000000
+      internalID: -7924642213834158849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_17
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e319a17bde80bf370800000000000000
+      internalID: 8357283350588330302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_18
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c977e64872794f20800000000000000
+      internalID: 3407380453993707976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_19
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e80c047036b3690800000000000000
+      internalID: -7621389061592150378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_20
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a376932d3314478f0800000000000000
+      internalID: -543737964178872518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_21
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c32984ee4ecc9c0800000000000000
+      internalID: -3905495064766169962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_22
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59b23e9a1b3f72a0800000000000000
+      internalID: -6737601532013659813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 219
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e58c56fd6c27b3c0800000000000000
+      internalID: -4343954464779237920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a91e2fe243e9520800000000000000
+      internalID: 2710661401971628626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_25
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 0
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e42464b6dfb05650800000000000000
+      internalID: 6219682014269023459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_26
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 0
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d246166451cc0a0800000000000000
+      internalID: -6860084740366258938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_27
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 0
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41484e1a4d737da0800000000000000
+      internalID: -5948272925537189556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_walk_28
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 0
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9013f72f62dd7230800000000000000
+      internalID: 3638295448838672539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_rong_walk_00: -61700485941947167
+      pet_rong_walk_01: -5216656776211897504
+      pet_rong_walk_02: -3243934381749494936
+      pet_rong_walk_03: -2772048265209677817
+      pet_rong_walk_04: -543358128262448016
+      pet_rong_walk_05: -1248408875656792465
+      pet_rong_walk_06: 6363778503753950014
+      pet_rong_walk_07: -2826216586017218064
+      pet_rong_walk_08: -2563607182532012511
+      pet_rong_walk_09: -8461843370956105042
+      pet_rong_walk_10: -7698968261259250332
+      pet_rong_walk_11: -5905807896159143565
+      pet_rong_walk_12: 3543022715546942428
+      pet_rong_walk_13: -2971644450709599860
+      pet_rong_walk_14: 1819577351685254880
+      pet_rong_walk_15: 7674959147217375875
+      pet_rong_walk_16: -7924642213834158849
+      pet_rong_walk_17: 8357283350588330302
+      pet_rong_walk_18: 3407380453993707976
+      pet_rong_walk_19: -7621389061592150378
+      pet_rong_walk_20: -543737964178872518
+      pet_rong_walk_21: -3905495064766169962
+      pet_rong_walk_22: -6737601532013659813
+      pet_rong_walk_23: -4343954464779237920
+      pet_rong_walk_24: 2710661401971628626
+      pet_rong_walk_25: 6219682014269023459
+      pet_rong_walk_26: -6860084740366258938
+      pet_rong_walk_27: -5948272925537189556
+      pet_rong_walk_28: 3638295448838672539
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

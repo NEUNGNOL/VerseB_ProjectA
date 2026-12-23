@@ -1,0 +1,488 @@
+fileFormatVersion: 2
+guid: b9ca5205b8b1196439053df8d49d2dbe
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78866d3d6f5481510800000000000000
+      internalID: 1520041800655857799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_01
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed664c287fd968c40800000000000000
+      internalID: 5514268480138143454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_02
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd09623ee96c35030800000000000000
+      internalID: 3482345322605613275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_03
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0499a5001c5a8a890800000000000000
+      internalID: -7446519735503906496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff219076eedb0510800000000000000
+      internalID: 1516550780852711409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e7c976c0a4e17d0800000000000000
+      internalID: -2945835689115353587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1782da1e471fe54d0800000000000000
+      internalID: -3143810005553305487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 462
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fce2c00b595cfeaf0800000000000000
+      internalID: -364855798099333425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e384a7fe756eb6a00800000000000000
+      internalID: 750947028241631294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_09
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ebc3eb0ec21bb90800000000000000
+      internalID: -7227946583176987067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_10
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29202e99af4932650800000000000000
+      internalID: 6206968515491136146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_11
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05cbe40be076b2160800000000000000
+      internalID: 7001803358462721104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627328a3f4e9cf5b0800000000000000
+      internalID: -5333213795592292570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f882a6745c90dab0800000000000000
+      internalID: -4985312900917589771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c28327ff705f5ec0800000000000000
+      internalID: -3576051068571516217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 232
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ee8480ea0e3f960800000000000000
+      internalID: 7634692831391051292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 282
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37182e06b309ca6d0800000000000000
+      internalID: -2977846668895813261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_hongyeom_walk_00: 1520041800655857799
+      pet_hongyeom_walk_01: 5514268480138143454
+      pet_hongyeom_walk_02: 3482345322605613275
+      pet_hongyeom_walk_03: -7446519735503906496
+      pet_hongyeom_walk_04: 1516550780852711409
+      pet_hongyeom_walk_05: -2945835689115353587
+      pet_hongyeom_walk_06: -3143810005553305487
+      pet_hongyeom_walk_07: -364855798099333425
+      pet_hongyeom_walk_08: 750947028241631294
+      pet_hongyeom_walk_09: -7227946583176987067
+      pet_hongyeom_walk_10: 6206968515491136146
+      pet_hongyeom_walk_11: 7001803358462721104
+      pet_hongyeom_walk_12: -5333213795592292570
+      pet_hongyeom_walk_13: -4985312900917589771
+      pet_hongyeom_walk_14: -3576051068571516217
+      pet_hongyeom_walk_15: 7634692831391051292
+      pet_hongyeom_walk_16: -2977846668895813261
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

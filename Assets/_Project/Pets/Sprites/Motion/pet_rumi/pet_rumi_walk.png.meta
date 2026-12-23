@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: 8ce8342952ea3cf4a8b8d9aea1c4918e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_rumi_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b129ddb45dbdf6a0800000000000000
+      internalID: -6413762122645691981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_01
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d0d196051f04db60800000000000000
+      internalID: 7769851840099897552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_02
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d852f8cf3196250800000000000000
+      internalID: 5938299559118998803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_03
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6250f60b677a4b2f0800000000000000
+      internalID: -957956692515027674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85683b89b415d9690800000000000000
+      internalID: -7593824011550489000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa1e82594cff9660800000000000000
+      internalID: 7394906505013500657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_06
+      rect:
+        serializedVersion: 2
+        x: 2172
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45cef480d8c43790800000000000000
+      internalID: -7551189877283437234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2534
+        y: 597
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f92b3c2fb30ad6a0800000000000000
+      internalID: -6423817798874879500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4d0925a3dbca630800000000000000
+      internalID: 3939731832233317585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_09
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0e906e536bc2e80800000000000000
+      internalID: -8201980478739586838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_10
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f7716286590e8820800000000000000
+      internalID: 2922283475369293810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_11
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098732ecc6447eac0800000000000000
+      internalID: -3826014124322359152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80445c864a15e9c40800000000000000
+      internalID: 5520939959777051656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd28ec6faea6b7b50800000000000000
+      internalID: 6591980036982473435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_14
+      rect:
+        serializedVersion: 2
+        x: 2172
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920bc3322e601ab90800000000000000
+      internalID: -7232491958256750551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_15
+      rect:
+        serializedVersion: 2
+        x: 2534
+        y: 398
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83907e41a67c1bb0800000000000000
+      internalID: -4963962254091316341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 572e3674a930b09a0800000000000000
+      internalID: -6265910495398337931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_17
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e1736c6dec084950800000000000000
+      internalID: 6433406281563992547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_18
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0acf5ad862f8114c0800000000000000
+      internalID: -4318513171923600224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4b134b56f532280800000000000000
+      internalID: -9069300334174554883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a873a61ada9f800800000000000000
+      internalID: 646738930287741527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aaedd63a748936e0800000000000000
+      internalID: -1857307710872229214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_22
+      rect:
+        serializedVersion: 2
+        x: 2172
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa8c353049f5f500800000000000000
+      internalID: 429523393650133754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_23
+      rect:
+        serializedVersion: 2
+        x: 2534
+        y: 199
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9fe6d0eb56d8310800000000000000
+      internalID: 1408894125380401576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63a9d79949ceff30800000000000000
+      internalID: 4611344386391384941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_25
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7104d0504b1d060800000000000000
+      internalID: 6976555231563749364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_26
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9af97a04f9ca5060800000000000000
+      internalID: 6943083825530010270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_27
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de0f2d149f4331e0800000000000000
+      internalID: -2219342693800145191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_28
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98deb152a806aae0800000000000000
+      internalID: -1538532729451259749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rumi_walk_29
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 0
+        width: 362
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfacfdd5160b8c990800000000000000
+      internalID: -7365443258331182341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_rumi_walk_00: -6413762122645691981
+      pet_rumi_walk_01: 7769851840099897552
+      pet_rumi_walk_02: 5938299559118998803
+      pet_rumi_walk_03: -957956692515027674
+      pet_rumi_walk_04: -7593824011550489000
+      pet_rumi_walk_05: 7394906505013500657
+      pet_rumi_walk_06: -7551189877283437234
+      pet_rumi_walk_07: -6423817798874879500
+      pet_rumi_walk_08: 3939731832233317585
+      pet_rumi_walk_09: -8201980478739586838
+      pet_rumi_walk_10: 2922283475369293810
+      pet_rumi_walk_11: -3826014124322359152
+      pet_rumi_walk_12: 5520939959777051656
+      pet_rumi_walk_13: 6591980036982473435
+      pet_rumi_walk_14: -7232491958256750551
+      pet_rumi_walk_15: -4963962254091316341
+      pet_rumi_walk_16: -6265910495398337931
+      pet_rumi_walk_17: 6433406281563992547
+      pet_rumi_walk_18: -4318513171923600224
+      pet_rumi_walk_19: -9069300334174554883
+      pet_rumi_walk_20: 646738930287741527
+      pet_rumi_walk_21: -1857307710872229214
+      pet_rumi_walk_22: 429523393650133754
+      pet_rumi_walk_23: 1408894125380401576
+      pet_rumi_walk_24: 4611344386391384941
+      pet_rumi_walk_25: 6976555231563749364
+      pet_rumi_walk_26: 6943083825530010270
+      pet_rumi_walk_27: -2219342693800145191
+      pet_rumi_walk_28: -1538532729451259749
+      pet_rumi_walk_29: -7365443258331182341
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,664 @@
+fileFormatVersion: 2
+guid: 96b6a8a28bf71ee4daee1e2eaeab22a1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_ppyo_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3447b5581affe4b0800000000000000
+      internalID: -5408829645024443332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_01
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c09608a5df442e0800000000000000
+      internalID: -2142308957578261424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_02
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb47ecec40376ab0800000000000000
+      internalID: -5014986553103528975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_03
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3712ea0d749b6cb50800000000000000
+      internalID: 6613176820935041395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_04
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769f7b5c9453bf9d0800000000000000
+      internalID: -2739537357358761625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_05
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01edd3652b631df0800000000000000
+      internalID: -210706949222833907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7945d9964c92e6dc0800000000000000
+      internalID: -3643929124933905257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121eab60dd738ccf0800000000000000
+      internalID: -231873958369369823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a01de4e989b63140800000000000000
+      internalID: 4699147263110090912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_09
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dcc0a534d3ef9630800000000000000
+      internalID: 3936115099917405394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_10
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecd5900e701c5250800000000000000
+      internalID: 5934636542329216230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_11
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fb6a07e492a1ce00800000000000000
+      internalID: 1063309747451227122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_12
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7490c68284b8de8c0800000000000000
+      internalID: -3968362554611463865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_13
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6bbc6c64a1840b0800000000000000
+      internalID: -5744312433425795380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bfb9c706dc877b00800000000000000
+      internalID: 826283907527327670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67bf43767e6dfec0800000000000000
+      internalID: -3531545077768800405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1089e36f0323549b0800000000000000
+      internalID: -5096612217428731903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_17
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30466cc9edd5fce00800000000000000
+      internalID: 1067174847404467203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_18
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cd4c89c77ab7840800000000000000
+      internalID: 5222952346447043627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_19
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40d55e4bddeb5840800000000000000
+      internalID: 5214022519779348559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_20
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0a2c90e481ea120800000000000000
+      internalID: 2426903972649541864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_21
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ef9d997037f5750800000000000000
+      internalID: 6295877280570408563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9bde706796152c0800000000000000
+      internalID: -4444655401577891332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5c6fac3c0028f00800000000000000
+      internalID: 1117456498465097124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831bb1b1ad0942ca0800000000000000
+      internalID: -6042545533592293064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_ppyo_walk_00: -5408829645024443332
+      pet_ppyo_walk_01: -2142308957578261424
+      pet_ppyo_walk_02: -5014986553103528975
+      pet_ppyo_walk_03: 6613176820935041395
+      pet_ppyo_walk_04: -2739537357358761625
+      pet_ppyo_walk_05: -210706949222833907
+      pet_ppyo_walk_06: -3643929124933905257
+      pet_ppyo_walk_07: -231873958369369823
+      pet_ppyo_walk_08: 4699147263110090912
+      pet_ppyo_walk_09: 3936115099917405394
+      pet_ppyo_walk_10: 5934636542329216230
+      pet_ppyo_walk_11: 1063309747451227122
+      pet_ppyo_walk_12: -3968362554611463865
+      pet_ppyo_walk_13: -5744312433425795380
+      pet_ppyo_walk_14: 826283907527327670
+      pet_ppyo_walk_15: -3531545077768800405
+      pet_ppyo_walk_16: -5096612217428731903
+      pet_ppyo_walk_17: 1067174847404467203
+      pet_ppyo_walk_18: 5222952346447043627
+      pet_ppyo_walk_19: 5214022519779348559
+      pet_ppyo_walk_20: 2426903972649541864
+      pet_ppyo_walk_21: 6295877280570408563
+      pet_ppyo_walk_22: -4444655401577891332
+      pet_ppyo_walk_23: 1117456498465097124
+      pet_ppyo_walk_24: -6042545533592293064
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

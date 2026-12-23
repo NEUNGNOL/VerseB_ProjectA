@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 33c4391a56be2584fb733d3a2d3698d5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_mongsil_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4df4208809788b40800000000000000
+      internalID: 5442733227093851466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_01
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0492656aea6b610800000000000000
+      internalID: 1636687544029102315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_02
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ef5deaa404ae570800000000000000
+      internalID: 8496674336492879518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_03
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b3d6c469278fca0800000000000000
+      internalID: -5982906115108815971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8875b065a0eb6d20800000000000000
+      internalID: 3272956555111528590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046c3b1cfcf7d0250800000000000000
+      internalID: 5912522416092071488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c752d2507bd2830800000000000000
+      internalID: 4048092872936094825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_07
+      rect:
+        serializedVersion: 2
+        x: 2310
+        y: 784
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24710d9b98d934aa0800000000000000
+      internalID: -6177921048968685758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9cb29e60e412980800000000000000
+      internalID: -8565479224693241398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_09
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0a208cea7f88f40800000000000000
+      internalID: 5731102855880941788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_10
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17409008cbb2e12a0800000000000000
+      internalID: -6764921501661985679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_11
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4bb40a8ca4c9dbf0800000000000000
+      internalID: -298991654914442420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e62789193676240800000000000000
+      internalID: 4784902606083485281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6beaa4a4952c0d0800000000000000
+      internalID: -3404060192723257625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769187beeaa0c7c50800000000000000
+      internalID: 6664213294992595303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_15
+      rect:
+        serializedVersion: 2
+        x: 2310
+        y: 588
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc07c8927da772fb0800000000000000
+      internalID: -4672631023839973172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793168b8247a00700800000000000000
+      internalID: 504587062515995543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_17
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb274c200ec360f0800000000000000
+      internalID: -1124828981774308363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_18
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cea0931b76af35b50800000000000000
+      internalID: 6580878803780307692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_19
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d3b932ef1977620800000000000000
+      internalID: 2771844616374926690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2a0920477a0da70800000000000000
+      internalID: 8849757384484102898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_21
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce01df5534a4af70800000000000000
+      internalID: 9197656888145153734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_22
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2023acc78b07eea0800000000000000
+      internalID: -5843689313608196054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_23
+      rect:
+        serializedVersion: 2
+        x: 2310
+        y: 392
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ac19b4109a73140800000000000000
+      internalID: 4699410559212309016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faac10c3bf824b030800000000000000
+      internalID: 3509475069137111727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_25
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4005f64c3b8a38360800000000000000
+      internalID: 7170760521752203268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_26
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993f21ace08851440800000000000000
+      internalID: 4905976966191182745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_27
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818c5396f65376b10800000000000000
+      internalID: 1974605714248026136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235459c268a8b7730800000000000000
+      internalID: 3997941403099678002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027ace7ecb7626600800000000000000
+      internalID: 460044172987770656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_30
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c6f810d1e8df470800000000000000
+      internalID: 8430050332738808969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_31
+      rect:
+        serializedVersion: 2
+        x: 2310
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14284c62bb0e5f00800000000000000
+      internalID: 1107335419328472094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01eb45c04b894550800000000000000
+      internalID: 6145596276828004618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_33
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6cddfea274c4a300800000000000000
+      internalID: 262550675135519854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_34
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c445eaa91f560b40800000000000000
+      internalID: 5406112966550832323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_35
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf1a87613c6813a0800000000000000
+      internalID: -6694481886639939639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e22e18097034cb70800000000000000
+      internalID: 8918306458485793504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_37
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5982750938ee86730800000000000000
+      internalID: 3992703318493702293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_idle_38
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c6eedf4fd6019e10800000000000000
+      internalID: 2202549248948364999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_mongsil_idle_00: 5442733227093851466
+      pet_mongsil_idle_01: 1636687544029102315
+      pet_mongsil_idle_02: 8496674336492879518
+      pet_mongsil_idle_03: -5982906115108815971
+      pet_mongsil_idle_04: 3272956555111528590
+      pet_mongsil_idle_05: 5912522416092071488
+      pet_mongsil_idle_06: 4048092872936094825
+      pet_mongsil_idle_07: -6177921048968685758
+      pet_mongsil_idle_08: -8565479224693241398
+      pet_mongsil_idle_09: 5731102855880941788
+      pet_mongsil_idle_10: -6764921501661985679
+      pet_mongsil_idle_11: -298991654914442420
+      pet_mongsil_idle_12: 4784902606083485281
+      pet_mongsil_idle_13: -3404060192723257625
+      pet_mongsil_idle_14: 6664213294992595303
+      pet_mongsil_idle_15: -4672631023839973172
+      pet_mongsil_idle_16: 504587062515995543
+      pet_mongsil_idle_17: -1124828981774308363
+      pet_mongsil_idle_18: 6580878803780307692
+      pet_mongsil_idle_19: 2771844616374926690
+      pet_mongsil_idle_20: 8849757384484102898
+      pet_mongsil_idle_21: 9197656888145153734
+      pet_mongsil_idle_22: -5843689313608196054
+      pet_mongsil_idle_23: 4699410559212309016
+      pet_mongsil_idle_24: 3509475069137111727
+      pet_mongsil_idle_25: 7170760521752203268
+      pet_mongsil_idle_26: 4905976966191182745
+      pet_mongsil_idle_27: 1974605714248026136
+      pet_mongsil_idle_28: 3997941403099678002
+      pet_mongsil_idle_29: 460044172987770656
+      pet_mongsil_idle_30: 8430050332738808969
+      pet_mongsil_idle_31: 1107335419328472094
+      pet_mongsil_idle_32: 6145596276828004618
+      pet_mongsil_idle_33: 262550675135519854
+      pet_mongsil_idle_34: 5406112966550832323
+      pet_mongsil_idle_35: -6694481886639939639
+      pet_mongsil_idle_36: 8918306458485793504
+      pet_mongsil_idle_37: 3992703318493702293
+      pet_mongsil_idle_38: 2202549248948364999
+      pet_mongsil_idle_39: -7919906487878684673
+      pet_mongsil_idle_40: -3797994384502947332
+      pet_mongsil_idle_41: -1159241646719385999
+      pet_mongsil_idle_42: -9084124297989607460
+      pet_mongsil_idle_43: -1171871343699788900
+      pet_mongsil_idle_44: -5799598458837556683
+      pet_mongsil_idle_45: -8735351927608439994
+      pet_mongsil_idle_46: 1592665337544125109
+      pet_mongsil_idle_47: -9061472731569768789
+      pet_mongsil_idle_48: 5722751797352959993
+      pet_mongsil_idle_49: 931641938250218127
+      pet_mongsil_idle_50: 909615109515231009
+      pet_mongsil_idle_51: -736015030593775855
+      pet_mongsil_idle_52: -4036997965187418449
+      pet_mongsil_idle_53: 4830651638142438795
+      pet_mongsil_idle_54: 5976391666800457925
+      pet_mongsil_idle_55: 3630489882190302757
+      pet_mongsil_idle_56: -5494477671693053696
+      pet_mongsil_idle_57: 4932985632005155744
+      pet_mongsil_idle_58: 568030610719612668
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

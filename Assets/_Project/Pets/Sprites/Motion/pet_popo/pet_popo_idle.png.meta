@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 9496e9e938bd24e4a8d87f7af25ecba4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_popo_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9cb0bb6f0c695120800000000000000
+      internalID: 2403070689665924252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_01
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d3ff25b7bc7da30800000000000000
+      internalID: 4240081304726486392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_02
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391515fe470431920800000000000000
+      internalID: 2959780251088015763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_03
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ca4a6ca33c00d50800000000000000
+      internalID: 6701570902735498326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84cb581a8cba22370800000000000000
+      internalID: 8296382341761580104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_05
+      rect:
+        serializedVersion: 2
+        x: 2150
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ce523837aa41380800000000000000
+      internalID: -9001382342108517244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_06
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4dc2ca8b6a8f9a0800000000000000
+      internalID: -6199021574982675254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_07
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 986
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3cab73d7192750e0800000000000000
+      internalID: -2281309503930782661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c1781ee746b7440800000000000000
+      internalID: 4934648312826895472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_09
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e5a3cc7c885a8ad0800000000000000
+      internalID: -2699247666243328537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_10
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d693ddde760f530800000000000000
+      internalID: 3886720749737176426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251fa4f26572d7a70800000000000000
+      internalID: 8826254095830151506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d66379811a47670800000000000000
+      internalID: 8535624320762146205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_13
+      rect:
+        serializedVersion: 2
+        x: 2150
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77e849422f4ebd10800000000000000
+      internalID: 2143237481351931774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_14
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16cf91ce472be110800000000000000
+      internalID: 1291168937381185054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_15
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 740
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dac4452e58e1d720800000000000000
+      internalID: 2869329928661551825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b434e1923f230b220800000000000000
+      internalID: 2499553813138916171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_17
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9663b5a60f452fe60800000000000000
+      internalID: 7994545680089298537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_18
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d7c4b2554d2da80800000000000000
+      internalID: -8443452889102516977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_19
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67998d11e5c462170800000000000000
+      internalID: 8153288142310906230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6736a47c1b70bc80800000000000000
+      internalID: -8309005950352214163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_21
+      rect:
+        serializedVersion: 2
+        x: 2150
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cecc15d1d9a863ff0800000000000000
+      internalID: -56705537889153812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_22
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99c51f7d3059b8f0800000000000000
+      internalID: -524299656556590692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_23
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 494
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 202b703692ceb4e50800000000000000
+      internalID: 6794784125317788162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76f5ac2b65bf9600800000000000000
+      internalID: 477299557439764090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_25
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41910028e3473330800000000000000
+      internalID: 3690493083901858126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_26
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c83287c58f12480d0800000000000000
+      internalID: -3421572466307751028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_27
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43dc0eb9348323f20800000000000000
+      internalID: 3400842531647311156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9062da18680cbb0800000000000000
+      internalID: -4917782901574727203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_29
+      rect:
+        serializedVersion: 2
+        x: 2150
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac55f83ae7c70feb0800000000000000
+      internalID: -4688110328740882998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_30
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696275d6cb656c490800000000000000
+      internalID: -7726392743419238762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_31
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 248
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b18954a5d844090800000000000000
+      internalID: -8051154814977434852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb67eafb3a6215220800000000000000
+      internalID: 2472800155140519612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_33
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 2
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd833b9bbcebc150800000000000000
+      internalID: 5894064827851312581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_34
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 2
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04de1b1cd19c54b70800000000000000
+      internalID: 8882726969699069248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_35
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 2
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d832b5729daffe0800000000000000
+      internalID: -1154371591411102347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 2
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be802f0d7a6873f10800000000000000
+      internalID: 2249414594218035435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_37
+      rect:
+        serializedVersion: 2
+        x: 2150
+        y: 2
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f232f6c2a01b0b780800000000000000
+      internalID: -8669234625434934481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_popo_idle_38
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 2
+        width: 430
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bcc4000b23542870800000000000000
+      internalID: 8657135827861949623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_popo_idle_00: 2403070689665924252
+      pet_popo_idle_01: 4240081304726486392
+      pet_popo_idle_02: 2959780251088015763
+      pet_popo_idle_03: 6701570902735498326
+      pet_popo_idle_04: 8296382341761580104
+      pet_popo_idle_05: -9001382342108517244
+      pet_popo_idle_06: -6199021574982675254
+      pet_popo_idle_07: -2281309503930782661
+      pet_popo_idle_08: 4934648312826895472
+      pet_popo_idle_09: -2699247666243328537
+      pet_popo_idle_10: 3886720749737176426
+      pet_popo_idle_11: 8826254095830151506
+      pet_popo_idle_12: 8535624320762146205
+      pet_popo_idle_13: 2143237481351931774
+      pet_popo_idle_14: 1291168937381185054
+      pet_popo_idle_15: 2869329928661551825
+      pet_popo_idle_16: 2499553813138916171
+      pet_popo_idle_17: 7994545680089298537
+      pet_popo_idle_18: -8443452889102516977
+      pet_popo_idle_19: 8153288142310906230
+      pet_popo_idle_20: -8309005950352214163
+      pet_popo_idle_21: -56705537889153812
+      pet_popo_idle_22: -524299656556590692
+      pet_popo_idle_23: 6794784125317788162
+      pet_popo_idle_24: 477299557439764090
+      pet_popo_idle_25: 3690493083901858126
+      pet_popo_idle_26: -3421572466307751028
+      pet_popo_idle_27: 3400842531647311156
+      pet_popo_idle_28: -4917782901574727203
+      pet_popo_idle_29: -4688110328740882998
+      pet_popo_idle_30: -7726392743419238762
+      pet_popo_idle_31: -8051154814977434852
+      pet_popo_idle_32: 2472800155140519612
+      pet_popo_idle_33: 5894064827851312581
+      pet_popo_idle_34: 8882726969699069248
+      pet_popo_idle_35: -1154371591411102347
+      pet_popo_idle_36: 2249414594218035435
+      pet_popo_idle_37: -8669234625434934481
+      pet_popo_idle_38: 8657135827861949623
+      pet_popo_idle_39: -7257150604895080542
+      pet_popo_idle_40: 3707143159831639362
+      pet_popo_idle_41: -4842836138348836178
+      pet_popo_idle_42: -7421172324862369990
+      pet_popo_idle_43: -5379828498361073303
+      pet_popo_idle_44: -1073122096364232977
+      pet_popo_idle_45: 1652264462597224079
+      pet_popo_idle_46: 7105452950837868895
+      pet_popo_idle_47: -8568259880722327481
+      pet_popo_idle_48: 2739053665436544864
+      pet_popo_idle_49: -6153671645912966557
+      pet_popo_idle_50: -2103398148455236944
+      pet_popo_idle_51: 7689613840639501833
+      pet_popo_idle_52: 4065564643299123069
+      pet_popo_idle_53: 4859125222804424016
+      pet_popo_idle_54: -6171166612720519319
+      pet_popo_idle_55: 618146023575137996
+      pet_popo_idle_56: 4629958762819533137
+      pet_popo_idle_57: 7848011183437312773
+      pet_popo_idle_58: 4326844973085006013
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

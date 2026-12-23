@@ -1,0 +1,488 @@
+fileFormatVersion: 2
+guid: e1eed7e6e5b139c4f9120d4f42144772
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_hwarong_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b9fdebc144f00930800000000000000
+      internalID: 4107551423593314739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_01
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d275e2323992a20800000000000000
+      internalID: 3038121202948713731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_02
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 445ee43c3bc607a80800000000000000
+      internalID: -8471151379752229564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_03
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241186b7c38f98550800000000000000
+      internalID: 6163730503685378370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da2fe61adef107b0800000000000000
+      internalID: -5259642677150930219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_05
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f5b86ef5ab22510800000000000000
+      internalID: 1522984545057202077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_06
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3783a99cef68470800000000000000
+      internalID: 8396678697108141016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_07
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70237efe996e7a9e0800000000000000
+      internalID: -1610064792932371961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0926ef3ed5460f690800000000000000
+      internalID: -7570440619189968240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_09
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8d915508ed0c610800000000000000
+      internalID: 1639554907127797946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_10
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b58b3b05edab1a90800000000000000
+      internalID: -7342083568249895497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_11
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894a0db8a63e04540800000000000000
+      internalID: 4990238433878254744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93eb2deec2f39d380800000000000000
+      internalID: -8946049722576880071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_13
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a67a7f3613b17410800000000000000
+      internalID: 1473155461262505634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_14
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a510857e4c2934690800000000000000
+      internalID: -7619084770188197542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_15
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573a9e71b2f698830800000000000000
+      internalID: 4073909568808788853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb59ebc621bb1c00800000000000000
+      internalID: 872485733014264809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_hwarong_walk_00: 4107551423593314739
+      pet_hwarong_walk_01: 3038121202948713731
+      pet_hwarong_walk_02: -8471151379752229564
+      pet_hwarong_walk_03: 6163730503685378370
+      pet_hwarong_walk_04: -5259642677150930219
+      pet_hwarong_walk_05: 1522984545057202077
+      pet_hwarong_walk_06: 8396678697108141016
+      pet_hwarong_walk_07: -1610064792932371961
+      pet_hwarong_walk_08: -7570440619189968240
+      pet_hwarong_walk_09: 1639554907127797946
+      pet_hwarong_walk_10: -7342083568249895497
+      pet_hwarong_walk_11: 4990238433878254744
+      pet_hwarong_walk_12: -8946049722576880071
+      pet_hwarong_walk_13: 1473155461262505634
+      pet_hwarong_walk_14: -7619084770188197542
+      pet_hwarong_walk_15: 4073909568808788853
+      pet_hwarong_walk_16: 872485733014264809
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

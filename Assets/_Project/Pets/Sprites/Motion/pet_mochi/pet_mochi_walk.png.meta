@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: e47d780b9bd9fd348a8336e64c203cb6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_mochi_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777c725ced12289d0800000000000000
+      internalID: -2773617179832629385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_01
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c062185cc50fc5160800000000000000
+      internalID: 7015746600777623052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_02
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe6c253681725b20800000000000000
+      internalID: 3121682312952835830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_03
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75307a572fe7aef90800000000000000
+      internalID: -6923581897307651241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_04
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7788ba98b2d5490800000000000000
+      internalID: -7755995112973764662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15a057b5db055540800000000000000
+      internalID: 4995912374168888602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805ca5be336a9a280800000000000000
+      internalID: -9031504835792681720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd262fd6338a0e080800000000000000
+      internalID: -9160136703230188837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97d39106d0494ef0800000000000000
+      internalID: -123496226882332772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_09
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ca600b79d025130800000000000000
+      internalID: 3553918001093192821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_10
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed7beac0a7b15820800000000000000
+      internalID: 2905305135857761774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_11
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 689654c154d8e2aa0800000000000000
+      internalID: -6183849910366541434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_12
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8920785c9726315c0800000000000000
+      internalID: -4245941748535721320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec8f7730de445e00800000000000000
+      internalID: 1032536870765956331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362681b91e972bdd0800000000000000
+      internalID: -2471779235596311965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bbea6f8fa6ab67c0800000000000000
+      internalID: -4076981764698215501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b62fe28e61e990a0800000000000000
+      internalID: -6874215491444988235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_17
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b15886f25194670800000000000000
+      internalID: 8523367063136574251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_18
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc086e99d7861ee40800000000000000
+      internalID: 5683939093380497612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_19
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfbbc466995d5e70800000000000000
+      internalID: 9105532524084051915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_20
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c6cb2020f28ffe0800000000000000
+      internalID: -1155121618738189211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa47c63e100ff350800000000000000
+      internalID: 6052556553977285288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35a14fd8a256c930800000000000000
+      internalID: 4163105790804206906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a2e6cdc36e88d60800000000000000
+      internalID: 7892811496037427811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82234d4986b84010800000000000000
+      internalID: 1173388403753034379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_25
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff978ed6fec123f0800000000000000
+      internalID: -927232488570904585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_26
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae5519d8eeac1ce0800000000000000
+      internalID: -1433078266312958297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_27
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0031b8a1ca572a0800000000000000
+      internalID: -6740292037287673656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_28
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78521fa388857fa70800000000000000
+      internalID: 8860648134002419079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_29
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9860aa38aa2f1d0800000000000000
+      internalID: -3318402492948641326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_30
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929085c02bc48f260800000000000000
+      internalID: 7131534337536166185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_31
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde929feb28fd5770800000000000000
+      internalID: 8601303730934161119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_walk_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78319c33202cd8ca0800000000000000
+      internalID: -6012936612755205241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_mochi_walk_00: -2773617179832629385
+      pet_mochi_walk_01: 7015746600777623052
+      pet_mochi_walk_02: 3121682312952835830
+      pet_mochi_walk_03: -6923581897307651241
+      pet_mochi_walk_04: -7755995112973764662
+      pet_mochi_walk_05: 4995912374168888602
+      pet_mochi_walk_06: -9031504835792681720
+      pet_mochi_walk_07: -9160136703230188837
+      pet_mochi_walk_08: -123496226882332772
+      pet_mochi_walk_09: 3553918001093192821
+      pet_mochi_walk_10: 2905305135857761774
+      pet_mochi_walk_11: -6183849910366541434
+      pet_mochi_walk_12: -4245941748535721320
+      pet_mochi_walk_13: 1032536870765956331
+      pet_mochi_walk_14: -2471779235596311965
+      pet_mochi_walk_15: -4076981764698215501
+      pet_mochi_walk_16: -6874215491444988235
+      pet_mochi_walk_17: 8523367063136574251
+      pet_mochi_walk_18: 5683939093380497612
+      pet_mochi_walk_19: 9105532524084051915
+      pet_mochi_walk_20: -1155121618738189211
+      pet_mochi_walk_21: 6052556553977285288
+      pet_mochi_walk_22: 4163105790804206906
+      pet_mochi_walk_23: 7892811496037427811
+      pet_mochi_walk_24: 1173388403753034379
+      pet_mochi_walk_25: -927232488570904585
+      pet_mochi_walk_26: -1433078266312958297
+      pet_mochi_walk_27: -6740292037287673656
+      pet_mochi_walk_28: 8860648134002419079
+      pet_mochi_walk_29: -3318402492948641326
+      pet_mochi_walk_30: 7131534337536166185
+      pet_mochi_walk_31: 8601303730934161119
+      pet_mochi_walk_32: -6012936612755205241
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

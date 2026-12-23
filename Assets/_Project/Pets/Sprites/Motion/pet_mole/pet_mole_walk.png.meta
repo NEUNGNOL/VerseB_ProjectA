@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 7af4f94bd802e9a4aab86ac557df3b6b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_mole_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3b6074ba39fdab0800000000000000
+      internalID: -4981100299008166933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_01
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a51abfb235513b80800000000000000
+      internalID: -8416852552125377111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_02
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 822d86780c1fcab90800000000000000
+      internalID: -7229137492628680152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_03
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54508f804e6b858b0800000000000000
+      internalID: -5163175882261002939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_04
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d6bd585e06db790800000000000000
+      internalID: -7512742064474591919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7092af7236fe029a0800000000000000
+      internalID: -6259740272893482745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10bc61d2f2069600800000000000000
+      internalID: 474570052653068319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 411
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6540e6c9dda7ade70800000000000000
+      internalID: 9140753485932659798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483f366cf967a8ad0800000000000000
+      internalID: -2699214598054874236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_09
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754696aedd43a9e50800000000000000
+      internalID: 6816819113703859287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_10
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b7f05d9603bf950800000000000000
+      internalID: 6483829319634221947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_11
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc27169f9a9bac530800000000000000
+      internalID: 3876114568990257867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_12
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ab80d4366f91e30800000000000000
+      internalID: 4474878611123911201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4d36de32cc76ef0800000000000000
+      internalID: -114898810795993860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be19a2cf4f81cc110800000000000000
+      internalID: 1282427434375483883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 206
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d066a4a6c1c34d300800000000000000
+      internalID: 275911569916454413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3909bd55661762ce0800000000000000
+      internalID: -1430331147302498157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_17
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 1
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fca8bc6fe6d1100800000000000000
+      internalID: 80342374618418999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_18
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a92a98eb8911acb0800000000000000
+      internalID: -4854570834635118174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_19
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 1
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46522e26809245a60800000000000000
+      internalID: 7661793982059521380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_20
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0723a0b92c8c0490800000000000000
+      internalID: -7778688345690659060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mole_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 1
+        width: 212
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd61d324610b0ac0800000000000000
+      internalID: -3888012323695006283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_mole_walk_00: -4981100299008166933
+      pet_mole_walk_01: -8416852552125377111
+      pet_mole_walk_02: -7229137492628680152
+      pet_mole_walk_03: -5163175882261002939
+      pet_mole_walk_04: -7512742064474591919
+      pet_mole_walk_05: -6259740272893482745
+      pet_mole_walk_06: 474570052653068319
+      pet_mole_walk_07: 9140753485932659798
+      pet_mole_walk_08: -2699214598054874236
+      pet_mole_walk_09: 6816819113703859287
+      pet_mole_walk_10: 6483829319634221947
+      pet_mole_walk_11: 3876114568990257867
+      pet_mole_walk_12: 4474878611123911201
+      pet_mole_walk_13: -114898810795993860
+      pet_mole_walk_14: 1282427434375483883
+      pet_mole_walk_15: 275911569916454413
+      pet_mole_walk_16: -1430331147302498157
+      pet_mole_walk_17: 80342374618418999
+      pet_mole_walk_18: -4854570834635118174
+      pet_mole_walk_19: 7661793982059521380
+      pet_mole_walk_20: -7778688345690659060
+      pet_mole_walk_21: -3888012323695006283
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

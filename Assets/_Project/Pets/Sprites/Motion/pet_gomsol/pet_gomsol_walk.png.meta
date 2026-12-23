@@ -1,0 +1,752 @@
+fileFormatVersion: 2
+guid: 0a9d9e151d8b0dd408fd1e28d924ca19
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_gomsol_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25323560cc2b3a9e0800000000000000
+      internalID: -1611247652319321262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_01
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8f8f379ab5ec1c0800000000000000
+      internalID: -4481543795833767695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_02
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d56fbe85ffd19af0800000000000000
+      internalID: -391285446849632810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_03
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82dd5fd70c387640800000000000000
+      internalID: 5077874584370139788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_04
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f310f54c83128b520800000000000000
+      internalID: 2717958902814540095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d19443de6b9b2e0800000000000000
+      internalID: -2109453820545655450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4099c7309e207200800000000000000
+      internalID: 175691582413574218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 603
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf7af056902d3c20800000000000000
+      internalID: 3187739941223956416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afcad6bc17d97620800000000000000
+      internalID: 2772483563950100391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_09
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d104fcab81b5cef0800000000000000
+      internalID: -88469404203613744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_10
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ee79c11aaa44110800000000000000
+      internalID: 1244307006007275029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_11
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbeb607263dc1850800000000000000
+      internalID: 6349181994431933375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_12
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0da07c7de3f0e20800000000000000
+      internalID: 3318940546873610418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da6da5605b7f5da0800000000000000
+      internalID: -5953904597127042350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db8d13595277f770800000000000000
+      internalID: 8644503737733057496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 402
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2ec5d01f75606c0800000000000000
+      internalID: -4177554911516630332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c733a644072cf81b0800000000000000
+      internalID: -5652085219886746756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_17
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01fa2173d1a005fb0800000000000000
+      internalID: -4661214493734162672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_18
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc86462c873e69be0800000000000000
+      internalID: -1470738120492947252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_19
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf0f7ec55a6fd8e0800000000000000
+      internalID: -1666496420334596172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_20
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabc05ce487fc8a50800000000000000
+      internalID: 6524862110425467822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6ba03e3958f7ab00800000000000000
+      internalID: 839912917707041646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82355147093279c0800000000000000
+      internalID: -3931016821417364849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 201
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2068780132be2f10800000000000000
+      internalID: 2246929187769704490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386d6b46ceb865ad0800000000000000
+      internalID: -2713827878025898365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_25
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 0
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec16b3b1e0b611b0800000000000000
+      internalID: -5686162996079485727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_26
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 0
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: debb72c773d248bd0800000000000000
+      internalID: -2628926566148097043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_27
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 0
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c445abe2371d49420800000000000000
+      internalID: 2635961974553990220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_walk_28
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 0
+        width: 218
+        height: 201
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d7adea4344b9970800000000000000
+      internalID: 8762672493041974685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_gomsol_walk_00: -1611247652319321262
+      pet_gomsol_walk_01: -4481543795833767695
+      pet_gomsol_walk_02: -391285446849632810
+      pet_gomsol_walk_03: 5077874584370139788
+      pet_gomsol_walk_04: 2717958902814540095
+      pet_gomsol_walk_05: -2109453820545655450
+      pet_gomsol_walk_06: 175691582413574218
+      pet_gomsol_walk_07: 3187739941223956416
+      pet_gomsol_walk_08: 2772483563950100391
+      pet_gomsol_walk_09: -88469404203613744
+      pet_gomsol_walk_10: 1244307006007275029
+      pet_gomsol_walk_11: 6349181994431933375
+      pet_gomsol_walk_12: 3318940546873610418
+      pet_gomsol_walk_13: -5953904597127042350
+      pet_gomsol_walk_14: 8644503737733057496
+      pet_gomsol_walk_15: -4177554911516630332
+      pet_gomsol_walk_16: -5652085219886746756
+      pet_gomsol_walk_17: -4661214493734162672
+      pet_gomsol_walk_18: -1470738120492947252
+      pet_gomsol_walk_19: -1666496420334596172
+      pet_gomsol_walk_20: 6524862110425467822
+      pet_gomsol_walk_21: 839912917707041646
+      pet_gomsol_walk_22: -3931016821417364849
+      pet_gomsol_walk_23: 2246929187769704490
+      pet_gomsol_walk_24: -2713827878025898365
+      pet_gomsol_walk_25: -5686162996079485727
+      pet_gomsol_walk_26: -2628926566148097043
+      pet_gomsol_walk_27: 2635961974553990220
+      pet_gomsol_walk_28: 8762672493041974685
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

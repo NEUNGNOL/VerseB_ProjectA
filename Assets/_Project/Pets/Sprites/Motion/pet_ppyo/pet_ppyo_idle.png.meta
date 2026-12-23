@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 7648719b9866a8b4c9c6558d14cf0dad
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_ppyo_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3e473fc4a4adac0800000000000000
+      internalID: -3829666838762691664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_01
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a4bb4db7b417010800000000000000
+      internalID: 1184811172197255773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_02
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810e7ae4c378f3af0800000000000000
+      internalID: -414463947607384040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_03
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06f6b7f071c05c570800000000000000
+      internalID: 8486202366033096544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_04
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76932d12b38fdd0f0800000000000000
+      internalID: -1090442601899607705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_05
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49326385647144060800000000000000
+      internalID: 6936694916952499092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec605426c1a3480d0800000000000000
+      internalID: -3421545923312548146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_07
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 800
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734c2581ea66cbfc0800000000000000
+      internalID: -3477791914318445513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc55eb013cad16d0800000000000000
+      internalID: -3018066848615408443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_09
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b66291639f11350800000000000000
+      internalID: 5985839390497598227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_10
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a99ff5e2b7c0060800000000000000
+      internalID: 6921042166470515221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_11
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92091fb1c108ea40800000000000000
+      internalID: 5397566085049942685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_12
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fe854095bba64d0800000000000000
+      internalID: -3140491799138078888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_13
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149e0865b4a26e710800000000000000
+      internalID: 1722110410577996097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e2b1cfea0623070800000000000000
+      internalID: 8084630585753677393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_15
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 600
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ae9648dc34b78c0800000000000000
+      internalID: -4000529294019663212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0de09b5875b2de90800000000000000
+      internalID: -7002334942070772468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_17
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57385edf23f8e320800000000000000
+      internalID: 2587585372843685726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_18
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e21229893cfaac0800000000000000
+      internalID: -3841636897069650410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_19
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae08bddb0b0c2cae0800000000000000
+      internalID: -1530449058020491030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_20
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5b05a18c6ef9910800000000000000
+      internalID: 1846448119354537448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_21
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4809375b67e2a2b80800000000000000
+      internalID: -8418865466030452604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_22
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a756ee588e328c0800000000000000
+      internalID: -4025117980011169133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_23
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 400
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2455317fb6e6d92b0800000000000000
+      internalID: -5576179353629010622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37ab4198f805cb40800000000000000
+      internalID: 5459779986939160380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_25
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b989b380c735c120800000000000000
+      internalID: 2433412473646844342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_26
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae8fe03addfea580800000000000000
+      internalID: -8813828307151778134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_27
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417f9044758dfdc80800000000000000
+      internalID: -8295674119277906156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_28
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ac2779a3e9354c0800000000000000
+      internalID: -4299919244722517488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_29
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b16eaad7d8c4d140800000000000000
+      internalID: 4743637136940360114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_30
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754c6ee3a7b84c2b0800000000000000
+      internalID: -5565169882365508521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_31
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 200
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed0e283b64cb1aea0800000000000000
+      internalID: -5863198228014243618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9c426fadd73b890800000000000000
+      internalID: -7443467379727349278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_33
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80500348a9191fdc0800000000000000
+      internalID: -3606941733718326008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_34
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c13f042c0e59a580800000000000000
+      internalID: -8815411389363441210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_35
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bc3def94e57adb0800000000000000
+      internalID: -4780748807529575588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_36
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25137d8284da933c0800000000000000
+      internalID: -4379278637206654638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_37
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9eb23dbada978f20800000000000000
+      internalID: 3424876305906319005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ppyo_idle_38
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 0
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024a9cf26d3a464b0800000000000000
+      internalID: -5448049508891384800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_ppyo_idle_00: -3829666838762691664
+      pet_ppyo_idle_01: 1184811172197255773
+      pet_ppyo_idle_02: -414463947607384040
+      pet_ppyo_idle_03: 8486202366033096544
+      pet_ppyo_idle_04: -1090442601899607705
+      pet_ppyo_idle_05: 6936694916952499092
+      pet_ppyo_idle_06: -3421545923312548146
+      pet_ppyo_idle_07: -3477791914318445513
+      pet_ppyo_idle_08: -3018066848615408443
+      pet_ppyo_idle_09: 5985839390497598227
+      pet_ppyo_idle_10: 6921042166470515221
+      pet_ppyo_idle_11: 5397566085049942685
+      pet_ppyo_idle_12: -3140491799138078888
+      pet_ppyo_idle_13: 1722110410577996097
+      pet_ppyo_idle_14: 8084630585753677393
+      pet_ppyo_idle_15: -4000529294019663212
+      pet_ppyo_idle_16: -7002334942070772468
+      pet_ppyo_idle_17: 2587585372843685726
+      pet_ppyo_idle_18: -3841636897069650410
+      pet_ppyo_idle_19: -1530449058020491030
+      pet_ppyo_idle_20: 1846448119354537448
+      pet_ppyo_idle_21: -8418865466030452604
+      pet_ppyo_idle_22: -4025117980011169133
+      pet_ppyo_idle_23: -5576179353629010622
+      pet_ppyo_idle_24: 5459779986939160380
+      pet_ppyo_idle_25: 2433412473646844342
+      pet_ppyo_idle_26: -8813828307151778134
+      pet_ppyo_idle_27: -8295674119277906156
+      pet_ppyo_idle_28: -4299919244722517488
+      pet_ppyo_idle_29: 4743637136940360114
+      pet_ppyo_idle_30: -5565169882365508521
+      pet_ppyo_idle_31: -5863198228014243618
+      pet_ppyo_idle_32: -7443467379727349278
+      pet_ppyo_idle_33: -3606941733718326008
+      pet_ppyo_idle_34: -8815411389363441210
+      pet_ppyo_idle_35: -4780748807529575588
+      pet_ppyo_idle_36: -4379278637206654638
+      pet_ppyo_idle_37: 3424876305906319005
+      pet_ppyo_idle_38: -5448049508891384800
+      pet_ppyo_idle_39: 4430373274490035199
+      pet_ppyo_idle_40: -7256726805412548470
+      pet_ppyo_idle_41: 3285514449971338315
+      pet_ppyo_idle_42: -7478762149795149133
+      pet_ppyo_idle_43: -6598820488930035398
+      pet_ppyo_idle_44: 7423774570688807211
+      pet_ppyo_idle_45: 1249624158761552098
+      pet_ppyo_idle_46: -6639745794718891524
+      pet_ppyo_idle_47: -7012835728131913587
+      pet_ppyo_idle_48: -3637908852291286748
+      pet_ppyo_idle_49: 6115169545256889086
+      pet_ppyo_idle_50: -227086314973480285
+      pet_ppyo_idle_51: 2736315270748521636
+      pet_ppyo_idle_52: 922541722988758316
+      pet_ppyo_idle_53: 7718244233527241734
+      pet_ppyo_idle_54: -7347050527912456337
+      pet_ppyo_idle_55: -1472881961830167192
+      pet_ppyo_idle_56: 9205691064428840174
+      pet_ppyo_idle_57: 4797953532455560900
+      pet_ppyo_idle_58: 5981683099201441838
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

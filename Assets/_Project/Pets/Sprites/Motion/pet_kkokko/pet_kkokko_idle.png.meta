@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 9790e9b3fb7a0d541b09bcc20ac0aa95
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_kkokko_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f596233d67cc6fb20800000000000000
+      internalID: 3167944198623226207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_01
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e531bdc5038b8940800000000000000
+      internalID: 5299473447480538597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_02
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a3c376750409590800000000000000
+      internalID: -7669559421273622000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_03
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d1eea1b19b28e20800000000000000
+      internalID: 3351444598784138531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_04
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53def06bbbb8423d0800000000000000
+      internalID: -3232304994215531211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401a1107afdc44b30800000000000000
+      internalID: 4270764822159794436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd42bac22e9cf480800000000000000
+      internalID: -8864036094305219139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_07
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 858
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ceb19015795f0d60800000000000000
+      internalID: 7858598234108837576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a165cbf9c01c950800000000000000
+      internalID: 6467464420079835726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_09
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da6fcaba8361e120800000000000000
+      internalID: 2441341920502311641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac54bd782fdbe6d10800000000000000
+      internalID: 2120841323897112010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_11
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be9b2381dae90550800000000000000
+      internalID: 6127686953584008883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_12
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281e1fe475e725560800000000000000
+      internalID: 7301036859372724610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28e54efa53ceba80800000000000000
+      internalID: -8449101055320004561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc453d4634f3de70800000000000000
+      internalID: 9138916582925618387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_15
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 644
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fca5a403554da860800000000000000
+      internalID: 7542761173778017524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a051fe0337eef5f80800000000000000
+      internalID: -8115505824988719862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_17
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b1c5ea53089ece0800000000000000
+      internalID: -1375427243138081977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_18
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983a9a38f4c7ffa40800000000000000
+      internalID: 5404174758821077897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_19
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331d23cba25ec7580800000000000000
+      internalID: -8827929197844180685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_20
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85df47b99e4a6c8f0800000000000000
+      internalID: -520547383672242856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_21
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cecf6be88c44e590800000000000000
+      internalID: -7645902116419023160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_22
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b38c6cb6187f6e0800000000000000
+      internalID: -1803830825842099307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_23
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 430
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e41bb5918d8f8b0800000000000000
+      internalID: -5118103373082440103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16b14e04cd0f1240800000000000000
+      internalID: 4764542066485212699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_25
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e65761e2da934a0800000000000000
+      internalID: -6613064164359967225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_26
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e96af1695ed44a0800000000000000
+      internalID: -6607372645343781313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_27
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aaa90e0bd2fbe340800000000000000
+      internalID: 4894272442715450017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_28
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a113b3e6bd4f22d0800000000000000
+      internalID: -3301334553939734110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76476629b0ec75910800000000000000
+      internalID: 1826154723018175591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_30
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d4981a7b4d4f350800000000000000
+      internalID: 6049694084619652465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_31
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 216
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ee0ecebead7a660800000000000000
+      internalID: 7397121619805662756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67b3e5de2c014b90800000000000000
+      internalID: -7259507729048029329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_33
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 2
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f802f10a92ae330800000000000000
+      internalID: 3740848208178351961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_34
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 2
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ba687682ca125b0800000000000000
+      internalID: -5394841589077595240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_35
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 2
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa522d4ce895ddf0800000000000000
+      internalID: -156050471400613135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_36
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 2
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2859200a0363320800000000000000
+      internalID: 2537268903866106585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_37
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 2
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f1c5b0838ddb210800000000000000
+      internalID: 1350473198501371759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_idle_38
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 2
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea53e3b8faca2f40800000000000000
+      internalID: 5704595047536876262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_kkokko_idle_00: 3167944198623226207
+      pet_kkokko_idle_01: 5299473447480538597
+      pet_kkokko_idle_02: -7669559421273622000
+      pet_kkokko_idle_03: 3351444598784138531
+      pet_kkokko_idle_04: -3232304994215531211
+      pet_kkokko_idle_05: 4270764822159794436
+      pet_kkokko_idle_06: -8864036094305219139
+      pet_kkokko_idle_07: 7858598234108837576
+      pet_kkokko_idle_08: 6467464420079835726
+      pet_kkokko_idle_09: 2441341920502311641
+      pet_kkokko_idle_10: 2120841323897112010
+      pet_kkokko_idle_11: 6127686953584008883
+      pet_kkokko_idle_12: 7301036859372724610
+      pet_kkokko_idle_13: -8449101055320004561
+      pet_kkokko_idle_14: 9138916582925618387
+      pet_kkokko_idle_15: 7542761173778017524
+      pet_kkokko_idle_16: -8115505824988719862
+      pet_kkokko_idle_17: -1375427243138081977
+      pet_kkokko_idle_18: 5404174758821077897
+      pet_kkokko_idle_19: -8827929197844180685
+      pet_kkokko_idle_20: -520547383672242856
+      pet_kkokko_idle_21: -7645902116419023160
+      pet_kkokko_idle_22: -1803830825842099307
+      pet_kkokko_idle_23: -5118103373082440103
+      pet_kkokko_idle_24: 4764542066485212699
+      pet_kkokko_idle_25: -6613064164359967225
+      pet_kkokko_idle_26: -6607372645343781313
+      pet_kkokko_idle_27: 4894272442715450017
+      pet_kkokko_idle_28: -3301334553939734110
+      pet_kkokko_idle_29: 1826154723018175591
+      pet_kkokko_idle_30: 6049694084619652465
+      pet_kkokko_idle_31: 7397121619805662756
+      pet_kkokko_idle_32: -7259507729048029329
+      pet_kkokko_idle_33: 3740848208178351961
+      pet_kkokko_idle_34: -5394841589077595240
+      pet_kkokko_idle_35: -156050471400613135
+      pet_kkokko_idle_36: 2537268903866106585
+      pet_kkokko_idle_37: 1350473198501371759
+      pet_kkokko_idle_38: 5704595047536876262
+      pet_kkokko_idle_39: -3466063675311527746
+      pet_kkokko_idle_40: -8523106665247644525
+      pet_kkokko_idle_41: -3065047923172945536
+      pet_kkokko_idle_42: -2663038645526702744
+      pet_kkokko_idle_43: -901263214641994953
+      pet_kkokko_idle_44: 1197171426143966591
+      pet_kkokko_idle_45: 8204749080474573441
+      pet_kkokko_idle_46: -3664122476885033116
+      pet_kkokko_idle_47: -4881527506691502201
+      pet_kkokko_idle_48: 1597018025181962652
+      pet_kkokko_idle_49: 7055447788946544684
+      pet_kkokko_idle_50: -5312884029844166205
+      pet_kkokko_idle_51: -5164648391251478285
+      pet_kkokko_idle_52: 4556843667980561735
+      pet_kkokko_idle_53: -5048466576581740879
+      pet_kkokko_idle_54: 3350576891922958981
+      pet_kkokko_idle_55: 9202801649786640355
+      pet_kkokko_idle_56: -760534642269326545
+      pet_kkokko_idle_57: 2761174231890320494
+      pet_kkokko_idle_58: 3992511318689489630
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,664 @@
+fileFormatVersion: 2
+guid: 677d9f66657199948b4d95a15d63580a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_ruru_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b563157f44da80210800000000000000
+      internalID: 1299479004215064155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_01
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439bd918dd354aae0800000000000000
+      internalID: -1539012961826391756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_02
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ccb9d1f29691fe0800000000000000
+      internalID: -1217826573145879530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_03
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1d2a7832b1e8750800000000000000
+      internalID: 6309009967406043615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_04
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61586b8e38e192d60800000000000000
+      internalID: 7865851776073106710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_05
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 552a91be7188044d0800000000000000
+      internalID: -3152370102849396139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7762e40748a4f3070800000000000000
+      internalID: 8088265388461008503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 732
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc1e46266323f560800000000000000
+      internalID: 7346254338807700702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f9de4d545e6b8ba0800000000000000
+      internalID: -6085649162839336464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_09
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75dfca54dab82270800000000000000
+      internalID: 8226030140611614076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_10
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d46a5607c2305f0800000000000000
+      internalID: -791740248233718514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_11
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40dcef42715fe7440800000000000000
+      internalID: 4935651721398373636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_12
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18fd7add6675e6080800000000000000
+      internalID: -9192313690099556479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_13
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ff7ff1bbdef55d0800000000000000
+      internalID: -3071475032892375269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9afeb613adc03d7e0800000000000000
+      internalID: -1742034499590688855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 488
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c9ae7a271e08340800000000000000
+      internalID: 4864135480119827601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382f2cca5b9aceb10800000000000000
+      internalID: 2012169731280401027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_17
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a2169217b881a50800000000000000
+      internalID: 6492092180996369017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_18
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b009d0aacd8afb5c0800000000000000
+      internalID: -4197450661986725877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_19
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0284ca723399b09e0800000000000000
+      internalID: -1654059993140541408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_20
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d5188af2ffb8630800000000000000
+      internalID: 3930515679966485844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_21
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a125b06b512679f40800000000000000
+      internalID: 5735160495867646490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551e293299b7af050800000000000000
+      internalID: 5835112164868940117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 244
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe2f2972cd10a340800000000000000
+      internalID: 4872927517908872959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_ruru_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 184
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da21875cd04d3ee30800000000000000
+      internalID: 4531698805677494957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_ruru_walk_00: 1299479004215064155
+      pet_ruru_walk_01: -1539012961826391756
+      pet_ruru_walk_02: -1217826573145879530
+      pet_ruru_walk_03: 6309009967406043615
+      pet_ruru_walk_04: 7865851776073106710
+      pet_ruru_walk_05: -3152370102849396139
+      pet_ruru_walk_06: 8088265388461008503
+      pet_ruru_walk_07: 7346254338807700702
+      pet_ruru_walk_08: -6085649162839336464
+      pet_ruru_walk_09: 8226030140611614076
+      pet_ruru_walk_10: -791740248233718514
+      pet_ruru_walk_11: 4935651721398373636
+      pet_ruru_walk_12: -9192313690099556479
+      pet_ruru_walk_13: -3071475032892375269
+      pet_ruru_walk_14: -1742034499590688855
+      pet_ruru_walk_15: 4864135480119827601
+      pet_ruru_walk_16: 2012169731280401027
+      pet_ruru_walk_17: 6492092180996369017
+      pet_ruru_walk_18: -4197450661986725877
+      pet_ruru_walk_19: -1654059993140541408
+      pet_ruru_walk_20: 3930515679966485844
+      pet_ruru_walk_21: 5735160495867646490
+      pet_ruru_walk_22: 5835112164868940117
+      pet_ruru_walk_23: 4872927517908872959
+      pet_ruru_walk_24: 4531698805677494957
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

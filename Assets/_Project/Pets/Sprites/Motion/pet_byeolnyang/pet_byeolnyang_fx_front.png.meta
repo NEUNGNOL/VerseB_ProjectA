@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: 1ee73c82e532012458ddb9169360c181
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1610
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ccde785ec062b400800000000000000
+      internalID: 338439361370447042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_01
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1610
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9720d893157b2ef80800000000000000
+      internalID: -8078693222063472007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_02
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1610
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e8e19f5a292a960800000000000000
+      internalID: 7611807561756348032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_03
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 1610
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb72f6bcecb5a790800000000000000
+      internalID: -7519396277957526530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_04
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 1610
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d232156a4673fd220800000000000000
+      internalID: 2512788022522618669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_05
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 1610
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f4bce28d5143d20800000000000000
+      internalID: 3257252448737906530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1208
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd44e7d78cd853b0800000000000000
+      internalID: -5523422466969154126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_07
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1208
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41dc331f6bf80c7e0800000000000000
+      internalID: -1747238639526228716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_08
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1208
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef793122c66bc3430800000000000000
+      internalID: 3764083964119324670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_09
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 1208
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0196286e648131ff0800000000000000
+      internalID: -66682876686341872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_10
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 1208
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f611bd3359ca2e4b0800000000000000
+      internalID: -5412574045325815441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_11
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 1208
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df41a2eec5275fd30800000000000000
+      internalID: 4464600349066007805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 806
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719d22a885fa2bb90800000000000000
+      internalID: -7227521657166702313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_13
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 806
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778dff9182c183630800000000000000
+      internalID: 3906903635304372343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_14
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 806
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec331965c99f53510800000000000000
+      internalID: 1528402098424722382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_15
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 806
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a39ade8994503680800000000000000
+      internalID: -8777422655241677919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_16
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 806
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b7fc9b66da84d90800000000000000
+      internalID: -7113244954716046521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_17
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 806
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62317459d6c6147f0800000000000000
+      internalID: -630103254943460570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 404
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c546e7d48ea0200800000000000000
+      internalID: 147185357373594747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_19
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 404
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a881ccef840fd8140800000000000000
+      internalID: 4723695780484618378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_20
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 404
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619b8bb23fd160fa0800000000000000
+      internalID: -5834943336964114154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_21
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 404
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30fae6ff7b45c2f30800000000000000
+      internalID: 4552106472605921027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_22
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 404
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6daa79efc6fcc870800000000000000
+      internalID: 8704603552636120429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_23
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 404
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc93da508621c150800000000000000
+      internalID: 5891032120298806471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ef2f689a3743240800000000000000
+      internalID: 4770565077242936912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_25
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 2
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e9f47fcc799fd60800000000000000
+      internalID: 7924531925913411106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_26
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 2
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535740344e48e09d0800000000000000
+      internalID: -2806159401893464779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_27
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 2
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0527062ec8f34acf0800000000000000
+      internalID: -241998605645221296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_28
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 2
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d85a3d4cff9667b0800000000000000
+      internalID: -5231318011168007984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_fx_front_29
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 2
+        width: 402
+        height: 402
+      alignment: 9
+      pivot: {x: 0.5078, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b782dc68e7d78e9f0800000000000000
+      internalID: -438962981287679877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_byeolnyang_fx_front_00: 338439361370447042
+      pet_byeolnyang_fx_front_01: -8078693222063472007
+      pet_byeolnyang_fx_front_02: 7611807561756348032
+      pet_byeolnyang_fx_front_03: -7519396277957526530
+      pet_byeolnyang_fx_front_04: 2512788022522618669
+      pet_byeolnyang_fx_front_05: 3257252448737906530
+      pet_byeolnyang_fx_front_06: -5523422466969154126
+      pet_byeolnyang_fx_front_07: -1747238639526228716
+      pet_byeolnyang_fx_front_08: 3764083964119324670
+      pet_byeolnyang_fx_front_09: -66682876686341872
+      pet_byeolnyang_fx_front_10: -5412574045325815441
+      pet_byeolnyang_fx_front_11: 4464600349066007805
+      pet_byeolnyang_fx_front_12: -7227521657166702313
+      pet_byeolnyang_fx_front_13: 3906903635304372343
+      pet_byeolnyang_fx_front_14: 1528402098424722382
+      pet_byeolnyang_fx_front_15: -8777422655241677919
+      pet_byeolnyang_fx_front_16: -7113244954716046521
+      pet_byeolnyang_fx_front_17: -630103254943460570
+      pet_byeolnyang_fx_front_18: 147185357373594747
+      pet_byeolnyang_fx_front_19: 4723695780484618378
+      pet_byeolnyang_fx_front_20: -5834943336964114154
+      pet_byeolnyang_fx_front_21: 4552106472605921027
+      pet_byeolnyang_fx_front_22: 8704603552636120429
+      pet_byeolnyang_fx_front_23: 5891032120298806471
+      pet_byeolnyang_fx_front_24: 4770565077242936912
+      pet_byeolnyang_fx_front_25: 7924531925913411106
+      pet_byeolnyang_fx_front_26: -2806159401893464779
+      pet_byeolnyang_fx_front_27: -241998605645221296
+      pet_byeolnyang_fx_front_28: -5231318011168007984
+      pet_byeolnyang_fx_front_29: -438962981287679877
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

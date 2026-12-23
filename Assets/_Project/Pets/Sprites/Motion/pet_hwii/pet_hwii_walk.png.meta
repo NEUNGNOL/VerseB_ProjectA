@@ -1,0 +1,444 @@
+fileFormatVersion: 2
+guid: 55fd96df79549804590b4cef052c1975
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_hwii_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5fab63b8ad69380800000000000000
+      internalID: -8964737716780862042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_01
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c08302000f04470800000000000000
+      internalID: 8376959190240332940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_02
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff58b33c5e105ae0800000000000000
+      internalID: -1562715689344016396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_03
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c048902390cb4cd0800000000000000
+      internalID: -2572751023972532026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9512ea2b47adbe0800000000000000
+      internalID: -1451719619099141693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd3ec0863c1afc50800000000000000
+      internalID: 6699698416081845700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1aab89a507133f0800000000000000
+      internalID: -922832914222505527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2072
+        y: 214
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e1e962941efcac0800000000000000
+      internalID: -3832597053572243835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23033f0880ddb470800000000000000
+      internalID: 8412108961787085615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_09
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 0
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d139cd362c7ae910800000000000000
+      internalID: 1867441499185689040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_10
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 0
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d9315617f239eb0800000000000000
+      internalID: -4714372220853183101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_11
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 0
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49d7211622ba1a20800000000000000
+      internalID: 3033933175553775951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 0
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfd467fcd003d930800000000000000
+      internalID: 4166675029291229127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 0
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046486b7e46a41a70800000000000000
+      internalID: 8796838828169512512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwii_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 0
+        width: 296
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5d5b1ee4720cec0800000000000000
+      internalID: -3548793286620228143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_hwii_walk_00: -8964737716780862042
+      pet_hwii_walk_01: 8376959190240332940
+      pet_hwii_walk_02: -1562715689344016396
+      pet_hwii_walk_03: -2572751023972532026
+      pet_hwii_walk_04: -1451719619099141693
+      pet_hwii_walk_05: 6699698416081845700
+      pet_hwii_walk_06: -922832914222505527
+      pet_hwii_walk_07: -3832597053572243835
+      pet_hwii_walk_08: 8412108961787085615
+      pet_hwii_walk_09: 1867441499185689040
+      pet_hwii_walk_10: -4714372220853183101
+      pet_hwii_walk_11: 3033933175553775951
+      pet_hwii_walk_12: 4166675029291229127
+      pet_hwii_walk_13: 8796838828169512512
+      pet_hwii_walk_14: -3548793286620228143
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

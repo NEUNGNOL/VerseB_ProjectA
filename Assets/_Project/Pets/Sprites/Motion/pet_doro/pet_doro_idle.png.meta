@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: 8b0b05936faa46e43b4a5131880ad3ab
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_doro_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bcc5e383cdda1240800000000000000
+      internalID: 4763363387698957489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_01
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520c374c2f4cbc740800000000000000
+      internalID: 5173445143922196517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_02
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a68667c9c15cf60800000000000000
+      internalID: 8053874966949030474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_03
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19150f77ee541c7a0800000000000000
+      internalID: -6358724308353658479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a34447045350ed6c0800000000000000
+      internalID: -4116847283097287622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_05
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd196ff9f5f04970800000000000000
+      internalID: 8737253731179503102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_06
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb90dcf687ad32e40800000000000000
+      internalID: 5630584169949891006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_07
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 887
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1befc4105f61159b0800000000000000
+      internalID: -5093264462034698575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0effd471b52cbf320800000000000000
+      internalID: 2592879706970652640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_09
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51be2b63ad275bdb0800000000000000
+      internalID: -4776785548210410731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_10
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd3cc0140aeecc20800000000000000
+      internalID: 3228775286053813752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c011e1c20e914e50800000000000000
+      internalID: 6791883447731294406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7678532a4d7b61790800000000000000
+      internalID: -7559652800612432025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_13
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac154b3fd9c56480800000000000000
+      internalID: -8906490727446012762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_14
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71f2e0dac2e2c640800000000000000
+      internalID: 5098887088852627836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_15
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 666
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f43cb15a1cb06910800000000000000
+      internalID: 1828668269938881782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938d11997c03058c0800000000000000
+      internalID: -4012653634162403271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_17
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9758053d07d1517b0800000000000000
+      internalID: -5254261019839003271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_18
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ed88148e0fff6c0800000000000000
+      internalID: -4107299454816035224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_19
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4422ca00685c51a10800000000000000
+      internalID: 1879625598824620612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573f81cb53a49b730800000000000000
+      internalID: 4015322137426981749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_21
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f261246fc471910800000000000000
+      internalID: 1807998395966959440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_22
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d1af948b42b4e00800000000000000
+      internalID: 1029957313718000901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_23
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 445
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1aef2011cc3600b0800000000000000
+      internalID: -5762851873276040674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15726180687e083d0800000000000000
+      internalID: -3206308371840489647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_25
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a3350c443ab3c00800000000000000
+      internalID: 881477667760847492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_26
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5907a271a066f50800000000000000
+      internalID: 6874192975840187834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_27
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c6aa29c0e2cf5b00800000000000000
+      internalID: 819587927908198089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ace8b4e29f31aa0800000000000000
+      internalID: -6191331085472839133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_29
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec17965d1d1321f40800000000000000
+      internalID: 5697671255875482062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_30
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d331e8340c68299e0800000000000000
+      internalID: -1616081155947359427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_31
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 224
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9868ee170f24edfc0800000000000000
+      internalID: -3468261062557661559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a76dbdb2f6f67270800000000000000
+      internalID: 8248051290001467305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_33
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af578385caac29c0800000000000000
+      internalID: -3950595007818801242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_34
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef02ded4dcb3dcf0800000000000000
+      internalID: -228631533608366107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_35
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a0fbe88c1e78080800000000000000
+      internalID: -9185124663494243747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813248430608f7470800000000000000
+      internalID: 8394569381128184600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_37
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b045741b05d41a9c0800000000000000
+      internalID: -3917765191868656629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_38
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589709de3f1b11470800000000000000
+      internalID: 8363661644224559493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_idle_39
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 3
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67d19d464fe0bdb0800000000000000
+      internalID: -4778056119411943571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_doro_idle_00: 4763363387698957489
+      pet_doro_idle_01: 5173445143922196517
+      pet_doro_idle_02: 8053874966949030474
+      pet_doro_idle_03: -6358724308353658479
+      pet_doro_idle_04: -4116847283097287622
+      pet_doro_idle_05: 8737253731179503102
+      pet_doro_idle_06: 5630584169949891006
+      pet_doro_idle_07: -5093264462034698575
+      pet_doro_idle_08: 2592879706970652640
+      pet_doro_idle_09: -4776785548210410731
+      pet_doro_idle_10: 3228775286053813752
+      pet_doro_idle_11: 6791883447731294406
+      pet_doro_idle_12: -7559652800612432025
+      pet_doro_idle_13: -8906490727446012762
+      pet_doro_idle_14: 5098887088852627836
+      pet_doro_idle_15: 1828668269938881782
+      pet_doro_idle_16: -4012653634162403271
+      pet_doro_idle_17: -5254261019839003271
+      pet_doro_idle_18: -4107299454816035224
+      pet_doro_idle_19: 1879625598824620612
+      pet_doro_idle_20: 4015322137426981749
+      pet_doro_idle_21: 1807998395966959440
+      pet_doro_idle_22: 1029957313718000901
+      pet_doro_idle_23: -5762851873276040674
+      pet_doro_idle_24: -3206308371840489647
+      pet_doro_idle_25: 881477667760847492
+      pet_doro_idle_26: 6874192975840187834
+      pet_doro_idle_27: 819587927908198089
+      pet_doro_idle_28: -6191331085472839133
+      pet_doro_idle_29: 5697671255875482062
+      pet_doro_idle_30: -1616081155947359427
+      pet_doro_idle_31: -3468261062557661559
+      pet_doro_idle_32: 8248051290001467305
+      pet_doro_idle_33: -3950595007818801242
+      pet_doro_idle_34: -228631533608366107
+      pet_doro_idle_35: -9185124663494243747
+      pet_doro_idle_36: 8394569381128184600
+      pet_doro_idle_37: -3917765191868656629
+      pet_doro_idle_38: 8363661644224559493
+      pet_doro_idle_39: -4778056119411943571
+      pet_doro_idle_40: -7493785788333025082
+      pet_doro_idle_41: 8500864128035340739
+      pet_doro_idle_42: -8051613747553718198
+      pet_doro_idle_43: 4914131136151957609
+      pet_doro_idle_44: 8477108597877991953
+      pet_doro_idle_45: -3454389896195842467
+      pet_doro_idle_46: -5168888936393686127
+      pet_doro_idle_47: 4506960082835477239
+      pet_doro_idle_48: -4139168706783110866
+      pet_doro_idle_49: -8507303651633344125
+      pet_doro_idle_50: 8837645152802886406
+      pet_doro_idle_51: -5254854565525248647
+      pet_doro_idle_52: 5580189921151653881
+      pet_doro_idle_53: 997098405073356997
+      pet_doro_idle_54: 2467012006762466837
+      pet_doro_idle_55: 4412167670867662066
+      pet_doro_idle_56: -9166288362837615015
+      pet_doro_idle_57: 6664422105921977284
+      pet_doro_idle_58: -3176669600628208552
+      pet_doro_idle_59: -7297661398034175235
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

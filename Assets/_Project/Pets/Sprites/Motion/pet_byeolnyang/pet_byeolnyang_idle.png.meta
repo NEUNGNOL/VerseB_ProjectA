@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 5410b436bbd5bd24ba0074c8e8eb4a0e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1494ace2d491ba0800000000000000
+      internalID: -6117773755448475170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66785fecb895a0600800000000000000
+      internalID: 435258771002197862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40cf0466fd797c880800000000000000
+      internalID: -8590730778436895740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3039e564a239969f0800000000000000
+      internalID: -474686475932364029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e429bb3d3796060800000000000000
+      internalID: 6947211253417922083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615c5a71a2849c000800000000000000
+      internalID: 56655815941408022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f7bc6fccf1438890800000000000000
+      internalID: -7457044003927836679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 826
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dec96ece7b405a20800000000000000
+      internalID: 3049019955730829015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ea90ff659450f40800000000000000
+      internalID: 5694037941874699892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_09
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ebf62f2dda85470800000000000000
+      internalID: 8383641827872325143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_10
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87431fea6a43d0790800000000000000
+      internalID: -7562330308780936072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_11
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ee6e992ecf09caf0800000000000000
+      internalID: -375751715772797213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734e2ed7c6aad76e0800000000000000
+      internalID: -1838125689952082889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e8f00fde033d3680800000000000000
+      internalID: -8773800360083916568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7132316dba9831f0800000000000000
+      internalID: -1064931173702946435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_15
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 620
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a875bafa843ea40800000000000000
+      internalID: 5396236697851103884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9332a9f2d463a730800000000000000
+      internalID: 4009158950583939997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b240b148f12134150800000000000000
+      internalID: 5855543867081425963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_18
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b3ad6f367f2b510800000000000000
+      internalID: 1563584029366303504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_19
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352db6c40b314bfe0800000000000000
+      internalID: -1174291954919550381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e42eabf3b7828fe30800000000000000
+      internalID: 4537421134391075406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_21
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07ecf4daa7002160800000000000000
+      internalID: 6998602251232929548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_22
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5fec2d9e034fbf0800000000000000
+      internalID: -291554295049947721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_23
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 414
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1cf0839b0e976d0800000000000000
+      internalID: -2992113391296855599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674e476d69da8b360800000000000000
+      internalID: 7185684068824310902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_25
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08a4f0875eaf80b0800000000000000
+      internalID: -5724164910515705842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_26
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299c37f4a15d7ad80800000000000000
+      internalID: -8239382684272178798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_27
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a146a5151a75a90800000000000000
+      internalID: -7325208898113889721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ebead870aeca360800000000000000
+      internalID: 7182372823911808671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c0297a76ecdd320800000000000000
+      internalID: 2584448705768852629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_30
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9791117fc0e1b3eb0800000000000000
+      internalID: -4739161141843781255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_31
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 208
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38632bb8643a1f30800000000000000
+      internalID: 4547004398204839998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2676a506e93553960800000000000000
+      internalID: 7581057487434573666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_33
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f05ce6d028478b860800000000000000
+      internalID: 7545909277579199759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_34
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9510695bdafefacc0800000000000000
+      internalID: -3697473239693000359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_35
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70920249b3c3fb990800000000000000
+      internalID: -7368104238768969465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 2
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc6acc7237e48370800000000000000
+      internalID: 8324032215315541209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_37
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5685fe3f14d2f50800000000000000
+      internalID: 6858210323503539660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_byeolnyang_idle_38
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2
+        width: 288
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47779ece6480458a0800000000000000
+      internalID: -6317415276578506892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_byeolnyang_idle_00: -6117773755448475170
+      pet_byeolnyang_idle_01: 435258771002197862
+      pet_byeolnyang_idle_02: -8590730778436895740
+      pet_byeolnyang_idle_03: -474686475932364029
+      pet_byeolnyang_idle_04: 6947211253417922083
+      pet_byeolnyang_idle_05: 56655815941408022
+      pet_byeolnyang_idle_06: -7457044003927836679
+      pet_byeolnyang_idle_07: 3049019955730829015
+      pet_byeolnyang_idle_08: 5694037941874699892
+      pet_byeolnyang_idle_09: 8383641827872325143
+      pet_byeolnyang_idle_10: -7562330308780936072
+      pet_byeolnyang_idle_11: -375751715772797213
+      pet_byeolnyang_idle_12: -1838125689952082889
+      pet_byeolnyang_idle_13: -8773800360083916568
+      pet_byeolnyang_idle_14: -1064931173702946435
+      pet_byeolnyang_idle_15: 5396236697851103884
+      pet_byeolnyang_idle_16: 4009158950583939997
+      pet_byeolnyang_idle_17: 5855543867081425963
+      pet_byeolnyang_idle_18: 1563584029366303504
+      pet_byeolnyang_idle_19: -1174291954919550381
+      pet_byeolnyang_idle_20: 4537421134391075406
+      pet_byeolnyang_idle_21: 6998602251232929548
+      pet_byeolnyang_idle_22: -291554295049947721
+      pet_byeolnyang_idle_23: -2992113391296855599
+      pet_byeolnyang_idle_24: 7185684068824310902
+      pet_byeolnyang_idle_25: -5724164910515705842
+      pet_byeolnyang_idle_26: -8239382684272178798
+      pet_byeolnyang_idle_27: -7325208898113889721
+      pet_byeolnyang_idle_28: 7182372823911808671
+      pet_byeolnyang_idle_29: 2584448705768852629
+      pet_byeolnyang_idle_30: -4739161141843781255
+      pet_byeolnyang_idle_31: 4547004398204839998
+      pet_byeolnyang_idle_32: 7581057487434573666
+      pet_byeolnyang_idle_33: 7545909277579199759
+      pet_byeolnyang_idle_34: -3697473239693000359
+      pet_byeolnyang_idle_35: -7368104238768969465
+      pet_byeolnyang_idle_36: 8324032215315541209
+      pet_byeolnyang_idle_37: 6858210323503539660
+      pet_byeolnyang_idle_38: -6317415276578506892
+      pet_byeolnyang_idle_39: 6052520008295921566
+      pet_byeolnyang_idle_40: -8623725987632260418
+      pet_byeolnyang_idle_41: 8153697469275745773
+      pet_byeolnyang_idle_42: 4877178164196395601
+      pet_byeolnyang_idle_43: -1739528359209220695
+      pet_byeolnyang_idle_44: -3738159062600952450
+      pet_byeolnyang_idle_45: 4549650621192127711
+      pet_byeolnyang_idle_46: -298889021254378597
+      pet_byeolnyang_idle_47: 3334347189480029718
+      pet_byeolnyang_idle_48: -3900559451089434444
+      pet_byeolnyang_idle_49: -8395537747419500403
+      pet_byeolnyang_idle_50: -6986330089934237925
+      pet_byeolnyang_idle_51: 587175285050078265
+      pet_byeolnyang_idle_52: -4283828910193912908
+      pet_byeolnyang_idle_53: 7719590089065416137
+      pet_byeolnyang_idle_54: -5846547676162302884
+      pet_byeolnyang_idle_55: 4399289077495268463
+      pet_byeolnyang_idle_56: -8997015780254142858
+      pet_byeolnyang_idle_57: 225729014579343455
+      pet_byeolnyang_idle_58: 6815354302880467556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

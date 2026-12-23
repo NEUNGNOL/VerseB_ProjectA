@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 1fd73ef983cfc974082873856a9291c7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_tor_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469be61aae42842d0800000000000000
+      internalID: -3294342537272182428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_01
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb40463afdb3a130800000000000000
+      internalID: 3576911411411962800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_02
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d05a12bfc2da3860800000000000000
+      internalID: 7510547118081855703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_03
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0b64fc047f4b3c0800000000000000
+      internalID: -4344575882778201901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_04
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2972d32db51c460800000000000000
+      internalID: 7260185032825213668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470e6794fe131eda0800000000000000
+      internalID: -5917393531588648844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef3e54133a5b2d40800000000000000
+      internalID: 5560637340350562275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_07
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 925
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed6334f3e1d592c0800000000000000
+      internalID: -4425400281836851742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5e737a95c80d210800000000000000
+      internalID: 1355737804523955641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_09
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ebd6c299f2f2230800000000000000
+      internalID: 3616161360723689068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_10
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99336e81619cf9180800000000000000
+      internalID: -9106338824775650407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_11
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ec4434c43eb03e0800000000000000
+      internalID: -2086324085670490602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_12
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f478390daaed09f20800000000000000
+      internalID: 3427484141654083407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b02e11d3a7fbdf20800000000000000
+      internalID: 3448622222642389168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6470dfa7fc391c0800000000000000
+      internalID: -4498023475674921287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_15
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 694
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9247c596ab52f47b0800000000000000
+      internalID: -5237926359046786007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda1cbaf89820e9f0800000000000000
+      internalID: -441308125975536931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_17
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42979c2b641c7660800000000000000
+      internalID: 7384799939522957898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_18
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a4b5163e9f11620800000000000000
+      internalID: 2743248403031607894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_19
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dce7f862112c6e80800000000000000
+      internalID: -8184130059884827434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_20
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b581b6fe8cb1e9980800000000000000
+      internalID: -8530350094368958373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_21
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52286ae21807ff570800000000000000
+      internalID: 8502638321634542117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_22
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67956b5b45e498ab0800000000000000
+      internalID: -5005383385112749706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_23
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 463
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5836f590456a02000800000000000000
+      internalID: 9190079119451013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820b7fa0a8f28b920800000000000000
+      internalID: 3006205021205803048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_25
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4a8f84139383a00800000000000000
+      internalID: 736401422915511506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_26
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdba9cc88fcb5ed20800000000000000
+      internalID: 3307257277073435615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_27
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9841284c2b8ccb430800000000000000
+      internalID: 3800132855720449161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_28
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7147370a3d7602eb0800000000000000
+      internalID: -4746679848620821481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d12bf7928bc92a0800000000000000
+      internalID: -6729301254822814460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_30
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a527cf5958d45e90800000000000000
+      internalID: -7037762439302666846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_31
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 232
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d9e153c6c593ba40800000000000000
+      internalID: 5382810660550863318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1fca0fa60cd7a620800000000000000
+      internalID: 2785436815816576794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_33
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 1
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60264d0049c3add60800000000000000
+      internalID: 7915705901423813126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_34
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d4185981feb62f0800000000000000
+      internalID: -978425605156418304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_35
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 1
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c5e27ddd25855c0800000000000000
+      internalID: -4226537137535820675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_36
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59105e70bea081be0800000000000000
+      internalID: -1506442070789389931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_37
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 1
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce7552ab7ae639d0800000000000000
+      internalID: -2794788702011425085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tor_idle_38
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 1
+        width: 222
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9fc356ef09816f40800000000000000
+      internalID: 5720003703119007642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_tor_idle_00: -3294342537272182428
+      pet_tor_idle_01: 3576911411411962800
+      pet_tor_idle_02: 7510547118081855703
+      pet_tor_idle_03: -4344575882778201901
+      pet_tor_idle_04: 7260185032825213668
+      pet_tor_idle_05: -5917393531588648844
+      pet_tor_idle_06: 5560637340350562275
+      pet_tor_idle_07: -4425400281836851742
+      pet_tor_idle_08: 1355737804523955641
+      pet_tor_idle_09: 3616161360723689068
+      pet_tor_idle_10: -9106338824775650407
+      pet_tor_idle_11: -2086324085670490602
+      pet_tor_idle_12: 3427484141654083407
+      pet_tor_idle_13: 3448622222642389168
+      pet_tor_idle_14: -4498023475674921287
+      pet_tor_idle_15: -5237926359046786007
+      pet_tor_idle_16: -441308125975536931
+      pet_tor_idle_17: 7384799939522957898
+      pet_tor_idle_18: 2743248403031607894
+      pet_tor_idle_19: -8184130059884827434
+      pet_tor_idle_20: -8530350094368958373
+      pet_tor_idle_21: 8502638321634542117
+      pet_tor_idle_22: -5005383385112749706
+      pet_tor_idle_23: 9190079119451013
+      pet_tor_idle_24: 3006205021205803048
+      pet_tor_idle_25: 736401422915511506
+      pet_tor_idle_26: 3307257277073435615
+      pet_tor_idle_27: 3800132855720449161
+      pet_tor_idle_28: -4746679848620821481
+      pet_tor_idle_29: -6729301254822814460
+      pet_tor_idle_30: -7037762439302666846
+      pet_tor_idle_31: 5382810660550863318
+      pet_tor_idle_32: 2785436815816576794
+      pet_tor_idle_33: 7915705901423813126
+      pet_tor_idle_34: -978425605156418304
+      pet_tor_idle_35: -4226537137535820675
+      pet_tor_idle_36: -1506442070789389931
+      pet_tor_idle_37: -2794788702011425085
+      pet_tor_idle_38: 5720003703119007642
+      pet_tor_idle_39: -3056511496181605778
+      pet_tor_idle_40: 2273860195768990785
+      pet_tor_idle_41: -5650812831609461936
+      pet_tor_idle_42: 1060325619244714494
+      pet_tor_idle_43: -2883449152333194672
+      pet_tor_idle_44: 549417804494181408
+      pet_tor_idle_45: 7974667118523267617
+      pet_tor_idle_46: -1845099460730332211
+      pet_tor_idle_47: 2902019490146499687
+      pet_tor_idle_48: -4752695039755257128
+      pet_tor_idle_49: -1530264277440377302
+      pet_tor_idle_50: 5101174198720085970
+      pet_tor_idle_51: -5794758570596425306
+      pet_tor_idle_52: -1848454881743485109
+      pet_tor_idle_53: 832867134913137415
+      pet_tor_idle_54: -475214853443923646
+      pet_tor_idle_55: 1004728110429641468
+      pet_tor_idle_56: 1883629732858377681
+      pet_tor_idle_57: -8260882592709133425
+      pet_tor_idle_58: 9184818881706681615
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

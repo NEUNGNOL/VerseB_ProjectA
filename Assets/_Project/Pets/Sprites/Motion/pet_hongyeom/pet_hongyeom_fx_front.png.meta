@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: 95f6199aff0382142a53ae84691e5c12
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1626
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b23fe2b997e52990800000000000000
+      internalID: -7411262964450250055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_01
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1626
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509eb444608669690800000000000000
+      internalID: -7595769345388844795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_02
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1626
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 424573283534fb3b0800000000000000
+      internalID: -5494598994422705116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_03
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 1626
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e465b51b5cea268c0800000000000000
+      internalID: -4007448554298976690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_04
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 1626
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3c2bb9e519ad490800000000000000
+      internalID: -7720698775648156720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_05
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 1626
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd01b83c91cb8bc50800000000000000
+      internalID: 6681296866045006043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1220
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd8ff82ec6dd0710800000000000000
+      internalID: 1661220018509024688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_07
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1220
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c6d9d1f26c2d350800000000000000
+      internalID: 6040107955919875230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_08
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1220
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02906a75cc1ab240800000000000000
+      internalID: 4808187186658710030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_09
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 1220
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e9ed504212e33e0800000000000000
+      internalID: -2072182339942834559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_10
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 1220
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 851a9e4f05f909020800000000000000
+      internalID: 2346550575915180376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_11
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 1220
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f5ed067fd62b0e0800000000000000
+      internalID: -2255619554109661317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 814
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90b2ea7db5494e930800000000000000
+      internalID: 4171622277033372425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_13
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 814
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416ad71ffb11eec00800000000000000
+      internalID: 931701689000240660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_14
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 814
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb495d3f77d69f0a0800000000000000
+      internalID: -6847321396480731970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_15
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 814
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5fb7f3e05a710000800000000000000
+      internalID: 415962817347422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_16
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 814
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5267c682e3835830800000000000000
+      internalID: 4058732698138010206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_17
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 814
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa996402377a5360800000000000000
+      internalID: 7159165614364924670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 408
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc43a9959f2e0a580800000000000000
+      internalID: -8817798509813418804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_19
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 408
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb86422d9ed482890800000000000000
+      internalID: -7482645114227758913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_20
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 408
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2670efaf9d271d510800000000000000
+      internalID: 1572164025473435490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_21
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 408
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85bdfd60558e08c70800000000000000
+      internalID: 8971425909607226200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_22
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 408
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907f19228ef17ffa0800000000000000
+      internalID: -5767105715951765751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_23
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 408
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e54fcf414a5cc00800000000000000
+      internalID: 920322108917308928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f89261a9abe178b0800000000000000
+      internalID: -5156080984572913420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_25
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 2
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c7c553fd16e8450800000000000000
+      internalID: 6092914957179714651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_26
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 2
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16736ebf1453f2a70800000000000000
+      internalID: 8804314354047924065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_27
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 2
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f4739f9c3bdf6e0800000000000000
+      internalID: -1802086595827380419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_28
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 2
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0930136bde6d6f0800000000000000
+      internalID: -660078928601050976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hongyeom_fx_front_29
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 2
+        width: 406
+        height: 406
+      alignment: 9
+      pivot: {x: 0.519, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d34f95c79069cf0800000000000000
+      internalID: -245998699955339996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_hongyeom_fx_front_00: -7411262964450250055
+      pet_hongyeom_fx_front_01: -7595769345388844795
+      pet_hongyeom_fx_front_02: -5494598994422705116
+      pet_hongyeom_fx_front_03: -4007448554298976690
+      pet_hongyeom_fx_front_04: -7720698775648156720
+      pet_hongyeom_fx_front_05: 6681296866045006043
+      pet_hongyeom_fx_front_06: 1661220018509024688
+      pet_hongyeom_fx_front_07: 6040107955919875230
+      pet_hongyeom_fx_front_08: 4808187186658710030
+      pet_hongyeom_fx_front_09: -2072182339942834559
+      pet_hongyeom_fx_front_10: 2346550575915180376
+      pet_hongyeom_fx_front_11: -2255619554109661317
+      pet_hongyeom_fx_front_12: 4171622277033372425
+      pet_hongyeom_fx_front_13: 931701689000240660
+      pet_hongyeom_fx_front_14: -6847321396480731970
+      pet_hongyeom_fx_front_15: 415962817347422
+      pet_hongyeom_fx_front_16: 4058732698138010206
+      pet_hongyeom_fx_front_17: 7159165614364924670
+      pet_hongyeom_fx_front_18: -8817798509813418804
+      pet_hongyeom_fx_front_19: -7482645114227758913
+      pet_hongyeom_fx_front_20: 1572164025473435490
+      pet_hongyeom_fx_front_21: 8971425909607226200
+      pet_hongyeom_fx_front_22: -5767105715951765751
+      pet_hongyeom_fx_front_23: 920322108917308928
+      pet_hongyeom_fx_front_24: -5156080984572913420
+      pet_hongyeom_fx_front_25: 6092914957179714651
+      pet_hongyeom_fx_front_26: 8804314354047924065
+      pet_hongyeom_fx_front_27: -1802086595827380419
+      pet_hongyeom_fx_front_28: -660078928601050976
+      pet_hongyeom_fx_front_29: -245998699955339996
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

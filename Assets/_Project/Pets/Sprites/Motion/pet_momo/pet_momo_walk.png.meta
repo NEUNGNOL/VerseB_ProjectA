@@ -1,0 +1,664 @@
+fileFormatVersion: 2
+guid: b169b71286f0afa4b8bb445e349786e5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_momo_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1f1feb9af176c70800000000000000
+      internalID: 8964168397217722864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_01
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078f68fd2beeac550800000000000000
+      internalID: 6182015890541181040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_02
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a06c949feb9a640800000000000000
+      internalID: 5091810831612906016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_03
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b038911d17932020800000000000000
+      internalID: 2315860784503599289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_04
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97982238e87db280800000000000000
+      internalID: -9025925139511339106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_05
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acfbcb51ed8265070800000000000000
+      internalID: 8094702314557587402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5558f15998fac00800000000000000
+      internalID: 914100522951464353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 621
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cfe33c1c72b0570800000000000000
+      internalID: 8433878440339242130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dffd559e501b8b020800000000000000
+      internalID: 2357829043876126717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_09
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47fee0923341776f0800000000000000
+      internalID: -687058208185979020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_10
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3764286924cc0e0800000000000000
+      internalID: -2248348899766537280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_11
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d9983e1ed8a92c0800000000000000
+      internalID: -4424067682613486177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_12
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ff7a3c57e6ed750800000000000000
+      internalID: 6331619578202292014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_13
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde68c65f56ca3ad0800000000000000
+      internalID: -2721644912011874595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84ca35b85f9fb2e0800000000000000
+      internalID: -2107790897239636850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 414
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61eb0556f9a5e610800000000000000
+      internalID: 1649911713955045740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b584abe5eb3bf5620800000000000000
+      internalID: 2765126326443198555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_17
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd3dd7cb217b760b0800000000000000
+      internalID: -5735414309333380131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_18
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c36d581ef5c56fb0800000000000000
+      internalID: -4655096944696400953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_19
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eda06b3e657cb890800000000000000
+      internalID: -7440943368019857947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_20
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e669687311097f060800000000000000
+      internalID: 6987211750509024878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_21
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1096b93e06edb1aa0800000000000000
+      internalID: -6189108755173775103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c90f703031e72c00800000000000000
+      internalID: 875916249635162567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 207
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b35ed18e6dc9a90800000000000000
+      internalID: -7305728203079468239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 174
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7374097a7b1ede550800000000000000
+      internalID: 6191853241610815287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_momo_walk_00: 8964168397217722864
+      pet_momo_walk_01: 6182015890541181040
+      pet_momo_walk_02: 5091810831612906016
+      pet_momo_walk_03: 2315860784503599289
+      pet_momo_walk_04: -9025925139511339106
+      pet_momo_walk_05: 8094702314557587402
+      pet_momo_walk_06: 914100522951464353
+      pet_momo_walk_07: 8433878440339242130
+      pet_momo_walk_08: 2357829043876126717
+      pet_momo_walk_09: -687058208185979020
+      pet_momo_walk_10: -2248348899766537280
+      pet_momo_walk_11: -4424067682613486177
+      pet_momo_walk_12: 6331619578202292014
+      pet_momo_walk_13: -2721644912011874595
+      pet_momo_walk_14: -2107790897239636850
+      pet_momo_walk_15: 1649911713955045740
+      pet_momo_walk_16: 2765126326443198555
+      pet_momo_walk_17: -5735414309333380131
+      pet_momo_walk_18: -4655096944696400953
+      pet_momo_walk_19: -7440943368019857947
+      pet_momo_walk_20: 6987211750509024878
+      pet_momo_walk_21: -6189108755173775103
+      pet_momo_walk_22: 875916249635162567
+      pet_momo_walk_23: -7305728203079468239
+      pet_momo_walk_24: 6191853241610815287
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 208eda704b9fb89478f3c64b75b66988
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_kkokko_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692510f2cf081c150800000000000000
+      internalID: 5891131608186049174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_01
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b854bf4ecb61d20800000000000000
+      internalID: 3248991872848595712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_02
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b44c40902f96190800000000000000
+      internalID: -7968571945106781317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_03
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a32d11183ab33080800000000000000
+      internalID: -9208812063074475104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_04
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520391a4ed5a35100800000000000000
+      internalID: 95602391249399845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f19111cc56ec040800000000000000
+      internalID: 4669781790764375946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6017608280c4a20800000000000000
+      internalID: 3047820015822767795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_07
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 642
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c967e0ad4c35200800000000000000
+      internalID: 167694051967409175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d0eadd7b5bac0f0800000000000000
+      internalID: -1095863758008480447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_09
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f214d270d814d70800000000000000
+      internalID: 9025650190190718878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb884e89054aec370800000000000000
+      internalID: 8344787825633560766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_11
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2397f0f82a8850b70800000000000000
+      internalID: 8864641673314924850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_12
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d0a09326965dcb0800000000000000
+      internalID: -4839846353955058406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28c4065e34a6f790800000000000000
+      internalID: -7496623942073530326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fcf936023f95ae90800000000000000
+      internalID: -7015025807358034703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 428
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e775b589e72ddc10800000000000000
+      internalID: 2079862486839162856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297cedeeb06874750800000000000000
+      internalID: 6289142790456526738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_17
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17261ec2575e5d390800000000000000
+      internalID: -7794071288667872655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_18
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2772b76a1aef9d0800000000000000
+      internalID: -2738573786991856972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_19
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386a27b2a36b93550800000000000000
+      internalID: 6141139927849674371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_20
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce71ab3953c3e53e0800000000000000
+      internalID: -2063145378479728660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b714c2faf76026390800000000000000
+      internalID: -7826686056946974341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afaeed641b9a563f0800000000000000
+      internalID: -908133170981967110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 214
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58e34f4595a871f0800000000000000
+      internalID: -1046904852665079718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d46dedbbddda5670800000000000000
+      internalID: 8528372780233483476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_25
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd223bcf287af80b0800000000000000
+      internalID: -5724172420337425697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_26
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672bf167a31a8f1a0800000000000000
+      internalID: -6775488366916947338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_27
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef86031145dfca20800000000000000
+      internalID: 3084918745240866789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_28
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d53adc7de1ba070800000000000000
+      internalID: 8118616665482288468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_29
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 0
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0520dc0bc496c7e0800000000000000
+      internalID: -1745544205745249009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_kkokko_walk_30
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284c4bec10f0990d0800000000000000
+      internalID: -3415682341946473342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_kkokko_walk_00: 5891131608186049174
+      pet_kkokko_walk_01: 3248991872848595712
+      pet_kkokko_walk_02: -7968571945106781317
+      pet_kkokko_walk_03: -9208812063074475104
+      pet_kkokko_walk_04: 95602391249399845
+      pet_kkokko_walk_05: 4669781790764375946
+      pet_kkokko_walk_06: 3047820015822767795
+      pet_kkokko_walk_07: 167694051967409175
+      pet_kkokko_walk_08: -1095863758008480447
+      pet_kkokko_walk_09: 9025650190190718878
+      pet_kkokko_walk_10: 8344787825633560766
+      pet_kkokko_walk_11: 8864641673314924850
+      pet_kkokko_walk_12: -4839846353955058406
+      pet_kkokko_walk_13: -7496623942073530326
+      pet_kkokko_walk_14: -7015025807358034703
+      pet_kkokko_walk_15: 2079862486839162856
+      pet_kkokko_walk_16: 6289142790456526738
+      pet_kkokko_walk_17: -7794071288667872655
+      pet_kkokko_walk_18: -2738573786991856972
+      pet_kkokko_walk_19: 6141139927849674371
+      pet_kkokko_walk_20: -2063145378479728660
+      pet_kkokko_walk_21: -7826686056946974341
+      pet_kkokko_walk_22: -908133170981967110
+      pet_kkokko_walk_23: -1046904852665079718
+      pet_kkokko_walk_24: 8528372780233483476
+      pet_kkokko_walk_25: -5724172420337425697
+      pet_kkokko_walk_26: -6775488366916947338
+      pet_kkokko_walk_27: 3084918745240866789
+      pet_kkokko_walk_28: 8118616665482288468
+      pet_kkokko_walk_29: -1745544205745249009
+      pet_kkokko_walk_30: -3415682341946473342
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

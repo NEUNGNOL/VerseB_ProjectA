@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 4eaa24d623e522b44a983deb58b8d082
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_hwarong_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4ccea7cc1d03e50800000000000000
+      internalID: 6787155314613208228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_01
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c77d5ddd8cf40d9c0800000000000000
+      internalID: -3904533152796387460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_02
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601d92cc891993350800000000000000
+      internalID: 5996984464266875142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_03
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dca5f49d57558b80800000000000000
+      internalID: -8393206271092347695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883e59dca7b3d06c0800000000000000
+      internalID: -4175615880881380472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_05
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc16cca11a0ea530800000000000000
+      internalID: 3868040200987221184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_06
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326918bc18b915210800000000000000
+      internalID: 1320007147563619875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_07
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 826
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e12f50bd5da9390800000000000000
+      internalID: -7810695467046396302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c61a1515668af40800000000000000
+      internalID: 5739950224531614833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_09
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d850a39b67910370800000000000000
+      internalID: 8287071277632477396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_10
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d64f4cbd595c9e0800000000000000
+      internalID: -1601709321325613709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff804315315eb06d0800000000000000
+      internalID: -3023070853719652097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6588b6e5d8bd7470800000000000000
+      internalID: 8394068509326869871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_13
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fe2596706687240800000000000000
+      internalID: 4789690385726369692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_14
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e58cc1fc1f71fc0800000000000000
+      internalID: -3524082311550706033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_15
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 620
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08471cd3ffc7f92f0800000000000000
+      internalID: -963914359539403648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eca8e9c83edde2e0800000000000000
+      internalID: -2094773916170408734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_17
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb05297acfda43060800000000000000
+      internalID: 6932357027084783806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_18
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8bd3f27b1ebdef0800000000000000
+      internalID: -82223991288383304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_19
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e865ae46a998c10800000000000000
+      internalID: 2056344463090290227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 453ba294d89d6cd40800000000000000
+      internalID: 5604405987150312276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_21
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d9d4c4ce66ad160800000000000000
+      internalID: 7051061331680402800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_22
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54bc79f72958cc540800000000000000
+      internalID: 5029541748118375237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_23
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 414
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35461591590e0eab0800000000000000
+      internalID: -4980734256892255149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb5d84f344416e00800000000000000
+      internalID: 1036184447928327140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_25
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b5657b4f0afa0a0800000000000000
+      internalID: -6868093933808362600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_26
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4337c78d64c24080800000000000000
+      internalID: -9204578713683414193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_27
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edffcb99215c7b050800000000000000
+      internalID: 5816334127451668446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8763081adfa9f81b0800000000000000
+      internalID: -5652128593199745416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_29
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752f5ce3c58ef0e70800000000000000
+      internalID: 9083734456317375063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_30
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ad8ae4b4a20cef0800000000000000
+      internalID: -90025489616807419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_31
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 208
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81950bf98226bc470800000000000000
+      internalID: 8415928255289252120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470105204eb878f00800000000000000
+      internalID: 1119016843832463476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_33
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae76b2ecd70036890800000000000000
+      internalID: -7466123216920287254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_34
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9bde1c8e212cd80800000000000000
+      internalID: -8231996377984550483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_35
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf13b593afa67680800000000000000
+      internalID: -8757619308249276450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6017343a034d3f3e0800000000000000
+      internalID: -2021038502396595962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_37
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7ecff8477137320800000000000000
+      internalID: 2554411203048564671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_hwarong_idle_38
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2
+        width: 432
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c7521d070b4aca0800000000000000
+      internalID: -6006482004413678441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_hwarong_idle_00: 6787155314613208228
+      pet_hwarong_idle_01: -3904533152796387460
+      pet_hwarong_idle_02: 5996984464266875142
+      pet_hwarong_idle_03: -8393206271092347695
+      pet_hwarong_idle_04: -4175615880881380472
+      pet_hwarong_idle_05: 3868040200987221184
+      pet_hwarong_idle_06: 1320007147563619875
+      pet_hwarong_idle_07: -7810695467046396302
+      pet_hwarong_idle_08: 5739950224531614833
+      pet_hwarong_idle_09: 8287071277632477396
+      pet_hwarong_idle_10: -1601709321325613709
+      pet_hwarong_idle_11: -3023070853719652097
+      pet_hwarong_idle_12: 8394068509326869871
+      pet_hwarong_idle_13: 4789690385726369692
+      pet_hwarong_idle_14: -3524082311550706033
+      pet_hwarong_idle_15: -963914359539403648
+      pet_hwarong_idle_16: -2094773916170408734
+      pet_hwarong_idle_17: 6932357027084783806
+      pet_hwarong_idle_18: -82223991288383304
+      pet_hwarong_idle_19: 2056344463090290227
+      pet_hwarong_idle_20: 5604405987150312276
+      pet_hwarong_idle_21: 7051061331680402800
+      pet_hwarong_idle_22: 5029541748118375237
+      pet_hwarong_idle_23: -4980734256892255149
+      pet_hwarong_idle_24: 1036184447928327140
+      pet_hwarong_idle_25: -6868093933808362600
+      pet_hwarong_idle_26: -9204578713683414193
+      pet_hwarong_idle_27: 5816334127451668446
+      pet_hwarong_idle_28: -5652128593199745416
+      pet_hwarong_idle_29: 9083734456317375063
+      pet_hwarong_idle_30: -90025489616807419
+      pet_hwarong_idle_31: 8415928255289252120
+      pet_hwarong_idle_32: 1119016843832463476
+      pet_hwarong_idle_33: -7466123216920287254
+      pet_hwarong_idle_34: -8231996377984550483
+      pet_hwarong_idle_35: -8757619308249276450
+      pet_hwarong_idle_36: -2021038502396595962
+      pet_hwarong_idle_37: 2554411203048564671
+      pet_hwarong_idle_38: -6006482004413678441
+      pet_hwarong_idle_39: -6421501290934382376
+      pet_hwarong_idle_40: -1164704100986371046
+      pet_hwarong_idle_41: -7244711964111995923
+      pet_hwarong_idle_42: -1002691526969927924
+      pet_hwarong_idle_43: -8631220882084416536
+      pet_hwarong_idle_44: -1640718598181600425
+      pet_hwarong_idle_45: 3474168242319495054
+      pet_hwarong_idle_46: 3963347863710739724
+      pet_hwarong_idle_47: 5711431045451687204
+      pet_hwarong_idle_48: -981279408501516983
+      pet_hwarong_idle_49: 7899816469281396262
+      pet_hwarong_idle_50: -2680168358489443571
+      pet_hwarong_idle_51: 2191921905479725091
+      pet_hwarong_idle_52: 7677692048059381372
+      pet_hwarong_idle_53: 3075888469156203448
+      pet_hwarong_idle_54: 4733653597785050983
+      pet_hwarong_idle_55: 8214391281810039286
+      pet_hwarong_idle_56: -8698458618715840884
+      pet_hwarong_idle_57: 1690979971323885022
+      pet_hwarong_idle_58: 4939953246928331778
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

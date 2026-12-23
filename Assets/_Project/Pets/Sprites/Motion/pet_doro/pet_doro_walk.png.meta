@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: d34b519e2332ae74087e36215ef87a3f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_doro_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e48618e168add890800000000000000
+      internalID: -7431598671632366367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_01
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756a7e51373d38c10800000000000000
+      internalID: 2054718346253280855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_02
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18024a7303af76d50800000000000000
+      internalID: 6730623253127372929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_03
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799983b1cbff7dfe0800000000000000
+      internalID: -1164180795276355177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ce10ec4a5828d00800000000000000
+      internalID: 973487412342811664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_05
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8a79d872bb0c3b0800000000000000
+      internalID: -5494185766838359850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_06
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55a238730bff8de0800000000000000
+      internalID: -1328567372730948260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 663
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a80f8222e77914320800000000000000
+      internalID: 2540478232808452234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbc93020cc378050800000000000000
+      internalID: 5802673440762219507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_09
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e51f68084682530800000000000000
+      internalID: 3830421986261163588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_10
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b0f74f3226d3070800000000000000
+      internalID: 8087728412392622917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_11
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06cff076387ee2f10800000000000000
+      internalID: 2246987815660289120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfb3ffe3c7685380800000000000000
+      internalID: -8982315365548441653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_13
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbecc8ead7c320fe0800000000000000
+      internalID: -1224349638194311491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_14
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f533b12ef9d50e00800000000000000
+      internalID: 1010453376924857847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_15
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 442
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c95d7c8b4815d4b0800000000000000
+      internalID: -5416396264084514362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f966058719893090800000000000000
+      internalID: -8054255724466378251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_17
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3ab2e1f0c1d8110800000000000000
+      internalID: 1264697921617241016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_18
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce358c9628b7bed0800000000000000
+      internalID: -2398245800577253685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdc700b693501870800000000000000
+      internalID: 8651506790842224062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5a5f4cafec49b50800000000000000
+      internalID: 6599126930446198211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_21
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ed349d713d726650800000000000000
+      internalID: 6224675286493183462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_22
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e12f6bf2dbbc1e0800000000000000
+      internalID: -2176437982273069425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_23
+      rect:
+        serializedVersion: 2
+        x: 2842
+        y: 221
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73d13fd653792c80800000000000000
+      internalID: -8347013617405537410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e5f1cc9f13eb030800000000000000
+      internalID: 3512299708336791130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_25
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 0
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad1f214ceb68eb50800000000000000
+      internalID: 6622661914498375084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_26
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 0
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0964de2b86457c5e0800000000000000
+      internalID: -1889448710003407216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_27
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 0
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8511d6f2077f600800000000000000
+      internalID: 501993232470726835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_28
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 0
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3e21ee1fec7bd40800000000000000
+      internalID: 5600172200135156665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_doro_walk_29
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 0
+        width: 406
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82759d75f8fc27c00800000000000000
+      internalID: 897007490361284392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_doro_walk_00: -7431598671632366367
+      pet_doro_walk_01: 2054718346253280855
+      pet_doro_walk_02: 6730623253127372929
+      pet_doro_walk_03: -1164180795276355177
+      pet_doro_walk_04: 973487412342811664
+      pet_doro_walk_05: -5494185766838359850
+      pet_doro_walk_06: -1328567372730948260
+      pet_doro_walk_07: 2540478232808452234
+      pet_doro_walk_08: 5802673440762219507
+      pet_doro_walk_09: 3830421986261163588
+      pet_doro_walk_10: 8087728412392622917
+      pet_doro_walk_11: 2246987815660289120
+      pet_doro_walk_12: -8982315365548441653
+      pet_doro_walk_13: -1224349638194311491
+      pet_doro_walk_14: 1010453376924857847
+      pet_doro_walk_15: -5416396264084514362
+      pet_doro_walk_16: -8054255724466378251
+      pet_doro_walk_17: 1264697921617241016
+      pet_doro_walk_18: -2398245800577253685
+      pet_doro_walk_19: 8651506790842224062
+      pet_doro_walk_20: 6599126930446198211
+      pet_doro_walk_21: 6224675286493183462
+      pet_doro_walk_22: -2176437982273069425
+      pet_doro_walk_23: -8347013617405537410
+      pet_doro_walk_24: 3512299708336791130
+      pet_doro_walk_25: 6622661914498375084
+      pet_doro_walk_26: -1889448710003407216
+      pet_doro_walk_27: 501993232470726835
+      pet_doro_walk_28: 5600172200135156665
+      pet_doro_walk_29: 897007490361284392
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 9cbe0d70a850be649a8b14429b55a18f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_yunseul_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd0fc2605b35a1b0800000000000000
+      internalID: -5646041341397889580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_01
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa17bd1feed2a380800000000000000
+      internalID: -8961355189936776531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_02
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b198eb69df4b3c020800000000000000
+      internalID: 2360929630921066779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_03
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01943a15122ce96c0800000000000000
+      internalID: -4134653959520171760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4e1eb18149d3b60800000000000000
+      internalID: 7727495366905554100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683bc68e854cd7d50800000000000000
+      internalID: 6736756503751734150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_06
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a844a1816822510800000000000000
+      internalID: 1522927062082685568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_07
+      rect:
+        serializedVersion: 2
+        x: 2604
+        y: 976
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aaf39a9384104f00800000000000000
+      internalID: 1098900864545061543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48cf379047b23ab40800000000000000
+      internalID: 5450247751423229060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_09
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cf8e13851751890800000000000000
+      internalID: -7487954181825168269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_10
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 779159f39eb94a1c0800000000000000
+      internalID: -4493295102112491145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d963c6d87765450800000000000000
+      internalID: 6077176196472675705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb1b227409f7fc80800000000000000
+      internalID: -8288882791661495304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cedd096b1ad73ede0800000000000000
+      internalID: -1305061333501157908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_14
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fd6a4b2102db050800000000000000
+      internalID: 5817841558344884012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_15
+      rect:
+        serializedVersion: 2
+        x: 2604
+        y: 732
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6785da9ef6061c0800000000000000
+      internalID: -4512483777198917979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264f0dea47dc17a90800000000000000
+      internalID: -7317842018467515294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_17
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da617fc6d212f9620800000000000000
+      internalID: 2782979573723633325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_18
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b981306dc6ef1e0800000000000000
+      internalID: -2162171104660513984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_19
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b2e9216b4234720800000000000000
+      internalID: 2829145355333806858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72d2179a18f3e160800000000000000
+      internalID: 7053754234479759998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_21
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c2b424a599cad40800000000000000
+      internalID: 5597017049853013093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_22
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfddfa4520f134470800000000000000
+      internalID: 8377573826710461949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_23
+      rect:
+        serializedVersion: 2
+        x: 2604
+        y: 488
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1480d7d366b3e4560800000000000000
+      internalID: 7299837356318459969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1dc68e5385e7190800000000000000
+      internalID: -7962830102588501556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_25
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64a4d36c08f7eea0800000000000000
+      internalID: -5843429259391753108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_26
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b239f0e75765cfa50800000000000000
+      internalID: 6556210220170711851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_27
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6ef7b5f599df3720800000000000000
+      internalID: 2828218329107791466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8aa40d5c789b83f0800000000000000
+      internalID: -897456040826328438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d422c18567a1f90800000000000000
+      internalID: -6982138151483323074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_30
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ccbbbd53cdc3550800000000000000
+      internalID: 6142026115704409227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_31
+      rect:
+        serializedVersion: 2
+        x: 2604
+        y: 244
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2545c86bdc0ea30800000000000000
+      internalID: 4242617032905085652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ed0649b9c1228e0800000000000000
+      internalID: -1719780653167223291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_33
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 0
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2043629f65e13a7d0800000000000000
+      internalID: -2908447575455157246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_34
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 0
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a16d3b1cba6e2270800000000000000
+      internalID: 8227630925395878306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_35
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 0
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b431b30d5fd604e30800000000000000
+      internalID: 4485706131388961611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 0
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75e9ec237ea3dec0800000000000000
+      internalID: -3543296672112450180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_37
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 0
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0115e3f7428d550800000000000000
+      internalID: 6185734217118322914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_yunseul_idle_38
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 0
+        width: 372
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d529578f53a10c70800000000000000
+      internalID: 8935602766367761878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_yunseul_idle_00: -5646041341397889580
+      pet_yunseul_idle_01: -8961355189936776531
+      pet_yunseul_idle_02: 2360929630921066779
+      pet_yunseul_idle_03: -4134653959520171760
+      pet_yunseul_idle_04: 7727495366905554100
+      pet_yunseul_idle_05: 6736756503751734150
+      pet_yunseul_idle_06: 1522927062082685568
+      pet_yunseul_idle_07: 1098900864545061543
+      pet_yunseul_idle_08: 5450247751423229060
+      pet_yunseul_idle_09: -7487954181825168269
+      pet_yunseul_idle_10: -4493295102112491145
+      pet_yunseul_idle_11: 6077176196472675705
+      pet_yunseul_idle_12: -8288882791661495304
+      pet_yunseul_idle_13: -1305061333501157908
+      pet_yunseul_idle_14: 5817841558344884012
+      pet_yunseul_idle_15: -4512483777198917979
+      pet_yunseul_idle_16: -7317842018467515294
+      pet_yunseul_idle_17: 2782979573723633325
+      pet_yunseul_idle_18: -2162171104660513984
+      pet_yunseul_idle_19: 2829145355333806858
+      pet_yunseul_idle_20: 7053754234479759998
+      pet_yunseul_idle_21: 5597017049853013093
+      pet_yunseul_idle_22: 8377573826710461949
+      pet_yunseul_idle_23: 7299837356318459969
+      pet_yunseul_idle_24: -7962830102588501556
+      pet_yunseul_idle_25: -5843429259391753108
+      pet_yunseul_idle_26: 6556210220170711851
+      pet_yunseul_idle_27: 2828218329107791466
+      pet_yunseul_idle_28: -897456040826328438
+      pet_yunseul_idle_29: -6982138151483323074
+      pet_yunseul_idle_30: 6142026115704409227
+      pet_yunseul_idle_31: 4242617032905085652
+      pet_yunseul_idle_32: -1719780653167223291
+      pet_yunseul_idle_33: -2908447575455157246
+      pet_yunseul_idle_34: 8227630925395878306
+      pet_yunseul_idle_35: 4485706131388961611
+      pet_yunseul_idle_36: -3543296672112450180
+      pet_yunseul_idle_37: 6185734217118322914
+      pet_yunseul_idle_38: 8935602766367761878
+      pet_yunseul_idle_39: -1537077303875010364
+      pet_yunseul_idle_40: 8124096758954621678
+      pet_yunseul_idle_41: -8301007707212874808
+      pet_yunseul_idle_42: 6853347294667417087
+      pet_yunseul_idle_43: -5177451812500899992
+      pet_yunseul_idle_44: -1422268948711034055
+      pet_yunseul_idle_45: 3955695680085349394
+      pet_yunseul_idle_46: -405318819148852715
+      pet_yunseul_idle_47: -647131397029937414
+      pet_yunseul_idle_48: -3735758625718788560
+      pet_yunseul_idle_49: 6571658336377437408
+      pet_yunseul_idle_50: -7361826340054059280
+      pet_yunseul_idle_51: 5211315466773890188
+      pet_yunseul_idle_52: 4905636376800953437
+      pet_yunseul_idle_53: 7446789407079168308
+      pet_yunseul_idle_54: -5167364179174914592
+      pet_yunseul_idle_55: -735018607021958109
+      pet_yunseul_idle_56: -4538497047504739401
+      pet_yunseul_idle_57: -705334971799343562
+      pet_yunseul_idle_58: -1118045229677888599
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

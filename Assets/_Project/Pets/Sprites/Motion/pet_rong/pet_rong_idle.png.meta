@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: bb528fc417cec2b438afc53a6bbac6e7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_rong_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964a6d5f3403374d0800000000000000
+      internalID: -3138111446901676951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_01
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aeab35d85881b810800000000000000
+      internalID: 1779353242904014501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_02
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0856dfb7180e720800000000000000
+      internalID: 2873438931794624699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_03
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a60b5d7abb0f4780800000000000000
+      internalID: -8696719459834198359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_04
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6df56a8da8ac4e80800000000000000
+      internalID: -8192988158789026450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_05
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee3fe46414dbaa40800000000000000
+      internalID: 5380627363882024687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_06
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaf6558aad29f460800000000000000
+      internalID: 7275896883398507197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_07
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 877
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7216d743bc89f240800000000000000
+      internalID: 4826043177336443518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5863d874e758770800000000000000
+      internalID: 8612428708192880052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_09
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b522b1cceebf485b0800000000000000
+      internalID: -5366887852873670053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_10
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e55260a639d6b50800000000000000
+      internalID: 6588083913491832457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_11
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f43c659c543b3d0800000000000000
+      internalID: -3192130979829166330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_12
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca3992c3bde549c10800000000000000
+      internalID: 2059375225315365804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_13
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7689936f8b47b97f0800000000000000
+      internalID: -604761387197425561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_14
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cad6f78fab26db0800000000000000
+      internalID: -4800068676370977786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_15
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 658
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136bdff165990b160800000000000000
+      internalID: 7039294812763043377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1614136bd774df660800000000000000
+      internalID: 7421166366229610849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_17
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460eb64e50df1df90800000000000000
+      internalID: -6930480149797543836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_18
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274dbfa6f305a6040800000000000000
+      internalID: 4641610599266767986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_19
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55d2da4fd9688710800000000000000
+      internalID: 1695721667458946396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_20
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6faea635ba24692e0800000000000000
+      internalID: -2119433271024882954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_21
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3ba14063e3606a0800000000000000
+      internalID: -6483426211835235343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_22
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2557d6f04498153c0800000000000000
+      internalID: -4372562837790427822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_23
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 439
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b841f2549699eac0800000000000000
+      internalID: -3825360844683654983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb24bb53862518f70800000000000000
+      internalID: 9187715322344063678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_25
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28920c33dd136590800000000000000
+      internalID: -7682263746281826262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_26
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e3130a76ab02410800000000000000
+      internalID: 1450364034245279301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_27
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c489be2dd93f8e310800000000000000
+      internalID: 1434664340491573324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_28
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b7da7e503ce7f30800000000000000
+      internalID: 4575308701584161536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_29
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb09e0ea6f760f50800000000000000
+      internalID: 6847300380480048120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_30
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661c40ff99e88e380800000000000000
+      internalID: -8941740268084477594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_31
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 220
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d43a31cde86a62b0800000000000000
+      internalID: -5590540617068694314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4d491a4c740d880800000000000000
+      internalID: -8588285579545488203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_33
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 1
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05a335baf9778190800000000000000
+      internalID: -7960259698665216756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_34
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 1
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373926a3b68053590800000000000000
+      internalID: -7695235131658562701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_35
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920754d2c65f87f30800000000000000
+      internalID: 4573675266559537193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_36
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 1
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d2d31248e8b0d90800000000000000
+      internalID: -7130448886866563699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_37
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 1
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793e86dbd7bd1ee60800000000000000
+      internalID: 7989908547027133335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_rong_idle_38
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1
+        width: 148
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3b6d0491a8fc940800000000000000
+      internalID: 5318621526014473187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_rong_idle_00: -3138111446901676951
+      pet_rong_idle_01: 1779353242904014501
+      pet_rong_idle_02: 2873438931794624699
+      pet_rong_idle_03: -8696719459834198359
+      pet_rong_idle_04: -8192988158789026450
+      pet_rong_idle_05: 5380627363882024687
+      pet_rong_idle_06: 7275896883398507197
+      pet_rong_idle_07: 4826043177336443518
+      pet_rong_idle_08: 8612428708192880052
+      pet_rong_idle_09: -5366887852873670053
+      pet_rong_idle_10: 6588083913491832457
+      pet_rong_idle_11: -3192130979829166330
+      pet_rong_idle_12: 2059375225315365804
+      pet_rong_idle_13: -604761387197425561
+      pet_rong_idle_14: -4800068676370977786
+      pet_rong_idle_15: 7039294812763043377
+      pet_rong_idle_16: 7421166366229610849
+      pet_rong_idle_17: -6930480149797543836
+      pet_rong_idle_18: 4641610599266767986
+      pet_rong_idle_19: 1695721667458946396
+      pet_rong_idle_20: -2119433271024882954
+      pet_rong_idle_21: -6483426211835235343
+      pet_rong_idle_22: -4372562837790427822
+      pet_rong_idle_23: -3825360844683654983
+      pet_rong_idle_24: 9187715322344063678
+      pet_rong_idle_25: -7682263746281826262
+      pet_rong_idle_26: 1450364034245279301
+      pet_rong_idle_27: 1434664340491573324
+      pet_rong_idle_28: 4575308701584161536
+      pet_rong_idle_29: 6847300380480048120
+      pet_rong_idle_30: -8941740268084477594
+      pet_rong_idle_31: -5590540617068694314
+      pet_rong_idle_32: -8588285579545488203
+      pet_rong_idle_33: -7960259698665216756
+      pet_rong_idle_34: -7695235131658562701
+      pet_rong_idle_35: 4573675266559537193
+      pet_rong_idle_36: -7130448886866563699
+      pet_rong_idle_37: 7989908547027133335
+      pet_rong_idle_38: 5318621526014473187
+      pet_rong_idle_39: -7015126968680682337
+      pet_rong_idle_40: 2080281597401659817
+      pet_rong_idle_41: 2493005684033074692
+      pet_rong_idle_42: 8921588183759588768
+      pet_rong_idle_43: 5127575390328616476
+      pet_rong_idle_44: -4147754701972641935
+      pet_rong_idle_45: 2571763827491596802
+      pet_rong_idle_46: 6416773136278392499
+      pet_rong_idle_47: -8002137654909404369
+      pet_rong_idle_48: 111750186539349497
+      pet_rong_idle_49: -1350899158584852149
+      pet_rong_idle_50: 8432751077486897105
+      pet_rong_idle_51: -6406320530299592932
+      pet_rong_idle_52: 2603816523178688538
+      pet_rong_idle_53: 689742254750680010
+      pet_rong_idle_54: -1019627510583403806
+      pet_rong_idle_55: 6850175756293258752
+      pet_rong_idle_56: -1568290606991045898
+      pet_rong_idle_57: -7393164174683617201
+      pet_rong_idle_58: 3954070181213925804
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,444 @@
+fileFormatVersion: 2
+guid: 2a95e9ab6702c894ea3933ebd4251013
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_mongsil_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64ea92ff46473be80800000000000000
+      internalID: -8164053722366103994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_01
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98332f273b33e290800000000000000
+      internalID: -7862375416258676582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_02
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8172584dcfe2d8600800000000000000
+      internalID: 472085199375902488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_03
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbcfee4a8094a540800000000000000
+      internalID: 5018294808501799933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dde3f299e101f130800000000000000
+      internalID: 3598659679950204374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111b356159266dd90800000000000000
+      internalID: -7073357772274552559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d781cebad149ca590800000000000000
+      internalID: -7661586010904717187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2310
+        y: 196
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c148487bb89e86f00800000000000000
+      internalID: 1110394094435468316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7152715e21cee2150800000000000000
+      internalID: 5849872531897918743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_09
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5c077dfec26a4b0800000000000000
+      internalID: -5429602892125256197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_10
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54dab80aa56e37480800000000000000
+      internalID: -8902518761466385083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_11
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3ea106735395330800000000000000
+      internalID: 3700047080813421543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e53109d7fcce230800000000000000
+      internalID: 3669535934595161685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0ccd09ddeb6bf50800000000000000
+      internalID: 6896909738191929582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mongsil_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 0
+        width: 330
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76b685ec862b67bc0800000000000000
+      internalID: -3785642273550079129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_mongsil_walk_00: -8164053722366103994
+      pet_mongsil_walk_01: -7862375416258676582
+      pet_mongsil_walk_02: 472085199375902488
+      pet_mongsil_walk_03: 5018294808501799933
+      pet_mongsil_walk_04: 3598659679950204374
+      pet_mongsil_walk_05: -7073357772274552559
+      pet_mongsil_walk_06: -7661586010904717187
+      pet_mongsil_walk_07: 1110394094435468316
+      pet_mongsil_walk_08: 5849872531897918743
+      pet_mongsil_walk_09: -5429602892125256197
+      pet_mongsil_walk_10: -8902518761466385083
+      pet_mongsil_walk_11: 3700047080813421543
+      pet_mongsil_walk_12: 3669535934595161685
+      pet_mongsil_walk_13: 6896909738191929582
+      pet_mongsil_walk_14: -3785642273550079129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

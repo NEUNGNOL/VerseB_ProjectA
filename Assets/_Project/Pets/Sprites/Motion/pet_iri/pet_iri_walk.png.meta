@@ -1,0 +1,664 @@
+fileFormatVersion: 2
+guid: 26bd3e3eaa5ba8a4aa3688b34b6fef4b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_iri_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b3df54650ae71b0800000000000000
+      internalID: -5656907789528908970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_01
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c773633ab313f900800000000000000
+      internalID: 716938456129042368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_02
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c96d145606b89f0800000000000000
+      internalID: -465172148490167224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_03
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86975aacf8aa8d940800000000000000
+      internalID: 5321190494295128424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc9d2f50cfd9ec90800000000000000
+      internalID: -7139929716895671083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f459799152c5060800000000000000
+      internalID: 6943465517346017040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5ada027c2270bb0800000000000000
+      internalID: -4969965425137965658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 657
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf93ac326e565dd0800000000000000
+      internalID: -2497705167313199158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bdbb2e16dc1a2a0800000000000000
+      internalID: -6727870548015326401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_09
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1652c92d767a6ee60800000000000000
+      internalID: 7991258653172442465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a756e0df4c9c250800000000000000
+      internalID: 5965515772576234052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d16c987e1773e30800000000000000
+      internalID: 4483177193333464441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1897dbc4d9cda900800000000000000
+      internalID: 697435433102448671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc41d1484f00f520800000000000000
+      internalID: 2733701776830188761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1534743abf5630cd0800000000000000
+      internalID: -2593116828984720559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 438
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a722356127106c1f0800000000000000
+      internalID: -1025130275667762566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458aabe8364a8fbb0800000000000000
+      internalID: -4901987446889469868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c792b7e4d4cb894b0800000000000000
+      internalID: -5433385910207305348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6caef5b88729bdb0800000000000000
+      internalID: -4775742461727298453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab34159955e847a00800000000000000
+      internalID: 753383535973319610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb707b336c6a7e20800000000000000
+      internalID: 3349108446358174716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad216418284aca5c0800000000000000
+      internalID: -4202803471821958438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2abb0dd6e0b20af80800000000000000
+      internalID: -8097424789040219230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 219
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc89bedf6fdc912c0800000000000000
+      internalID: -4460307495228041009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_iri_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 300
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1bdefeffed9b63b0800000000000000
+      internalID: -5518143264311551206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_iri_walk_00: -5656907789528908970
+      pet_iri_walk_01: 716938456129042368
+      pet_iri_walk_02: -465172148490167224
+      pet_iri_walk_03: 5321190494295128424
+      pet_iri_walk_04: -7139929716895671083
+      pet_iri_walk_05: 6943465517346017040
+      pet_iri_walk_06: -4969965425137965658
+      pet_iri_walk_07: -2497705167313199158
+      pet_iri_walk_08: -6727870548015326401
+      pet_iri_walk_09: 7991258653172442465
+      pet_iri_walk_10: 5965515772576234052
+      pet_iri_walk_11: 4483177193333464441
+      pet_iri_walk_12: 697435433102448671
+      pet_iri_walk_13: 2733701776830188761
+      pet_iri_walk_14: -2593116828984720559
+      pet_iri_walk_15: -1025130275667762566
+      pet_iri_walk_16: -4901987446889469868
+      pet_iri_walk_17: -5433385910207305348
+      pet_iri_walk_18: -4775742461727298453
+      pet_iri_walk_19: 753383535973319610
+      pet_iri_walk_20: 3349108446358174716
+      pet_iri_walk_21: -4202803471821958438
+      pet_iri_walk_22: -8097424789040219230
+      pet_iri_walk_23: -4460307495228041009
+      pet_iri_walk_24: -5518143264311551206
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

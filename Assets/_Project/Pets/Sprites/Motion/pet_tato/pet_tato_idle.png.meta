@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: 79e6dfad152701b40adf087ef32cd8d7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_tato_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d0eb88c37083210800000000000000
+      internalID: 1312807247952088431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_01
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7525b6491bb7d4040800000000000000
+      internalID: 4633495594263597655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_02
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d1da5e3e00e6a70800000000000000
+      internalID: 8821989698876284205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_03
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142a97ce3833e2c80800000000000000
+      internalID: -8345676417769823679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7090599d60ddb70800000000000000
+      internalID: 8925297568096257994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb9a4db91ac1d820800000000000000
+      internalID: 2941354243548421117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_06
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 986613492fe8cc3b0800000000000000
+      internalID: -5490856673151981943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_07
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 861
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0caf88f4e05f075d0800000000000000
+      internalID: -3066681904426583360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf675ba0fde13f80800000000000000
+      internalID: -8128454234504466485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_09
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d53f8d8e9264f250800000000000000
+      internalID: 5977511038546818518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_10
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 788276ecbef3e5430800000000000000
+      internalID: 3773523819795785863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f08571f99f065890800000000000000
+      internalID: -7469765778091966222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc98e1fb84fc2af0800000000000000
+      internalID: -419691783356113730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b2d2475ae6aa5e0800000000000000
+      internalID: -1897582636085466353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_14
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9740832d6c853530800000000000000
+      internalID: 3834125058150778779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_15
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 646
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ccf1ddece52c630800000000000000
+      internalID: 3945820466096098381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7c7a48002c3e7f0800000000000000
+      internalID: -584410219146655788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_17
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e20c02922920e90800000000000000
+      internalID: -7060920560422736304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_18
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d216c8cf8fb2c80800000000000000
+      internalID: -8346303720830456506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_19
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebf77434cf5161e0800000000000000
+      internalID: -2206377046136325144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_20
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e2316e8a6c891290800000000000000
+      internalID: -7919144080471149847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_21
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895c695a15cc54bd0800000000000000
+      internalID: -2646484554967759464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_22
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4cefdbc13b30df40800000000000000
+      internalID: 5751161809212009549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_23
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 431
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d9ba1af3e3a22e0800000000000000
+      internalID: -2149837429099750076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33fe94b0914c17a30800000000000000
+      internalID: 4211362738410745651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_25
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40fc30e7a6abc9760800000000000000
+      internalID: 7466047248816918276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_26
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15142f080537c7750800000000000000
+      internalID: 6304040368009789777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_27
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382c55520ccee2250800000000000000
+      internalID: 5921930870043034243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1830c6c2df48e2040800000000000000
+      internalID: 4624780090262946689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65848d69b99458730800000000000000
+      internalID: 4000684776588068950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_30
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb359e9885862cb10800000000000000
+      internalID: 2000275913986102203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_31
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 216
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617c92c4a7ee39800800000000000000
+      internalID: 618099782911117078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0f69a184feed3f0800000000000000
+      internalID: -873998184700514101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_33
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 1
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91a4893736c49a40800000000000000
+      internalID: 5374138195850338716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_34
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 1
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860805218971f93e0800000000000000
+      internalID: -2044889763893182360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_35
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 1
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d899fe3f117dc50800000000000000
+      internalID: 6689835510876704139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 1
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c340f97def3516ab0800000000000000
+      internalID: -5016636155909700548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_37
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 1
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97436a0771cd39560800000000000000
+      internalID: 7319435812639487097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_tato_idle_38
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 1
+        width: 344
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957efb68358b959a0800000000000000
+      internalID: -6243756739489962151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_tato_idle_00: 1312807247952088431
+      pet_tato_idle_01: 4633495594263597655
+      pet_tato_idle_02: 8821989698876284205
+      pet_tato_idle_03: -8345676417769823679
+      pet_tato_idle_04: 8925297568096257994
+      pet_tato_idle_05: 2941354243548421117
+      pet_tato_idle_06: -5490856673151981943
+      pet_tato_idle_07: -3066681904426583360
+      pet_tato_idle_08: -8128454234504466485
+      pet_tato_idle_09: 5977511038546818518
+      pet_tato_idle_10: 3773523819795785863
+      pet_tato_idle_11: -7469765778091966222
+      pet_tato_idle_12: -419691783356113730
+      pet_tato_idle_13: -1897582636085466353
+      pet_tato_idle_14: 3834125058150778779
+      pet_tato_idle_15: 3945820466096098381
+      pet_tato_idle_16: -584410219146655788
+      pet_tato_idle_17: -7060920560422736304
+      pet_tato_idle_18: -8346303720830456506
+      pet_tato_idle_19: -2206377046136325144
+      pet_tato_idle_20: -7919144080471149847
+      pet_tato_idle_21: -2646484554967759464
+      pet_tato_idle_22: 5751161809212009549
+      pet_tato_idle_23: -2149837429099750076
+      pet_tato_idle_24: 4211362738410745651
+      pet_tato_idle_25: 7466047248816918276
+      pet_tato_idle_26: 6304040368009789777
+      pet_tato_idle_27: 5921930870043034243
+      pet_tato_idle_28: 4624780090262946689
+      pet_tato_idle_29: 4000684776588068950
+      pet_tato_idle_30: 2000275913986102203
+      pet_tato_idle_31: 618099782911117078
+      pet_tato_idle_32: -873998184700514101
+      pet_tato_idle_33: 5374138195850338716
+      pet_tato_idle_34: -2044889763893182360
+      pet_tato_idle_35: 6689835510876704139
+      pet_tato_idle_36: -5016636155909700548
+      pet_tato_idle_37: 7319435812639487097
+      pet_tato_idle_38: -6243756739489962151
+      pet_tato_idle_39: -4974472185538719083
+      pet_tato_idle_40: -2638241856111805948
+      pet_tato_idle_41: -6191183056113289880
+      pet_tato_idle_42: 3311401133737111305
+      pet_tato_idle_43: -7466138685401147592
+      pet_tato_idle_44: 1072556316809439199
+      pet_tato_idle_45: -972439018267018910
+      pet_tato_idle_46: -54896893983049537
+      pet_tato_idle_47: 7898665056832501378
+      pet_tato_idle_48: 6152748329248148868
+      pet_tato_idle_49: 3165089307688715524
+      pet_tato_idle_50: -5697462871727995729
+      pet_tato_idle_51: -7967642407756044133
+      pet_tato_idle_52: -1331285782088610229
+      pet_tato_idle_53: 5044237585485988885
+      pet_tato_idle_54: 8890341183285387062
+      pet_tato_idle_55: -2978097056786300883
+      pet_tato_idle_56: -7197812529852331332
+      pet_tato_idle_57: -5616324899808555835
+      pet_tato_idle_58: -2011818594989247412
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

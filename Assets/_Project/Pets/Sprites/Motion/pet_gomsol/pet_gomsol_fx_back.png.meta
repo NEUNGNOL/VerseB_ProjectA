@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: 19b2a718005b51641b1a99944dc18c13
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1277
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d8b0fd40ef43ca0800000000000000
+      internalID: -6037921903521592058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_01
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1277
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f6958db4a070930800000000000000
+      internalID: 4109264505867431787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_02
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 1277
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e950938d8509003d0800000000000000
+      internalID: -3242433020447619682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_03
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 1277
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30a47cf7a4b46cc0800000000000000
+      internalID: -3718648758713147334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_04
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 1277
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15f983e63c939d00800000000000000
+      internalID: 978297303629165853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_05
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 1277
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581c5c3a32734bb10800000000000000
+      internalID: 1996281161043001733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 958
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523eb6cc2e8165000800000000000000
+      internalID: 24234210368414501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_07
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 958
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8647be3b33f1a1f10800000000000000
+      internalID: 2241138071492588648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_08
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 958
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e146e6bec94146430800000000000000
+      internalID: 3775165051840652318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_09
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 958
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc14890433c16980800000000000000
+      internalID: -8547335989507121992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_10
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 958
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d069e27126ba510800000000000000
+      internalID: 1561449547519364482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_11
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 958
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d730b371a0ded5580800000000000000
+      internalID: -8836646266235845763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 639
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8715c11b8795796f0800000000000000
+      internalID: -677974843993599624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_13
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 639
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e466559fef14700800000000000000
+      internalID: 522979378584768111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_14
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 639
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b7ce9bacc34d630800000000000000
+      internalID: 3950849614511111045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_15
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 639
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 268781ae4cfe80070800000000000000
+      internalID: 8072965961081714786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_16
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 639
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63a01c8588c689e0800000000000000
+      internalID: -1619386540087008405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_17
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 639
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115253c7c45a954b0800000000000000
+      internalID: -5451144126035319535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6580a13b3ea006d90800000000000000
+      internalID: -7106668238911961002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_19
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 320
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfc4b0ff6c06a930800000000000000
+      internalID: 4154021381215145949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_20
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 320
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aad1dd171b7a3c180800000000000000
+      internalID: -9096242441796903510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_21
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 320
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6592ea4688a66eb90800000000000000
+      internalID: -7212960619150038698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_22
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 320
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f1ae1d27ada8490800000000000000
+      internalID: -7743136422627238089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_23
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 320
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f94f5a88b916f90800000000000000
+      internalID: -6962112537735946392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16052ef81e962ce0800000000000000
+      internalID: -1430282001463310819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_25
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41ef57030f5acd40800000000000000
+      internalID: 5605397152829268302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_26
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 1
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1157db0a3a44810800000000000000
+      internalID: 1748702466095255993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_27
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 1
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 990273a0cf401eb30800000000000000
+      internalID: 4314735398547300505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_28
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 1
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53346ee9f7cde6020800000000000000
+      internalID: 2337047697336714037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_gomsol_fx_back_29
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 1
+        width: 319
+        height: 319
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0006ed35165e760800000000000000
+      internalID: 7486496968414331093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_gomsol_fx_back_00: -6037921903521592058
+      pet_gomsol_fx_back_01: 4109264505867431787
+      pet_gomsol_fx_back_02: -3242433020447619682
+      pet_gomsol_fx_back_03: -3718648758713147334
+      pet_gomsol_fx_back_04: 978297303629165853
+      pet_gomsol_fx_back_05: 1996281161043001733
+      pet_gomsol_fx_back_06: 24234210368414501
+      pet_gomsol_fx_back_07: 2241138071492588648
+      pet_gomsol_fx_back_08: 3775165051840652318
+      pet_gomsol_fx_back_09: -8547335989507121992
+      pet_gomsol_fx_back_10: 1561449547519364482
+      pet_gomsol_fx_back_11: -8836646266235845763
+      pet_gomsol_fx_back_12: -677974843993599624
+      pet_gomsol_fx_back_13: 522979378584768111
+      pet_gomsol_fx_back_14: 3950849614511111045
+      pet_gomsol_fx_back_15: 8072965961081714786
+      pet_gomsol_fx_back_16: -1619386540087008405
+      pet_gomsol_fx_back_17: -5451144126035319535
+      pet_gomsol_fx_back_18: -7106668238911961002
+      pet_gomsol_fx_back_19: 4154021381215145949
+      pet_gomsol_fx_back_20: -9096242441796903510
+      pet_gomsol_fx_back_21: -7212960619150038698
+      pet_gomsol_fx_back_22: -7743136422627238089
+      pet_gomsol_fx_back_23: -6962112537735946392
+      pet_gomsol_fx_back_24: -1430282001463310819
+      pet_gomsol_fx_back_25: 5605397152829268302
+      pet_gomsol_fx_back_26: 1748702466095255993
+      pet_gomsol_fx_back_27: 4314735398547300505
+      pet_gomsol_fx_back_28: 2337047697336714037
+      pet_gomsol_fx_back_29: 7486496968414331093
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

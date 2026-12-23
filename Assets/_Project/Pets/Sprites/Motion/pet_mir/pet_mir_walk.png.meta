@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: e8b95369f9066234ea80c9215d0d8408
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_mir_walk_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0c2d2624714e120800000000000000
+      internalID: 2442102471834910920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_01
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f33cee12f426a10800000000000000
+      internalID: 1901168999862058860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_02
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7686ec155d9ede160800000000000000
+      internalID: 7056553293569222759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_03
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5823a634c35a92f0800000000000000
+      internalID: -965367067922192289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_04
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19a2ad5bd62c3660800000000000000
+      internalID: 7366805814081923355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_05
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a27ba14ea337810800000000000000
+      internalID: 1761816630607161993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_06
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486939f81c8e1ce70800000000000000
+      internalID: 9133837437319222916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_07
+      rect:
+        serializedVersion: 2
+        x: 2002
+        y: 960
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d24f0b969e68510800000000000000
+      internalID: 1551183761825344891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae6557f360afa0c00800000000000000
+      internalID: 867780782963644138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_09
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89603d3dc05358880800000000000000
+      internalID: -8609416783439133032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_10
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1f602407095b200800000000000000
+      internalID: 195220970678972878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_11
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19be957ab98196c0800000000000000
+      internalID: -4138375148646516452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_12
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f25de95382b4460800000000000000
+      internalID: 7226914237809241994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_13
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb50199da534cf80800000000000000
+      internalID: -8087280011136967740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef62eae40b419f80800000000000000
+      internalID: -8101611770170150930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_15
+      rect:
+        serializedVersion: 2
+        x: 2002
+        y: 720
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47dce4f2d7aae7c00800000000000000
+      internalID: 900344430162005364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a144e6632696f8550800000000000000
+      internalID: 6165262285434405914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_17
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ba8c60eed5b5840800000000000000
+      internalID: 5213864270508895104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_18
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d063f5a502b80d40800000000000000
+      internalID: 5550882278062907600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_19
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e5c03ec9056ccc0800000000000000
+      internalID: -3691174209829183922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54668ab850e943220800000000000000
+      internalID: 2464768642733598277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29239505fb3b7c010800000000000000
+      internalID: 1209132659240415890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea2590efce92bf10800000000000000
+      internalID: 2284062576693553889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_23
+      rect:
+        serializedVersion: 2
+        x: 2002
+        y: 480
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491802fb0ed022770800000000000000
+      internalID: 8584439098652000660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863bd7fc5e8b20ce0800000000000000
+      internalID: -1440385633636994200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_25
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e40a25290b0c210800000000000000
+      internalID: 1351274030709100096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_26
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bdd6f1d521f0d30800000000000000
+      internalID: 4399755552132815752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_27
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285eb82f43e8684d0800000000000000
+      internalID: -3132660132730903166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_28
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4d975a6cfd1d460800000000000000
+      internalID: 7264833718198064371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_29
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6cf56ef7acc8000800000000000000
+      internalID: 39629147414185710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_30
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c75dd14598c7c30800000000000000
+      internalID: 4358509533758585916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_31
+      rect:
+        serializedVersion: 2
+        x: 2002
+        y: 240
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d9a352dca205da0800000000000000
+      internalID: -5958215246429905524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mir_walk_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 286
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b498437c7a0405c0800000000000000
+      internalID: -4250260618704546634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_mir_walk_00: 2442102471834910920
+      pet_mir_walk_01: 1901168999862058860
+      pet_mir_walk_02: 7056553293569222759
+      pet_mir_walk_03: -965367067922192289
+      pet_mir_walk_04: 7366805814081923355
+      pet_mir_walk_05: 1761816630607161993
+      pet_mir_walk_06: 9133837437319222916
+      pet_mir_walk_07: 1551183761825344891
+      pet_mir_walk_08: 867780782963644138
+      pet_mir_walk_09: -8609416783439133032
+      pet_mir_walk_10: 195220970678972878
+      pet_mir_walk_11: -4138375148646516452
+      pet_mir_walk_12: 7226914237809241994
+      pet_mir_walk_13: -8087280011136967740
+      pet_mir_walk_14: -8101611770170150930
+      pet_mir_walk_15: 900344430162005364
+      pet_mir_walk_16: 6165262285434405914
+      pet_mir_walk_17: 5213864270508895104
+      pet_mir_walk_18: 5550882278062907600
+      pet_mir_walk_19: -3691174209829183922
+      pet_mir_walk_20: 2464768642733598277
+      pet_mir_walk_21: 1209132659240415890
+      pet_mir_walk_22: 2284062576693553889
+      pet_mir_walk_23: 8584439098652000660
+      pet_mir_walk_24: -1440385633636994200
+      pet_mir_walk_25: 1351274030709100096
+      pet_mir_walk_26: 4399755552132815752
+      pet_mir_walk_27: -3132660132730903166
+      pet_mir_walk_28: 7264833718198064371
+      pet_mir_walk_29: 39629147414185710
+      pet_mir_walk_30: 4358509533758585916
+      pet_mir_walk_31: -5958215246429905524
+      pet_mir_walk_32: -4250260618704546634
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

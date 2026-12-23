@@ -1,0 +1,992 @@
+fileFormatVersion: 2
+guid: e72c70b4f7fc60f44a35c9647d64e556
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_mochi_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9dd942b5b2e83f0800000000000000
+      internalID: -896731605343807060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_01
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6416221eae9cdd0800000000000000
+      internalID: -2465181068343294283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_02
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5a986b4d6031e40800000000000000
+      internalID: 5625847870181189044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_03
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33de0b2a3ba250e10800000000000000
+      internalID: 2163182147038407987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_04
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d6a5109c3320780800000000000000
+      internalID: -8718348990231712391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3b05753a72a5b30800000000000000
+      internalID: 4276774378639766516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb56cac0baa70600800000000000000
+      internalID: 434503565357505481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_07
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 1021
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e24f78cfa4989e0800000000000000
+      internalID: -1618680142589841867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868da3c370af78090800000000000000
+      internalID: -8032176501409785752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_09
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5beec446d874f98d0800000000000000
+      internalID: -2837470567621398859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_10
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa29a047256b7a30800000000000000
+      internalID: 4214073095598189226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_11
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e5465014ca60280800000000000000
+      internalID: -9077378603655340454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_12
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bf225e5f7eb6be0800000000000000
+      internalID: -1482836608991167730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37771a493ae570e0800000000000000
+      internalID: -2272652905161459906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b6371131bded540800000000000000
+      internalID: 5034702308390431491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_15
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 766
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe538cde56a33bac0800000000000000
+      internalID: -3840661847761472017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f35208df097a5720800000000000000
+      internalID: 2835712024338650097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_17
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d845f9146e351d610800000000000000
+      internalID: 1644187587375486093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_18
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5707caf6379e060800000000000000
+      internalID: 6983239620686280173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_19
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08812b539d6e2f880800000000000000
+      internalID: -8578540519604217728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_20
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75295f2375f30e2e0800000000000000
+      internalID: -2098607782604991913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_21
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30c72a5fe2fbdd70800000000000000
+      internalID: 9069109384464285754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_22
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd55e059e5bac130800000000000000
+      internalID: 3587880066843237814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_23
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 511
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0de0eb5b5f2ab4d0800000000000000
+      internalID: -3118127722570650354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e21d68329aca870800000000000000
+      internalID: 8695510950596390491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_25
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f30d2b61340f8a30800000000000000
+      internalID: 4219595986167464953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_26
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd7b396a135e73e0800000000000000
+      internalID: -2054113007134605881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_27
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42c83740b4278d5b0800000000000000
+      internalID: -5343395291352298460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_28
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d73e2d65ddeeaf00800000000000000
+      internalID: 1130102057432135639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce353ab7df17e920800000000000000
+      internalID: 3019417086577688256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_30
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd3b6c8a0ec86b20800000000000000
+      internalID: 3127976485909642708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_31
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 256
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c8312107b7739f0800000000000000
+      internalID: -488786313276584875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cdf64d71f41cbc0800000000000000
+      internalID: -3764640849738081243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_33
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7d0c33afc5e5cc0800000000000000
+      internalID: -3720434012481595473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_34
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba96e8aa44d13310800000000000000
+      internalID: 1383119977705806513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_35
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e8a1d3c90e27cb20800000000000000
+      internalID: 3154540683471202528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_36
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9c530fc6728f710800000000000000
+      internalID: 1727173805936593388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_37
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ca085caad7b38b0800000000000000
+      internalID: -5171401574693426087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_mochi_idle_38
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 1
+        width: 244
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affae1c072fc429f0800000000000000
+      internalID: -494042292489900038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_mochi_idle_00: -896731605343807060
+      pet_mochi_idle_01: -2465181068343294283
+      pet_mochi_idle_02: 5625847870181189044
+      pet_mochi_idle_03: 2163182147038407987
+      pet_mochi_idle_04: -8718348990231712391
+      pet_mochi_idle_05: 4276774378639766516
+      pet_mochi_idle_06: 434503565357505481
+      pet_mochi_idle_07: -1618680142589841867
+      pet_mochi_idle_08: -8032176501409785752
+      pet_mochi_idle_09: -2837470567621398859
+      pet_mochi_idle_10: 4214073095598189226
+      pet_mochi_idle_11: -9077378603655340454
+      pet_mochi_idle_12: -1482836608991167730
+      pet_mochi_idle_13: -2272652905161459906
+      pet_mochi_idle_14: 5034702308390431491
+      pet_mochi_idle_15: -3840661847761472017
+      pet_mochi_idle_16: 2835712024338650097
+      pet_mochi_idle_17: 1644187587375486093
+      pet_mochi_idle_18: 6983239620686280173
+      pet_mochi_idle_19: -8578540519604217728
+      pet_mochi_idle_20: -2098607782604991913
+      pet_mochi_idle_21: 9069109384464285754
+      pet_mochi_idle_22: 3587880066843237814
+      pet_mochi_idle_23: -3118127722570650354
+      pet_mochi_idle_24: 8695510950596390491
+      pet_mochi_idle_25: 4219595986167464953
+      pet_mochi_idle_26: -2054113007134605881
+      pet_mochi_idle_27: -5343395291352298460
+      pet_mochi_idle_28: 1130102057432135639
+      pet_mochi_idle_29: 3019417086577688256
+      pet_mochi_idle_30: 3127976485909642708
+      pet_mochi_idle_31: -488786313276584875
+      pet_mochi_idle_32: -3764640849738081243
+      pet_mochi_idle_33: -3720434012481595473
+      pet_mochi_idle_34: 1383119977705806513
+      pet_mochi_idle_35: 3154540683471202528
+      pet_mochi_idle_36: 1727173805936593388
+      pet_mochi_idle_37: -5171401574693426087
+      pet_mochi_idle_38: -494042292489900038
+      pet_mochi_idle_39: -5529050026569084121
+      pet_mochi_idle_40: -821929738940170348
+      pet_mochi_idle_41: 20758713371485417
+      pet_mochi_idle_42: 4443324035198441475
+      pet_mochi_idle_43: 7663627956385136649
+      pet_mochi_idle_44: 9002556978855341247
+      pet_mochi_idle_45: -3642307871971298585
+      pet_mochi_idle_46: 7535174453617806268
+      pet_mochi_idle_47: 7177046749503918213
+      pet_mochi_idle_48: -152462004136514035
+      pet_mochi_idle_49: 3234429949122609370
+      pet_mochi_idle_50: -1769981915040458804
+      pet_mochi_idle_51: -7341464505758031500
+      pet_mochi_idle_52: -6051394945259304755
+      pet_mochi_idle_53: 2733630586965527194
+      pet_mochi_idle_54: 2912738027558691622
+      pet_mochi_idle_55: -1370991136836775760
+      pet_mochi_idle_56: -6524853099423536069
+      pet_mochi_idle_57: -5023531983461357402
+      pet_mochi_idle_58: -3821437806068961027
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

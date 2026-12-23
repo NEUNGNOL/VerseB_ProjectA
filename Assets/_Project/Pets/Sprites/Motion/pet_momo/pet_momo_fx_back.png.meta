@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: 1b31bddbbdff68343b4cde5b55ab3ac0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 185
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pet_momo_fx_back_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b8ba4afa5870780800000000000000
+      internalID: -8716851564323828914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_01
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 1296
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361c202a681b84ca0800000000000000
+      internalID: -6032376509060955805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_02
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 1296
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632c2441b09e10b10800000000000000
+      internalID: 1946092747794596406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_03
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 1296
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13651996715a8f90800000000000000
+      internalID: -6950653505076632806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_04
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1296
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d739147e621bd78d0800000000000000
+      internalID: -2846924608781577347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_05
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 1296
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f419df64be8f07d0800000000000000
+      internalID: -2949982325282630413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546e05b881e1399e0800000000000000
+      internalID: -1615914750530492859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_07
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 972
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973ed475003f08ee0800000000000000
+      internalID: -1260740712873467015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_08
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 972
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d82421f528750120800000000000000
+      internalID: 2379440082489977045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_09
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 972
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa502854ac85280d0800000000000000
+      internalID: -3422075141075368534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_10
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 972
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e0c49faaef55030800000000000000
+      internalID: 3482969897121353285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_11
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 972
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea98087ee762e8f0800000000000000
+      internalID: -512733133653107985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b7f43450e3abaf0800000000000000
+      internalID: -379923026234344587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_13
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 648
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4324e27c6aaabd8b0800000000000000
+      internalID: -5126316117548187084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_14
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 648
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c07c6b84da35d550800000000000000
+      internalID: 6184914347809861824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_15
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 648
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1854bf6a33a07f410800000000000000
+      internalID: 1510687416967185793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_16
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 648
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8240611814fb1d80800000000000000
+      internalID: -8278755105782611318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_17
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 648
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c303160ed07482390800000000000000
+      internalID: -7842940626141106116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feeab641bbb62dc00800000000000000
+      internalID: 923919324810030831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_19
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 324
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6d221187c833c20800000000000000
+      internalID: 3185043808792532673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_20
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 324
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 011b63f161a55cad0800000000000000
+      internalID: -2682638951969804016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_21
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 324
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8876f393618cca480800000000000000
+      internalID: -8886507966933538936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_22
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 324
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab203d859142d19c0800000000000000
+      internalID: -3954965206478421318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_23
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 324
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7b975997b5d8490800000000000000
+      internalID: -7742431606623062094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a0fc19a311e85a70800000000000000
+      internalID: 8816043745135620264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_25
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 0
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 653d5ece47d16cfa0800000000000000
+      internalID: -5780900683655556266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_26
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507fcf5778bb13fd0800000000000000
+      internalID: -2363902138918308091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_27
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 0
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7353f22e88dc92790800000000000000
+      internalID: -7554280912143305417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_28
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 0
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe5d4a641f545e00800000000000000
+      internalID: 1032554755862126267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pet_momo_fx_back_29
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 0
+        width: 324
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4949, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375d6f09fe7b42500800000000000000
+      internalID: 370623308908385651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      pet_momo_fx_back_00: -8716851564323828914
+      pet_momo_fx_back_01: -6032376509060955805
+      pet_momo_fx_back_02: 1946092747794596406
+      pet_momo_fx_back_03: -6950653505076632806
+      pet_momo_fx_back_04: -2846924608781577347
+      pet_momo_fx_back_05: -2949982325282630413
+      pet_momo_fx_back_06: -1615914750530492859
+      pet_momo_fx_back_07: -1260740712873467015
+      pet_momo_fx_back_08: 2379440082489977045
+      pet_momo_fx_back_09: -3422075141075368534
+      pet_momo_fx_back_10: 3482969897121353285
+      pet_momo_fx_back_11: -512733133653107985
+      pet_momo_fx_back_12: -379923026234344587
+      pet_momo_fx_back_13: -5126316117548187084
+      pet_momo_fx_back_14: 6184914347809861824
+      pet_momo_fx_back_15: 1510687416967185793
+      pet_momo_fx_back_16: -8278755105782611318
+      pet_momo_fx_back_17: -7842940626141106116
+      pet_momo_fx_back_18: 923919324810030831
+      pet_momo_fx_back_19: 3185043808792532673
+      pet_momo_fx_back_20: -2682638951969804016
+      pet_momo_fx_back_21: -8886507966933538936
+      pet_momo_fx_back_22: -3954965206478421318
+      pet_momo_fx_back_23: -7742431606623062094
+      pet_momo_fx_back_24: 8816043745135620264
+      pet_momo_fx_back_25: -5780900683655556266
+      pet_momo_fx_back_26: -2363902138918308091
+      pet_momo_fx_back_27: -7554280912143305417
+      pet_momo_fx_back_28: 1032554755862126267
+      pet_momo_fx_back_29: 370623308908385651
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
