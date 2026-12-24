@@ -28,6 +28,7 @@ MonoBehaviour:
   cropId: ing_watermelon
   harvestAmount: 1
   cropElement: 2
+  farmWork: 0
   icon: {fileID: 21300000, guid: da450d1e2f879cf48974bbe724c258e5, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: 43d93dca670201a4a9eb4917044503e6, type: 3}
   growthStageSprites: []

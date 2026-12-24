@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ingredient_wheat
   m_EditorClassIdentifier: 
   id: wheat
-  displayName: 밀
-  icon: {fileID: 0}
+  displayName: "\uBC00"
+  icon: {fileID: 21300000, guid: 04b767987b3cd2e4f8c8015409538098, type: 3}
   element: 4
   inventoryItemId: 

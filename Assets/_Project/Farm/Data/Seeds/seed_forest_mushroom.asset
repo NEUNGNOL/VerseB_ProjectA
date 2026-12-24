@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: seed_forest_mushroom
   displayName: "\uC232 \uBC84\uC12F \uC528\uC557"
-  description: "\uC232\uC18D \uADF8\uB298\uC5D0\uC11C \uC790\uB77C\uB294 \uBC84\uC12F \uD3EC\uC790. \uCD09\uCD09\uD55C \uBB3C \uAE30\uC6B4\uC744 \uC88B\uC544\uD55C\uB2E4."
+  description: "\uC232\uC18D \uADF8\uB298\uC5D0\uC11C \uC790\uB77C\uB294 \uBC84\uC12F
+    \uD3EC\uC790. \uCD09\uCD09\uD55C \uBB3C \uAE30\uC6B4\uC744 \uC88B\uC544\uD55C\uB2E4."
   price: 50
   maxPerPurchase: 99
   isVisible: 1
@@ -27,6 +28,6 @@ MonoBehaviour:
   harvestAmount: 3
   cropElement: 2
   farmWork: 5
-  icon: {fileID: 0}
-  cropIcon: {fileID: 0}
+  icon: {fileID: 21300000, guid: fe01ed111c0d378408f4dcea29c626ff, type: 3}
+  cropIcon: {fileID: 21300000, guid: 23b64bfcc6822ac4289e97869df1c789, type: 3}
   growthStageSprites: []

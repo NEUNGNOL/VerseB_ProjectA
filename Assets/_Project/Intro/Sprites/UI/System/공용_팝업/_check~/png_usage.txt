@@ -1,0 +1,315 @@
+USED 34KB Pets/Sprites/pet_popo_body.png
+USED 449KB Farm/Art/NPC/seed_merchant_fullbody.png
+USED 92KB Farm/Art/Placeholder/ui_glow.png
+FREE 108KB Farm/Art/Seeds/seed_cabbage.png
+FREE 99KB Farm/Art/Seeds/seed_carrot.png
+FREE 97KB Farm/Art/Seeds/seed_pepper.png
+FREE 97KB Farm/Art/Seeds/seed_potato.png
+FREE 101KB Farm/Art/Seeds/seed_tomato.png
+FREE 103KB Farm/Art/Seeds/seed_wheat.png
+USED 111KB Gacha/Art/Pets/pet_bas.png
+USED 71KB Gacha/Art/Pets/pet_bori.png
+USED 100KB Gacha/Art/Pets/pet_byeolnyang.png
+USED 78KB Gacha/Art/Pets/pet_doro.png
+USED 114KB Gacha/Art/Pets/pet_gomsol.png
+USED 339KB Gacha/Art/Pets/pet_haerang.png
+USED 106KB Gacha/Art/Pets/pet_hongyeom.png
+USED 75KB Gacha/Art/Pets/pet_hwarong.png
+USED 77KB Gacha/Art/Pets/pet_hwii.png
+USED 85KB Gacha/Art/Pets/pet_iri.png
+USED 83KB Gacha/Art/Pets/pet_kkokko.png
+USED 61KB Gacha/Art/Pets/pet_mir.png
+USED 54KB Gacha/Art/Pets/pet_mochi.png
+USED 73KB Gacha/Art/Pets/pet_mole.png
+USED 89KB Gacha/Art/Pets/pet_momo.png
+USED 88KB Gacha/Art/Pets/pet_mongsil.png
+USED 64KB Gacha/Art/Pets/pet_myo.png
+USED 67KB Gacha/Art/Pets/pet_popo.png
+USED 72KB Gacha/Art/Pets/pet_ppyo.png
+USED 58KB Gacha/Art/Pets/pet_rong.png
+USED 61KB Gacha/Art/Pets/pet_rumi.png
+USED 62KB Gacha/Art/Pets/pet_ruru.png
+USED 93KB Gacha/Art/Pets/pet_tato.png
+USED 79KB Gacha/Art/Pets/pet_tor.png
+USED 89KB Gacha/Art/Pets/pet_yunseul.png
+FREE 334KB Intro/Sprites/Pet/hero_earth.png
+FREE 370KB Intro/Sprites/Pet/hero_earth_2.png
+FREE 339KB Intro/Sprites/Pet/hero_fire.png
+FREE 373KB Intro/Sprites/Pet/hero_fire_2.png
+FREE 460KB Intro/Sprites/Pet/hero_light.png
+FREE 407KB Intro/Sprites/Pet/hero_light_2.png
+FREE 403KB Intro/Sprites/Pet/hero_water.png
+FREE 364KB Intro/Sprites/Pet/hero_water_2.png
+FREE 413KB Intro/Sprites/Pet/hero_wind.png
+FREE 405KB Intro/Sprites/Pet/hero_wind_2.png
+FREE 385KB Intro/Sprites/Pet/mythic_earth.png
+FREE 418KB Intro/Sprites/Pet/mythic_earth_2.png
+FREE 444KB Intro/Sprites/Pet/mythic_fire.png
+FREE 423KB Intro/Sprites/Pet/mythic_light.png
+FREE 1160KB Intro/Sprites/Pet/mythic_water.png
+FREE 395KB Intro/Sprites/Pet/normal_earth.png
+FREE 372KB Intro/Sprites/Pet/normal_earth_2.png
+FREE 384KB Intro/Sprites/Pet/normal_fire.png
+FREE 366KB Intro/Sprites/Pet/normal_fire_2.png
+FREE 383KB Intro/Sprites/Pet/normal_light.png
+FREE 429KB Intro/Sprites/Pet/normal_light_2.png
+FREE 452KB Intro/Sprites/Pet/normal_water.png
+FREE 377KB Intro/Sprites/Pet/normal_water_2.png
+FREE 472KB Intro/Sprites/Pet/normal_wind.png
+FREE 389KB Intro/Sprites/Pet/normal_wind_2.png
+USED 745KB KnowledgeFactory/Art/Placeholder/kf_background.png
+USED 3317KB KnowledgeFactory/Art/Placeholder/kf_notebook_frame.png
+USED 1854KB KnowledgeFactory/Art/Placeholder/kf_page_left.png
+USED 1864KB KnowledgeFactory/Art/Placeholder/kf_page_right.png
+USED 55KB KnowledgeFactory/Art/Placeholder/kf_reward_illustration.png
+USED 106KB Restaurant/Art/Food/dish_baked_potato.png
+USED 129KB Restaurant/Art/Food/dish_grilled_tomato.png
+USED 107KB Restaurant/Art/Food/dish_hash_brown.png
+USED 106KB Restaurant/Art/Food/dish_tomato_potato_stew.png
+USED 93KB Restaurant/Art/Food/dish_tomato_soup.png
+USED 71KB Restaurant/Art/Food/ing_potato.png
+USED 72KB Restaurant/Art/Food/ing_tomato.png
+FREE 361KB Restaurant/Art/NPC/seed_merchant_fullbody.png
+FREE 1559KB Restaurant/Art/NPC/seed_merchant_portrait.png
+FREE 770KB Intro/Sprites/Character/NPC/씨앗상인 Full Body.png
+FREE 410KB Intro/Sprites/Character/NPC/씨앗상인 Portrait.png
+USED 3104KB Intro/Sprites/UI/Environment/배경_타이틀씬.png
+FREE 2392KB Intro/Sprites/UI/Environment/펫 목장_테스트용.png
+FREE 117KB Intro/Sprites/UI/Food/씨앗7종.png
+FREE 206KB Intro/Sprites/UI/Food/씨앗봉지7종.png
+FREE 196KB Intro/Sprites/UI/Food/재료10종.png
+FREE 497KB Intro/Sprites/UI/Food/테스트요리5종.png
+FREE 205KB Intro/Sprites/UI/Tool/웍.png
+FREE 176KB Intro/Sprites/UI/Tool/프라이팬.png
+USED 521KB Pets/Sprites/Motion/pet_bas/pet_bas_idle.png
+USED 188KB Pets/Sprites/Motion/pet_bas/pet_bas_walk.png
+USED 522KB Pets/Sprites/Motion/pet_bori/pet_bori_idle.png
+USED 307KB Pets/Sprites/Motion/pet_bori/pet_bori_walk.png
+USED 448KB Pets/Sprites/Motion/pet_byeolnyang/pet_byeolnyang_fx_back.png
+USED 78KB Pets/Sprites/Motion/pet_byeolnyang/pet_byeolnyang_fx_front.png
+USED 716KB Pets/Sprites/Motion/pet_byeolnyang/pet_byeolnyang_idle.png
+USED 416KB Pets/Sprites/Motion/pet_byeolnyang/pet_byeolnyang_walk.png
+USED 869KB Pets/Sprites/Motion/pet_doro/pet_doro_idle.png
+USED 592KB Pets/Sprites/Motion/pet_doro/pet_doro_walk.png
+USED 252KB Pets/Sprites/Motion/pet_gomsol/pet_gomsol_fx_back.png
+USED 103KB Pets/Sprites/Motion/pet_gomsol/pet_gomsol_fx_front.png
+USED 604KB Pets/Sprites/Motion/pet_gomsol/pet_gomsol_idle.png
+USED 520KB Pets/Sprites/Motion/pet_gomsol/pet_gomsol_walk.png
+USED 687KB Pets/Sprites/Motion/pet_haerang/pet_haerang_fx_back.png
+USED 188KB Pets/Sprites/Motion/pet_haerang/pet_haerang_fx_front.png
+USED 734KB Pets/Sprites/Motion/pet_haerang/pet_haerang_idle.png
+USED 495KB Pets/Sprites/Motion/pet_haerang/pet_haerang_walk.png
+USED 378KB Pets/Sprites/Motion/pet_hongyeom/pet_hongyeom_fx_back.png
+USED 107KB Pets/Sprites/Motion/pet_hongyeom/pet_hongyeom_fx_front.png
+USED 717KB Pets/Sprites/Motion/pet_hongyeom/pet_hongyeom_idle.png
+USED 352KB Pets/Sprites/Motion/pet_hongyeom/pet_hongyeom_walk.png
+USED 674KB Pets/Sprites/Motion/pet_hwarong/pet_hwarong_idle.png
+USED 323KB Pets/Sprites/Motion/pet_hwarong/pet_hwarong_walk.png
+USED 592KB Pets/Sprites/Motion/pet_hwii/pet_hwii_idle.png
+USED 262KB Pets/Sprites/Motion/pet_hwii/pet_hwii_walk.png
+USED 776KB Pets/Sprites/Motion/pet_iri/pet_iri_idle.png
+USED 510KB Pets/Sprites/Motion/pet_iri/pet_iri_walk.png
+USED 578KB Pets/Sprites/Motion/pet_kkokko/pet_kkokko_idle.png
+USED 478KB Pets/Sprites/Motion/pet_kkokko/pet_kkokko_walk.png
+USED 528KB Pets/Sprites/Motion/pet_mir/pet_mir_idle.png
+USED 527KB Pets/Sprites/Motion/pet_mir/pet_mir_walk.png
+USED 617KB Pets/Sprites/Motion/pet_mochi/pet_mochi_idle.png
+USED 568KB Pets/Sprites/Motion/pet_mochi/pet_mochi_walk.png
+USED 506KB Pets/Sprites/Motion/pet_mole/pet_mole_idle.png
+USED 328KB Pets/Sprites/Motion/pet_mole/pet_mole_walk.png
+USED 213KB Pets/Sprites/Motion/pet_momo/pet_momo_fx_back.png
+USED 78KB Pets/Sprites/Motion/pet_momo/pet_momo_fx_front.png
+USED 507KB Pets/Sprites/Motion/pet_momo/pet_momo_idle.png
+USED 350KB Pets/Sprites/Motion/pet_momo/pet_momo_walk.png
+USED 573KB Pets/Sprites/Motion/pet_mongsil/pet_mongsil_idle.png
+USED 276KB Pets/Sprites/Motion/pet_mongsil/pet_mongsil_walk.png
+USED 519KB Pets/Sprites/Motion/pet_myo/pet_myo_idle.png
+USED 397KB Pets/Sprites/Motion/pet_myo/pet_myo_walk.png
+USED 464KB Pets/Sprites/Motion/pet_popo/pet_popo_idle.png
+USED 137KB Pets/Sprites/Motion/pet_popo/pet_popo_walk.png
+USED 560KB Pets/Sprites/Motion/pet_ppyo/pet_ppyo_idle.png
+USED 388KB Pets/Sprites/Motion/pet_ppyo/pet_ppyo_walk.png
+USED 317KB Pets/Sprites/Motion/pet_rong/pet_rong_idle.png
+USED 237KB Pets/Sprites/Motion/pet_rong/pet_rong_walk.png
+USED 457KB Pets/Sprites/Motion/pet_rumi/pet_rumi_idle.png
+USED 446KB Pets/Sprites/Motion/pet_rumi/pet_rumi_walk.png
+USED 429KB Pets/Sprites/Motion/pet_ruru/pet_ruru_idle.png
+USED 328KB Pets/Sprites/Motion/pet_ruru/pet_ruru_walk.png
+USED 534KB Pets/Sprites/Motion/pet_tato/pet_tato_idle.png
+USED 429KB Pets/Sprites/Motion/pet_tato/pet_tato_walk.png
+USED 507KB Pets/Sprites/Motion/pet_tor/pet_tor_idle.png
+USED 523KB Pets/Sprites/Motion/pet_tor/pet_tor_walk.png
+USED 584KB Pets/Sprites/Motion/pet_yunseul/pet_yunseul_idle.png
+USED 206KB Pets/Sprites/Motion/pet_yunseul/pet_yunseul_walk.png
+USED R 211KB Restaurant/Art/Resources/M2Pets/hero_earth.png
+USED R 132KB Restaurant/Art/Resources/M2Pets/hero_fire.png
+USED R 240KB Restaurant/Art/Resources/M2Pets/hero_light.png
+USED R 163KB Restaurant/Art/Resources/M2Pets/hero_water.png
+USED R 216KB Restaurant/Art/Resources/M2Pets/hero_wind.png
+USED R 332KB Restaurant/Art/Resources/M2Pets/normal_earth.png
+USED R 233KB Restaurant/Art/Resources/M2Pets/normal_fire.png
+USED R 219KB Restaurant/Art/Resources/M2Pets/normal_light.png
+USED R 251KB Restaurant/Art/Resources/M2Pets/normal_water.png
+USED R 227KB Restaurant/Art/Resources/M2Pets/normal_wind.png
+USED R 141KB Restaurant/Art/Resources/M2Tools/frying_pan.png
+USED R 169KB Restaurant/Art/Resources/M2Tools/wok.png
+USED 218KB Intro/Sprites/Character/PC/루네/Full Body.png
+USED 354KB Intro/Sprites/Character/PC/루네/Portrait.png
+USED 670KB Intro/Sprites/Character/PC/루네/Select Card.png
+FREE 779KB Intro/Sprites/Character/PC/루네/루네.png
+USED 243KB Intro/Sprites/Character/PC/리안/Full Body.png
+USED 338KB Intro/Sprites/Character/PC/리안/Portrait.png
+USED 732KB Intro/Sprites/Character/PC/리안/Select Card.png
+FREE 845KB Intro/Sprites/Character/PC/리안/리안.png
+USED 574KB Intro/Sprites/Prologue/리안/Image/Cut_01.png
+USED 671KB Intro/Sprites/Prologue/리안/Image/Cut_02.png
+USED 596KB Intro/Sprites/Prologue/리안/Image/Cut_03.png
+USED 538KB Intro/Sprites/Prologue/리안/Image/Cut_04.png
+USED 568KB Intro/Sprites/Prologue/리안/Image/Cut_05.png
+USED 513KB Intro/Sprites/Prologue/리안/Image/Cut_08.png
+USED 489KB Intro/Sprites/Prologue/리안/Image/Cut_09.png
+USED 1839KB Intro/Sprites/Prologue/리안/Image/Cut_10.png
+USED 86KB Intro/Sprites/UI/System/공용_버튼/선택카드_기본.png
+USED 55KB Intro/Sprites/UI/System/공용_버튼/선택카드_선택_테두리.png
+USED 83KB Intro/Sprites/UI/System/공용_팝업/내레이션_판.png
+USED 34KB Intro/Sprites/UI/System/공용_팝업/제목_명패_단독.png
+USED 35KB Intro/Sprites/UI/System/공용_팝업/팝업판_9slice.png
+USED 35KB Intro/Sprites/UI/System/공용_팝업/팝업판_명패.png
+FREE 2529KB Intro/Sprites/UI/System/로비/00_목업_로비.png
+USED 463KB Intro/Sprites/UI/System/로비/루네_로비스탠딩.png
+USED 444KB Intro/Sprites/UI/System/로비/리안_로비스탠딩.png
+USED 779KB Intro/Sprites/UI/System/로비/배경.png
+USED 36KB Intro/Sprites/UI/System/타이틀/타이틀_로고.png
+USED 31KB Intro/Sprites/UI/System/가챠/06_10회뽑기_버튼/10회뽑기_버튼_완성.png
+USED 96KB Intro/Sprites/UI/System/가챠/09_결과_팝업/결과카드_흰색.png
+FREE 2216KB Intro/Sprites/UI/System/농장/01_배경/농장_배경_원본.png
+USED 1657KB Intro/Sprites/UI/System/농장/01_배경/농장_배경_처리본.png
+FREE 1734KB Intro/Sprites/UI/System/농장/02_밭_작물/감자_다자람.png
+FREE 1370KB Intro/Sprites/UI/System/농장/02_밭_작물/밀_자라는중.png
+USED 505KB Intro/Sprites/UI/System/농장/02_밭_작물/밭_타일_시트.png
+USED 498KB Intro/Sprites/UI/System/농장/02_밭_작물/밭_타일_잠김_시트.png
+USED 242KB Intro/Sprites/UI/System/농장/02_밭_작물/새싹_공용.png
+FREE 1688KB Intro/Sprites/UI/System/농장/02_밭_작물/토마토_다자람.png
+FREE 1321KB Intro/Sprites/UI/System/농장/02_밭_작물/토마토_자라는중.png
+USED 87KB Intro/Sprites/UI/System/농장/06_버튼/아이콘_수확바구니.png
+USED 77KB Intro/Sprites/UI/System/농장/06_버튼/아이콘_씨앗창고.png
+USED 56KB Intro/Sprites/UI/System/농장/06_버튼/아이콘_펫배치.png
+FREE 1818KB Intro/Sprites/UI/System/농장/07_목업/01_농장.png
+FREE 405KB Intro/Sprites/UI/System/레시피_도감/01_배경/홀_배경_도감용.png
+FREE 96KB Intro/Sprites/UI/System/레시피_도감/03_패널/상세_요리_빛.png
+FREE 52KB Intro/Sprites/UI/System/레시피_도감/03_패널/오른쪽_상세_패널.png
+FREE 61KB Intro/Sprites/UI/System/레시피_도감/03_패널/왼쪽_목록_패널.png
+FREE 76KB Intro/Sprites/UI/System/레시피_도감/05_요리_카드/카드_발견.png
+FREE 118KB Intro/Sprites/UI/System/레시피_도감/05_요리_카드/카드_선택.png
+FREE 335KB Intro/Sprites/UI/System/레시피_도감/07_목업/01_레시피도감.png
+FREE 298KB Intro/Sprites/UI/System/로비/아이콘_원본/가방.png
+FREE 1337KB Intro/Sprites/UI/System/로비/아이콘_원본/농장.png
+FREE 1395KB Intro/Sprites/UI/System/로비/아이콘_원본/레스토랑.png
+FREE 301KB Intro/Sprites/UI/System/로비/아이콘_원본/레시피.png
+FREE 253KB Intro/Sprites/UI/System/로비/아이콘_원본/설정.png
+FREE 243KB Intro/Sprites/UI/System/로비/아이콘_원본/씨앗상점.png
+FREE 191KB Intro/Sprites/UI/System/로비/아이콘_원본/주민.png
+FREE 1298KB Intro/Sprites/UI/System/로비/아이콘_원본/지식팩토리.png
+FREE 285KB Intro/Sprites/UI/System/로비/아이콘_원본/펫관리.png
+USED 85KB Intro/Sprites/UI/System/로비/파츠/아이콘_가방.png
+USED 54KB Intro/Sprites/UI/System/로비/파츠/아이콘_가챠.png
+USED 261KB Intro/Sprites/UI/System/로비/파츠/아이콘_농장.png
+USED 277KB Intro/Sprites/UI/System/로비/파츠/아이콘_레스토랑.png
+USED 84KB Intro/Sprites/UI/System/로비/파츠/아이콘_레시피.png
+USED 82KB Intro/Sprites/UI/System/로비/파츠/아이콘_설정.png
+USED 67KB Intro/Sprites/UI/System/로비/파츠/아이콘_씨앗상점.png
+USED 52KB Intro/Sprites/UI/System/로비/파츠/아이콘_주민.png
+USED 263KB Intro/Sprites/UI/System/로비/파츠/아이콘_지식팩토리.png
+USED 76KB Intro/Sprites/UI/System/로비/파츠/아이콘_펫관리.png
+USED 89KB Intro/Sprites/UI/System/로비/파츠/이동카드_농장_판.png
+USED 132KB Intro/Sprites/UI/System/로비/파츠/이동카드_레스토랑_판.png
+USED 473KB Intro/Sprites/UI/System/손님 반응/02_서빙_요리/구운토마토.png
+USED 133KB Intro/Sprites/UI/System/손님 반응/02_서빙_요리/스크램블에그.png
+USED 510KB Intro/Sprites/UI/System/손님 반응/02_서빙_요리/토마토감자스튜.png
+USED 139KB Intro/Sprites/UI/System/손님 반응/02_서빙_요리/해시브라운.png
+USED 1933KB Intro/Sprites/UI/System/씨앗 상점/01_배경/상점_배경.png
+USED 257KB Intro/Sprites/UI/System/씨앗 상점/02_씨앗상인/씨앗상인_누끼.png
+FREE 34KB Intro/Sprites/UI/System/씨앗 상점/09_팝업_구매확인/구매확인_팝업_완성.png
+FREE 30KB Intro/Sprites/UI/System/씨앗 상점/09_팝업_구매확인/레이어1_판.png
+FREE 29KB Intro/Sprites/UI/System/씨앗 상점/10_팝업_코인부족/레이어1_판.png
+FREE 33KB Intro/Sprites/UI/System/씨앗 상점/10_팝업_코인부족/코인부족_팝업_완성.png
+USED 80KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_가지.png
+USED 84KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_감자.png
+USED 99KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_고추.png
+USED 84KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_당근.png
+USED 82KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_딸기.png
+USED 85KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_무.png
+USED 105KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_밀.png
+USED 80KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_블루베리.png
+USED 80KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_수박.png
+USED 86KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_양배추.png
+USED 98KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_양파.png
+USED 86KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_옥수수.png
+USED 86KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_콩.png
+USED 80KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_토마토.png
+USED 84KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_호박.png
+USED 102KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/씨앗봉투_황금당근.png
+FREE 94KB Intro/Sprites/UI/System/씨앗 상점/13_아이콘_원본/코인.png
+FREE 1637KB Intro/Sprites/UI/System/씨앗 상점/14_완성_목업/01_상점_메인.png
+FREE 1513KB Intro/Sprites/UI/System/씨앗 상점/14_완성_목업/02_씨앗_선택_구매팝업.png
+FREE 450KB Intro/Sprites/UI/System/씨앗 상점/14_완성_목업/03_구매_확인.png
+FREE 454KB Intro/Sprites/UI/System/씨앗 상점/14_완성_목업/04_코인_부족.png
+FREE 453KB Intro/Sprites/UI/System/씨앗 상점/14_완성_목업/05_획득.png
+FREE 571KB Intro/Sprites/UI/System/영업 준비/01_배경/주방_벽_원본.png
+USED 385KB Intro/Sprites/UI/System/영업 준비/01_배경/주방_벽_처리본.png
+FREE 367KB Intro/Sprites/UI/System/영업 준비/07_목업/01_영업준비.png
+USED 480KB Intro/Sprites/UI/System/영엉 정산/02_주인공/루네_장부_인사.png
+USED 467KB Intro/Sprites/UI/System/영엉 정산/02_주인공/리안_장부_인사.png
+USED 917KB Intro/Sprites/UI/System/요리/01_배경/조리대_탑뷰_배경_1920.png
+FREE 737KB Intro/Sprites/UI/System/요리/01_배경/조리대_탑뷰_배경_원본.png
+FREE 633KB Intro/Sprites/UI/System/요리/01_배경/조리대_탑뷰_배경_처리본.png
+FREE 340KB Intro/Sprites/UI/System/요리/02_조리_단계_이미지/1_볼_토마토.png
+FREE 575KB Intro/Sprites/UI/System/요리/02_조리_단계_이미지/2_도마_토마토반쪽.png
+FREE 2491KB Intro/Sprites/UI/System/요리/02_조리_단계_이미지/3_팬_화구_굽는토마토.png
+FREE 1903KB Intro/Sprites/UI/System/요리/02_조리_단계_이미지/4_구운토마토_접시.png
+USED 1078KB Intro/Sprites/UI/System/요리/02_조리_도구/도마_칼.png
+USED 420KB Intro/Sprites/UI/System/요리/02_조리_도구/볼_빈.png
+USED 752KB Intro/Sprites/UI/System/요리/02_조리_도구/접시_빈.png
+USED 2953KB Intro/Sprites/UI/System/요리/02_조리_도구/팬_화구.png
+FREE 515KB Intro/Sprites/UI/System/요리/14_목업/01_재료담기.png
+FREE 490KB Intro/Sprites/UI/System/요리/14_목업/02_손질.png
+FREE 1495KB Intro/Sprites/UI/System/요리/14_목업/03_굽기.png
+FREE 525KB Intro/Sprites/UI/System/요리/14_목업/04_완성.png
+FREE 2557KB Intro/Sprites/UI/System/지식 팩토리/01_배경/로비_배경_원본.png
+FREE 35KB Intro/Sprites/UI/System/지식 팩토리/03_코인_바/레이어2_아이콘_코인.png
+FREE 51KB Intro/Sprites/UI/System/지식 팩토리/03_코인_바/코인_바_완성.png
+FREE 1968KB Intro/Sprites/UI/System/지식 팩토리/04_수첩/레이어1_표지.png
+FREE 2232KB Intro/Sprites/UI/System/지식 팩토리/04_수첩/레이어2_속지.png
+FREE 2273KB Intro/Sprites/UI/System/지식 팩토리/04_수첩/수첩_완성.png
+FREE 2703KB Intro/Sprites/UI/System/지식 팩토리/07_오른쪽_페이지/사진_엘프_예시.png
+FREE 507KB Intro/Sprites/UI/System/지식 팩토리/07_오른쪽_페이지/사진_엘프_잠김_예시.png
+FREE 30KB Intro/Sprites/UI/System/지식 팩토리/08_보상_슬롯/보상_가챠티켓.png
+FREE 35KB Intro/Sprites/UI/System/지식 팩토리/08_보상_슬롯/보상_씨앗.png
+FREE 33KB Intro/Sprites/UI/System/지식 팩토리/08_보상_슬롯/보상_씨앗_받음.png
+FREE 43KB Intro/Sprites/UI/System/지식 팩토리/08_보상_슬롯/보상_일러스트.png
+FREE 43KB Intro/Sprites/UI/System/지식 팩토리/08_보상_슬롯/보상_일러스트_받음.png
+FREE 36KB Intro/Sprites/UI/System/지식 팩토리/09_해금_버튼/해금_버튼.png
+FREE 52KB Intro/Sprites/UI/System/지식 팩토리/10_팝업_해금/종족_아이콘_엘프.png
+FREE 42KB Intro/Sprites/UI/System/지식 팩토리/10_팝업_해금/팝업_판.png
+FREE 31KB Intro/Sprites/UI/System/지식 팩토리/11_팝업_해금완료/레이어1_판.png
+FREE 35KB Intro/Sprites/UI/System/지식 팩토리/11_팝업_해금완료/해금완료_팝업_완성.png
+FREE 35KB Intro/Sprites/UI/System/지식 팩토리/12_공용_버튼/금색_버튼_확인.png
+FREE 1310KB Intro/Sprites/UI/System/지식 팩토리/13_일러스트/엘프_손님_임시.png
+FREE 498KB Intro/Sprites/UI/System/지식 팩토리/14_완성_목업/01_완료_단계_일러스트.png
+FREE 442KB Intro/Sprites/UI/System/지식 팩토리/14_완성_목업/02_해금_가능_단계.png
+FREE 480KB Intro/Sprites/UI/System/지식 팩토리/14_완성_목업/03_잠긴_단계_일러스트없음.png
+FREE 316KB Intro/Sprites/UI/System/지식 팩토리/14_완성_목업/04_해금_팝업.png
+FREE 327KB Intro/Sprites/UI/System/지식 팩토리/14_완성_목업/05_해금_완료_보상.png
+USED 32KB Intro/Sprites/UI/System/펫 관리/05_펫_슬롯/레이어1_슬롯_판_선택.png
+USED 60KB Intro/Sprites/UI/System/펫 관리/08_펫_상세_패널/초상화_틀_일반.png
+USED 67KB Intro/Sprites/UI/System/펫 관리/08_펫_상세_패널/초상화_틀_희귀.png
+USED 748KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/01_배경/레스토랑_홀_배경_포커스.png
+USED 150KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/01_배경/카운터_전경_소품포함.png
+FREE 532KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/02_손님/인간손님_청년_누끼.png
+FREE 255KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/02_손님/펫손님_고슴도치_누끼.png
+FREE 35KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/05_코인_바/레이어2_아이콘_코인.png
+FREE 50KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/05_코인_바/코인_바_완성.png
+USED 49KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/07_말풍선/말풍선_완성.png
+USED 44KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/08_대답_버튼/수락_버튼_금색_완성.png
+FREE 510KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/11_목업/01_주문_인간손님.png
+FREE 506KB Intro/Sprites/UI/System/메인 시스템/레스토랑_주문씬_UI/11_목업/02_주문_펫손님_그림말풍선.png

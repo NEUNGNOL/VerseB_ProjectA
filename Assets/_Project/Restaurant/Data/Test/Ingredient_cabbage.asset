@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ingredient_cabbage
   m_EditorClassIdentifier: 
   id: cabbage
-  displayName: 양배추
-  icon: {fileID: 0}
+  displayName: "\uC591\uBC30\uCD94"
+  icon: {fileID: 21300000, guid: a2a70868568f8694a9f04b3e65513d7f, type: 3}
   element: 2
   inventoryItemId: 

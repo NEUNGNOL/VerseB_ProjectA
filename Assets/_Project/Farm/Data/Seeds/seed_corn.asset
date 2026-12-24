@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_corn
   harvestAmount: 2
   cropElement: 4
+  farmWork: 0
   icon: {fileID: 21300000, guid: 57b7d7e2c02044f49a9d34c5ac8576d4, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: d04b26071e8a40a448fb2c86b7097fb7, type: 3}
   growthStageSprites: []

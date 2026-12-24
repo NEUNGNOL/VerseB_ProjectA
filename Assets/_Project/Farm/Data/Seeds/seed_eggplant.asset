@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_eggplant
   harvestAmount: 3
   cropElement: 2
+  farmWork: 0
   icon: {fileID: 21300000, guid: 24d0eed0338040b489289aeb9bb8d85b, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: b2d677ebaf8755343a8a003df4585b42, type: 3}
   growthStageSprites: []

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ingredient_carrot
   m_EditorClassIdentifier: 
   id: carrot
-  displayName: 당근
-  icon: {fileID: 0}
+  displayName: "\uB2F9\uADFC"
+  icon: {fileID: 21300000, guid: 98e3bfc17d80fdd46a172ddd8b735b32, type: 3}
   element: 3
   inventoryItemId: 

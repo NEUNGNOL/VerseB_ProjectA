@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_radish
   harvestAmount: 2
   cropElement: 2
+  farmWork: 0
   icon: {fileID: 21300000, guid: a9d9a9cbfd0071944b74e6341e4ef03d, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: 2e87e40ff7c94cb40ad01f061b49e1fd, type: 3}
   growthStageSprites: []

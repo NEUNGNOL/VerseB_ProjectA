@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_strawberry
   harvestAmount: 4
   cropElement: 1
+  farmWork: 0
   icon: {fileID: 21300000, guid: 50cd191213d0dad45bccd028fa29dba4, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: 3065c28c612072a459b7e19dc9d4b96f, type: 3}
   growthStageSprites: []

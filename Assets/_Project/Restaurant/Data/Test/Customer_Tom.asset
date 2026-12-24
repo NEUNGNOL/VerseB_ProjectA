@@ -15,7 +15,7 @@ MonoBehaviour:
   id: tom
   displayName: "\uD1B0"
   species: 0
-  portrait: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 17d78e4a12ea477429aa23ee6627c71a, type: 3}
   orderType: 0
   wantedIngredient: {fileID: 11400000, guid: 3df78bf863bd9804f94b2b33ef4e5164, type: 2}
   wantedTags: 0

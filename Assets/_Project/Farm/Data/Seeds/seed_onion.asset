@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_onion
   harvestAmount: 3
   cropElement: 3
+  farmWork: 0
   icon: {fileID: 21300000, guid: fe10c6d4c6bf5ff4683833bc5241f24c, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: 36db64dca5a827943bf10238125594da, type: 3}
   growthStageSprites: []

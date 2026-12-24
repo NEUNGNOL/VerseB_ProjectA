@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_blueberry
   harvestAmount: 6
   cropElement: 4
+  farmWork: 0
   icon: {fileID: 21300000, guid: 00d95d272e6d54f46bcbbb0a1da035bd, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: 4ff1fc2f8e7b6ac449e35a5571e09daa, type: 3}
   growthStageSprites: []

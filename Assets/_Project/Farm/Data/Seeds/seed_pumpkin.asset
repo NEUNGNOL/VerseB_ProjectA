@@ -27,6 +27,7 @@ MonoBehaviour:
   cropId: ing_pumpkin
   harvestAmount: 1
   cropElement: 3
+  farmWork: 0
   icon: {fileID: 21300000, guid: 27a210aaa2758564098e3b520f8d8c5b, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: 331e948aeaf9dbf4e924c580122a587b, type: 3}
   growthStageSprites: []

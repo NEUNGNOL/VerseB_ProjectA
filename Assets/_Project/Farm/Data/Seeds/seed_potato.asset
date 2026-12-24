@@ -29,5 +29,5 @@ MonoBehaviour:
   cropElement: 3
   farmWork: 1
   icon: {fileID: 21300000, guid: b7c8427813938fc40a2ceec61c89b95b, type: 3}
-  cropIcon: {fileID: 0}
+  cropIcon: {fileID: 21300000, guid: 0b929231ce9347c4a597aea98574e2b0, type: 3}
   growthStageSprites: []
